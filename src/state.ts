@@ -13,13 +13,15 @@ export interface Saved {
   /** Minimum NM between arrivals before wake is considered. */
   arrivalNm: number;
   sound: boolean;
+  /** Who gives taxi clearance. The AIP says Tower; practice may differ. */
+  taxiBy: "GND" | "TWR";
   memos: Record<string, Memo>;
   departures: Departure[];
 }
 
 const STORE = "atc-desk", SECTOR = "atc-desk-sector";
 const DEFAULTS: Saved = {
-  position: "GND", runway: "36", initialClimb: "", routeMinutes: 2, arrivalNm: 5, sound: false, memos: {}, departures: [],
+  position: "GND", runway: "36", initialClimb: "", routeMinutes: 2, arrivalNm: 5, sound: false, taxiBy: "GND", memos: {}, departures: [],
 };
 
 function read<T>(key: string): T | undefined {

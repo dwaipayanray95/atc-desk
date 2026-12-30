@@ -20,7 +20,7 @@ Open `dist/atc-desk.html` in a browser. There is nothing to install. It needs in
 - **Flight plan checks:** SID, runway, level for direction, RVSM and RNAV 1. With your sector files, airways too.
 - **Alerts:** new departures, changed plans, wrong or duplicate squawks, emergency codes, blocked stands, pushback conflicts, an occupied runway on short final, old-runway clearances after a runway change, and new QNH or ATIS.
 - **Shortcuts:** up and down arrows pick a flight, `N` moves it to the next stage.
-- **Settings:** spacing values, alert sound, sector files, clear session.
+- **Settings:** who gives taxi clearance, spacing values, alert sound, sector files, clear session.
 
 Stages, stands, notes and amendments are stored in your browser. They are not sent to EuroScope or other controllers.
 
@@ -57,4 +57,8 @@ npm install
 npm run check && npm test && npm run build
 ```
 
-`src/rules.ts` holds the plan checks, `ground.ts` taxi and pushback, `sequence.ts` spacing and arrivals, `alerts.ts` the alerts, `sector.ts` the sector file reader and `app.ts` the interface.
+Rules, with no page code, so they are easy to test: `rules.ts` (plan checks, stands), `ground.ts` (taxi, pushback), `sequence.ts` (spacing, arrivals), `alerts.ts`, `clearance.ts` and `sector.ts`.
+
+State: `traffic.ts` (live traffic and flight stages) and `state.ts` (what the browser remembers).
+
+Page: `list.ts`, `detail.ts`, `dialogs.ts`, `map.ts`, and `app.ts`, which starts everything.

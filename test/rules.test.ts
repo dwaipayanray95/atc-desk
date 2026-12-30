@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import data from "../data/vrmm.json";
 import { distanceNm, exitTrack, parseWind, trueBearing, windComponents } from "../src/geo";
-import { applyAmendment, freeStands, isLevelValid, parseLevel, parseRoute, planVersion, reviewPlan, standsOverlap, suggestSquawk } from "../src/rules";
-import type { Airport, FlightPlan, LatLon } from "../src/types";
+import { applyAmendment, freeStands, isLevelValid, nearestStand, parseLevel, parseRoute, planVersion, reviewPlan, standsOverlap, suggestSquawk } from "../src/rules";
+import type { Airport, Flight, FlightPlan, LatLon } from "../src/types";
 
 const vrmm = data as Airport;
 const plan = (over: Partial<FlightPlan>): FlightPlan => ({
@@ -84,4 +84,18 @@ test("data: every waypoint exists, and exits lie on their published radials", ()
     assert.ok(Math.abs(bearing - exitTrack(vrmm, fix)!) < 2.5, `${fix} ${bearing}`);
     assert.ok(distanceNm(vor, vrmm.waypoints[fix] as LatLon) > 40);
   }
+});
+
+test("stand detection uses the nose, not the middle of the aircraft", () => {
+  const parked = (stand: { lat: number; lon: number }, type: string, half: number, east = 1): Flight => ({
+    plan: { callsign: "X", rules: "I", aircraft: type, equipment: "", departure: "VRMM", arrival: "VOBL", level: "", route: "", remarks: "" },
+    position: { lat: stand.lat, lon: stand.lon + (east * half) / 111_000, altitude: 7, groundspeed: 0, heading: east > 0 ? 270 : 90 },
+  });
+  for (const s of vrmm.stands.filter((x) => x.apron === "Main" && !/\d[LR]$/.test(x.id))) {
+    const [type, half] = s.size === "narrow" ? ["A20N", 20] as const : ["B77W", 35] as const;
+    assert.equal(nearestStand(vrmm, parked(s, type, half))?.id, s.id);
+  }
+  const taxilane = parked({ lat: 4.1885, lon: 73.5284 }, "A20N", 0);
+  taxilane.position!.heading = 180;
+  assert.equal(nearestStand(vrmm, taxilane), undefined, "stopped on the taxilane is not on a stand");
 });

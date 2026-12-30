@@ -1,5 +1,5 @@
 import { distanceNm, offsetNm } from "./geo";
-import { isTurboprop, standSizeFor } from "./rules";
+import { aircraftLength } from "./rules";
 import type { Flight, LatLon, Layout, Stand } from "./types";
 
 const M = 1852;
@@ -21,12 +21,10 @@ export function isOnRunway(layout: Layout, flight: Flight): boolean {
   return Math.abs(across) < layout.runway.widthM / 2 + 10 && along > -60 && along < layout.runway.lengthM + 60;
 }
 
-const lengthOf = (type: string) => (standSizeFor(type) !== "narrow" ? 72 : isTurboprop(type) ? 28 : 42);
-
 /** True if pushing one aircraft back would put it across the taxilane behind the other. */
 export function pushbacksConflict(a: { stand: Stand; type: string }, b: { stand: Stand; type: string }): boolean {
   if (a.stand.apron !== b.stand.apron) return false;
-  return metres(point(a.stand), point(b.stand)) < (lengthOf(a.type) + lengthOf(b.type)) / 2 + 25;
+  return metres(point(a.stand), point(b.stand)) < (aircraftLength(a.type) + aircraftLength(b.type)) / 2 + 25;
 }
 
 /** Distance in metres from an aircraft to the taxilane directly behind a stand. */

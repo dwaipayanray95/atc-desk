@@ -1,5 +1,5 @@
 import { distanceNm, exitTrack } from "./geo";
-import type { Airport, Amendment, Check, Flight, FlightPlan, PlanReview, Procedure, RunwayId, Severity, Stand, StandSize } from "./types";
+import type { Airport, Amendment, Check, Flight, FlightPlan, PlanReview, Procedure, RunwayId, Severity, Stand, StandSize, LatLon } from "./types";
 
 const PROCEDURE = /^([A-Z]{3,5})(\d[A-Z])$/;
 export const AIRWAY = /^[A-Z]{1,2}\d{1,4}[A-Z]?$/;
@@ -185,13 +185,25 @@ const SIZE_ORDER: Record<StandSize, number> = { narrow: 0, wide: 1, A380: 2 };
 export const standFits = (stand: Stand, type: string) => SIZE_ORDER[stand.size] >= SIZE_ORDER[standSizeFor(type)];
 
 /** Best guess of the occupied stand. Sim scenery varies, so treat it as approximate. */
+/** Rough aircraft length in metres, by size group. */
+export const aircraftLength = (type: string) => (standSizeFor(type) !== "narrow" ? 70 : isTurboprop(type) ? 25 : 40);
+
+/**
+ * VATSIM reports the middle of the aircraft, but stands are published at the nose position, up to
+ * 37 m ahead. So the nose is what gets compared.
+ */
 export function nearestStand(airport: Airport, flight: Flight): Stand | undefined {
   const { position, plan } = flight;
   if (!position || position.groundspeed > 2) return undefined;
-  const maxNm = 0.05;
+  const maxNm = 0.03;
+  const ahead = aircraftLength(plan.aircraft) / 2, heading = (position.heading * Math.PI) / 180;
+  const nose: LatLon = [
+    position.lat + (ahead * Math.cos(heading)) / 111_000,
+    position.lon + (ahead * Math.sin(heading)) / 111_000, // close enough to the equator to ignore latitude
+  ];
   return airport.stands
     .filter((s) => standSizeFor(plan.aircraft) === "narrow" ? s.size === "narrow" : standFits(s, plan.aircraft))
-    .map((stand) => ({ stand, d: distanceNm([stand.lat, stand.lon], [position.lat, position.lon]) }))
+    .map((stand) => ({ stand, d: distanceNm([stand.lat, stand.lon], nose) }))
     .filter(({ d }) => d <= maxNm)
     .sort((a, b) => a.d - b.d)[0]?.stand;
 }
