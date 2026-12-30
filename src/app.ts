@@ -3,8 +3,8 @@ import { fetchMetar, fetchSnapshot, type Snapshot } from "./feed";
 import { distanceNm, parseWind, vorPosition, windComponents } from "./geo";
 import { drawAirfield, drawProcedures } from "./map";
 import { practiceFlights } from "./practice";
-import { freeStands, isDomestic, isTurboprop, nearestStand, parseLevel, reviewPlan, suggestSquawk } from "./rules";
-import type { Airport, Flight, PlanReview, Severity } from "./types";
+import { applyAmendment, freeStands, isDomestic, isTurboprop, nearestStand, parseLevel, planVersion, reviewPlan, suggestSquawk } from "./rules";
+import type { Airport, Amendment, Flight, FlightPlan, PlanReview, Severity } from "./types";
 
 const airport = data as Airport;
 const POSITIONS = ["DEL", "GND", "TWR", "APP"] as const;
@@ -12,7 +12,7 @@ type Position = (typeof POSITIONS)[number];
 const STAGES = ["Waiting", "Cleared", "Pushback", "Taxi", "Departed"] as const;
 type Stage = (typeof STAGES)[number];
 
-interface Memo { stage?: Stage; squawk?: string; stand?: string }
+interface Memo { stage?: Stage; squawk?: string; stand?: string; amendment?: Amendment }
 interface Saved { position: Position; runway: string; initialClimb: string; memos: Record<string, Memo> }
 
 const STORE = "atc-desk";
@@ -46,7 +46,8 @@ function el(tag: string, props: Record<string, unknown> = {}, ...children: (Node
   return node;
 }
 
-const flights = (): Flight[] => [...manual, ...(practice ? practiceFlights() : snapshot?.flights ?? [])];
+const publishedFlights = (): Flight[] => [...manual, ...(practice ? practiceFlights() : snapshot?.flights ?? [])];
+const flights = (): Flight[] => publishedFlights().map((f) => ({ ...f, plan: applyAmendment(f.plan, saved.memos[f.plan.callsign]?.amendment) }));
 const memo = (callsign: string): Memo => (saved.memos[callsign] ??= {});
 const distance = (f: Flight) => f.position ? distanceNm(vorPosition(airport), [f.position.lat, f.position.lon]) : Infinity;
 const onGround = (f: Flight) => !!f.position && distance(f) < 3 && f.position.groundspeed < 50;
@@ -72,8 +73,9 @@ function groups(): Group[] {
   const all = flights();
   const byDistance = (a: Flight, b: Flight) => distance(a) - distance(b);
   const departures = all.filter((f) => isDeparture(f) && stageOf(f) !== "Departed");
-  const connected = departures.filter((f) => f.position || manual.includes(f));
-  const arrivals = all.filter((f) => !isDeparture(f) && f.position && !onGround(f)).sort(byDistance);
+  const connected = departures.filter((f) => f.position || manual.some((m) => m.plan.callsign === f.plan.callsign));
+  const away = all.filter((f) => !isDeparture(f) && f.position && !onGround(f)).sort(byDistance);
+  const arrivals = away.filter((f) => f.position!.groundspeed >= 50);
   const landed = all.filter((f) => !isDeparture(f) && onGround(f));
   const stage = (...stages: Stage[]) => connected.filter((f) => stages.includes(stageOf(f)));
   const near = (nm: number) => arrivals.filter((f) => distance(f) <= nm);
@@ -96,6 +98,7 @@ function groups(): Group[] {
     ];
     case "APP": return [
       { name: "Inbound", flights: arrivals },
+      { name: "Not departed yet", flights: away.filter((f) => !arrivals.includes(f)) },
       { name: "Departed, within 100 NM", flights: all.filter((f) => isDeparture(f) && stageOf(f) === "Departed" && distance(f) <= 100).sort(byDistance) },
       { name: "Taxi", flights: stage("Taxi") },
     ];
@@ -227,11 +230,26 @@ function renderDetail() {
   const host = $("detail");
   if (!f) { host.replaceChildren(el("p", { class: "empty" }, "Select a flight to see its checks.")); return; }
   const { plan } = f;
+  const published = publishedFlights().find((x) => x.plan.callsign === selected)!.plan;
+  const amended = published.route !== plan.route || published.level !== plan.level;
   const body = isDeparture(f) ? departureDetail(f) : arrivalDetail(f);
   host.replaceChildren(
     el("div", { class: "title" }, el("b", {}, plan.callsign), el("span", {}, `${plan.aircraft} ${plan.departure} to ${plan.arrival}`)),
     ...body.filter((n): n is Node => !!n),
-    el("h3", {}, "Filed route"), el("p", { class: "route" }, `${plan.level} ${plan.route || "(none)"}`));
+    el("h3", {}, amended ? "Amended route" : "Filed route"), el("p", { class: "route" }, `${plan.level} ${plan.route || "(none)"}`),
+    el("div", { class: "actions" },
+      el("button", { type: "button", onclick: () => openAmend(plan) }, "Amend plan"),
+      amended && el("button", { type: "button", onclick: () => { delete memo(plan.callsign).amendment; save(); render(); } }, "Use filed plan")),
+    ...(amended ? [el("h3", {}, "Published on VATSIM"), el("p", { class: "route note" }, `${published.level} ${published.route || "(none)"}`)] : []));
+}
+
+let amending = "";
+function openAmend(plan: FlightPlan) {
+  amending = plan.callsign;
+  const dialog = $<HTMLDialogElement>("amend");
+  dialog.querySelector("input")!.value = plan.level;
+  dialog.querySelector("textarea")!.value = plan.route;
+  dialog.showModal();
 }
 
 function renderHeader() {
@@ -311,6 +329,16 @@ $<HTMLFormElement>("manual").addEventListener("submit", (event) => {
   render();
 });
 $("manualCancel").addEventListener("click", () => $<HTMLDialogElement>("manual").close());
+
+$("amend").addEventListener("submit", (event) => {
+  const fields = new FormData(event.target as HTMLFormElement);
+  const text = (name: string) => String(fields.get(name) ?? "").trim().replace(/\s+/g, " ").toUpperCase();
+  const published = publishedFlights().find((f) => f.plan.callsign === amending)?.plan;
+  if (published) memo(amending).amendment = { from: planVersion(published), route: text("route"), level: text("level") };
+  save();
+  render();
+});
+$("amendCancel").addEventListener("click", () => $<HTMLDialogElement>("amend").close());
 
 const tick = () => { $("clock").textContent = `${new Date().toISOString().slice(11, 16)}Z`; };
 tick();

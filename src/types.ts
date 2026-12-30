@@ -47,6 +47,9 @@ export interface FlightPlan {
   remarks: string;
 }
 
+/** A route or level the controller changed here. `from` is the published plan it replaces. */
+export interface Amendment { from: string; route: string; level: string }
+
 export interface Flight {
   plan: FlightPlan;
   /** Absent for pre-filed plans whose pilot is not connected. */

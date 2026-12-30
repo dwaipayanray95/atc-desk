@@ -36,6 +36,15 @@
     <div class="actions"><button type="button" id="manualCancel">Cancel</button><button class="primary" value="ok">Check plan</button></div>
   </form>
 </dialog>
+<dialog id="amend">
+  <form method="dialog">
+    <h2>Amend plan</h2>
+    <p class="note">Changes the checks in ATC-Desk only. Nothing is sent to EuroScope or VATSIM.</p>
+    <label>Cruise level<input name="level" required maxlength="6" autocomplete="off"></label>
+    <label>Route<textarea name="route" rows="5" required></textarea></label>
+    <div class="actions"><button type="button" id="amendCancel">Cancel</button><button class="primary" value="ok">Save amendment</button></div>
+  </form>
+</dialog>
 <script>/*JS*/</script>
 </body>
 </html>

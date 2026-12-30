@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import data from "../data/vrmm.json";
 import { distanceNm, exitTrack, parseWind, trueBearing, windComponents } from "../src/geo";
-import { freeStands, isLevelValid, parseLevel, parseRoute, reviewPlan, standsOverlap, suggestSquawk } from "../src/rules";
+import { applyAmendment, freeStands, isLevelValid, parseLevel, parseRoute, planVersion, reviewPlan, standsOverlap, suggestSquawk } from "../src/rules";
 import type { Airport, FlightPlan, LatLon } from "../src/types";
 
 const vrmm = data as Airport;
@@ -22,6 +22,14 @@ test("live example: SID and route do not join", () => {
   const p = { arrival: "WADD", level: "35000", route: "TENIV1A/36 GOKAM P756 RUXER/N0491F370 P756 OBDAL" };
   assert.deepEqual(titles(p), ["Route does not join the SID"]);
   assert.match(reviewPlan(vrmm, plan(p), "36").checks[0]!.detail, /GOKAM 2A/);
+});
+
+test("an amendment applies until the published plan changes", () => {
+  const filed = plan({ arrival: "WADD", level: "35000", route: "TENIV1A/36 GOKAM P756 RUXER" });
+  const amendment = { from: planVersion(filed), route: "TENIV1A TENIV P756 RUXER", level: "35000" };
+  assert.equal(reviewPlan(vrmm, applyAmendment(filed, amendment), "36").worst, "ok");
+  const refiled = { ...filed, route: "GOKAM P756 RUXER" };
+  assert.equal(applyAmendment(refiled, amendment), refiled);
 });
 
 test("wrong-runway, withdrawn and unknown SIDs", () => {

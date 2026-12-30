@@ -1,5 +1,5 @@
 import { distanceNm, exitTrack } from "./geo";
-import type { Airport, Check, Flight, FlightPlan, PlanReview, Procedure, RunwayId, Severity, Stand, StandSize } from "./types";
+import type { Airport, Amendment, Check, Flight, FlightPlan, PlanReview, Procedure, RunwayId, Severity, Stand, StandSize } from "./types";
 
 const PROCEDURE = /^([A-Z]{3,5})(\d[A-Z])$/;
 const AIRWAY = /^[A-Z]{1,2}\d{1,4}[A-Z]?$/;
@@ -152,6 +152,14 @@ export function reviewPlan(airport: Airport, plan: FlightPlan, runway: RunwayId)
   const order: Record<Severity, number> = { error: 0, warning: 1, ok: 2 };
   checks.sort((a, b) => order[a.severity] - order[b.severity]);
   return { checks, worst: checks[0]?.severity ?? "ok", sid, parity };
+}
+
+/** Identifies the published version of a plan, so an amendment lapses once a new one is filed. */
+export const planVersion = (plan: FlightPlan) => `${plan.departure} ${plan.arrival} ${plan.level} ${plan.route}`;
+
+export function applyAmendment(plan: FlightPlan, amendment?: Amendment): FlightPlan {
+  if (!amendment || amendment.from !== planVersion(plan)) return plan;
+  return { ...plan, route: amendment.route, level: amendment.level };
 }
 
 /** Next code in the allocated range that no listed flight is using. */
