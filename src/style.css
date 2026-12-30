@@ -1,0 +1,95 @@
+:root {
+  color-scheme: dark;
+  --bg: #14181a; --panel: #1b2023; --raised: #262d31; --line: #313a3f;
+  --text: #e6eaeb; --muted: #9aa7ac; --accent: #6cc4d8;
+  --ok: #7cc48a; --warning: #e9b44c; --error: #f2766b;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: var(--raised); border: 1px solid var(--line); border-radius: 5px; padding: 5px 11px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #0c1a1e; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+h2 { font-size: 15px; margin: 0; }
+h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 20px 0 6px; }
+p { margin: 4px 0; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.brand { font: 700 18px var(--mono); }
+.field { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.segmented, #positions { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.segmented button, #positions button { border: 0; background: none; padding: 4px 13px; border-radius: 4px; color: var(--muted); }
+.segmented button[aria-pressed=true], #positions button[aria-pressed=true] { background: var(--raised); color: var(--text); font-weight: 600; box-shadow: inset 0 -2px var(--accent); }
+#weather { font-family: var(--mono); font-size: 13px; }
+#weather .hint { color: var(--warning); font-family: "Segoe UI", system-ui, sans-serif; margin-left: 10px; }
+.right { margin-left: auto; display: flex; gap: 18px; align-items: center; color: var(--muted); }
+#clock { font: 600 17px var(--mono); color: var(--text); }
+#feed.bad { color: var(--error); }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 25%) minmax(360px, 1fr) minmax(360px, 38%); }
+main > section { min-height: 0; overflow: auto; }
+#list { border-right: 1px solid var(--line); background: var(--panel); }
+#detail { padding: 18px 22px 32px; }
+#map { position: relative; border-left: 1px solid var(--line); overflow: hidden; background: #101416; }
+
+.listhead { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 8px; }
+.group { padding: 12px 14px 4px; color: var(--muted); font-size: 13px; }
+.strip { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 8px 14px; }
+.strip:hover { background: #20272a; }
+.strip[aria-current=true] { background: var(--raised); box-shadow: inset 3px 0 var(--accent); }
+.strip b { font: 600 15px var(--mono); }
+.strip .sub { color: var(--muted); font-size: 13px; }
+.strip .end { text-align: right; }
+.mark { font-weight: 600; font-size: 13px; }
+.mark.ok, .check.ok .icon { color: var(--ok); } .mark.warning, .check.warning .icon { color: var(--warning); } .mark.error, .check.error .icon { color: var(--error); }
+.empty { padding: 14px; color: var(--muted); }
+.empty button { margin-top: 10px; color: var(--text); }
+
+.title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.title b { font: 700 24px var(--mono); }
+.title span { color: var(--muted); }
+.check { display: grid; grid-template-columns: 20px 1fr; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.check .icon { font-weight: 700; }
+.check div p { color: var(--muted); margin: 0; }
+.check.ok strong { font-weight: 500; }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 12px 18px; margin-top: 14px; }
+.facts dt { color: var(--muted); font-size: 13px; }
+.facts dd { margin: 0; font: 600 16px var(--mono); }
+.facts dd small { display: block; font: 13px/1.35 "Segoe UI", system-ui, sans-serif; color: var(--muted); }
+.facts input { width: 100%; padding: 1px 6px; font: 600 16px var(--mono); }
+input, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; }
+input::placeholder, textarea::placeholder { color: #75848a; }
+.route { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+.clearance { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 15px; }
+.actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.steps button[aria-pressed=true] { background: var(--accent); color: #0c1a1e; border-color: var(--accent); font-weight: 600; }
+.note { color: var(--muted); font-size: 13px; }
+
+.maptabs { position: absolute; top: 12px; left: 12px; z-index: 1; }
+#svg { width: 100%; height: 100%; display: block; }
+#svg text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+#svg .ring { fill: none; stroke: #232b2f; } #svg .path { fill: none; stroke: #3a464c; stroke-width: 1.2; }
+#svg .path.on { stroke: var(--accent); stroke-width: 2.5; } #svg .fix { fill: #66767d; } #svg .on.fix { fill: var(--accent); }
+#svg text.on { fill: var(--text); font-weight: 700; font-size: 13px; }
+#svg .rwy { stroke: #ccd4d7; stroke-linecap: butt; }
+#svg .ac { fill: var(--warning); } #svg text.ac { font-size: 12px; font-weight: 600; }
+#svg .ac.sel { fill: #fff; }
+#svg .stand { fill: #2f3a3f; stroke: #56656c; } #svg .stand.free { fill: #2a5136; stroke: var(--ok); } #svg .stand.busy { fill: #6b4a14; stroke: var(--warning); }
+
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; width: min(480px, 92vw); padding: 20px; }
+dialog::backdrop { background: #000a; }
+dialog label { display: block; color: var(--muted); margin-top: 12px; }
+dialog label input:not([type=checkbox]), dialog textarea { width: 100%; display: block; color: var(--text); margin-top: 3px; font-family: var(--mono); text-transform: uppercase; }
+dialog ::placeholder { text-transform: none; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+dialog .actions { justify-content: flex-end; }
+
+@media (max-width: 1050px) {
+  body { height: auto; min-height: 100vh; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  main > section { overflow: visible; border: 0; }
+  #map { height: 420px; border-top: 1px solid var(--line); }
+}

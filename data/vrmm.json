@@ -1,0 +1,612 @@
+{
+ "icao": "VRMM",
+ "name": "Velana International",
+ "source": "Maldives AIP VRMM AD 2, AIRAC AMDT 3/25 (10 JUL 25); vACC SRM crib sheet 22.10.10",
+ "vor": {"id": "MLE", "lat": 4.2065, "lon": 73.527611},
+ "magVar": -3,
+ "transitionAltitude": 11000,
+ "runways": [
+  {"id": "18", "trueHeading": 180, "lat": 4.208611, "lon": 73.530997},
+  {"id": "36", "trueHeading": 0, "lat": 4.185125, "lon": 73.531019}
+ ],
+ "frequencies": {"GND": "121.600", "TWR": "118.100", "APP": "119.700", "CTR": "123.900", "ATIS": "125.500"},
+ "squawks": {
+  "intlDeparture": ["7400", "7447"],
+  "intlArrival": ["7450", "7477"],
+  "domestic": ["0200", "0277"]
+ },
+ "holdingPoints": {
+  "36": {"jet": "D6 or D7", "turboprop": "D5", "northApron": "D4 or D5"},
+  "18": {"jet": "D3, or C holding position via D1/D2", "turboprop": "D4", "northApron": "D4, D3, or C holding position via D1/D2"}
+ },
+ "exits": {
+  "36": {"jet": "D3", "turboprop": "D4"},
+  "18": {"jet": "D6 or D7", "turboprop": "D5"}
+ },
+ "notes": {
+  "36": ["Noise abatement: runway heading until 3 DME MLE."],
+  "18": []
+ },
+ "waypoints": {
+  "MM420": [3.9725, 73.53111],
+  "MM621": [3.85528, 73.53139],
+  "AQAXA": [3.58972, 74.10833],
+  "MM422": [3.9725, 73.64806],
+  "MM524": [3.97278, 73.76472],
+  "MM429": [3.98389, 75.69139],
+  "TENIV": [3.98667, 76.275],
+  "MM526": [4.23, 74.31139],
+  "MM428": [4.76667, 75.45472],
+  "HOKEY": [5.10833, 76.12444],
+  "ATSON": [5.33861, 76.0375],
+  "MM425": [4.44472, 73.6475],
+  "MM426": [4.59556, 73.6475],
+  "PATLO": [5.44389, 74.51583],
+  "MM427": [5.22722, 73.50472],
+  "MUNUT": [5.52, 73.3425],
+  "MM421": [3.85528, 73.53139],
+  "ATISA": [3.35611, 73.52722],
+  "IGRAM": [3.40222, 73.25111],
+  "MISAQ": [3.48558, 73.06883],
+  "MM423": [3.9725, 73.41444],
+  "MM430": [3.97222, 73.18111],
+  "ESKOL": [3.79472, 72.7975],
+  "MM431": [5.9175, 72.04944],
+  "ELBET": [6.37083, 71.83306],
+  "MM424": [4.44472, 73.41389],
+  "PILIK": [4.93889, 73.21778],
+  "MM400": [4.42194, 73.53083],
+  "MM507": [4.69056, 73.29778],
+  "MM411": [5.94222, 72.20778],
+  "MM403": [4.42194, 73.41389],
+  "MM406": [4.42194, 73.18028],
+  "MM505": [3.94889, 73.41444],
+  "MM404": [3.83167, 73.41444],
+  "MM405": [4.65194, 73.48556],
+  "KAGUM": [5.0225, 73.41278],
+  "MM407": [4.61056, 73.69194],
+  "MM410": [5.25278, 74.24167],
+  "MM401": [4.42194, 73.6475],
+  "MM504": [4.42194, 73.76444],
+  "DOPDO": [4.54139, 74.28944],
+  "MM409": [5.13111, 75.58111],
+  "MM408": [4.80222, 75.13139],
+  "MM510": [4.96111, 75.64528],
+  "MM508": [4.2975, 74.48722],
+  "MM502": [3.94917, 73.64806],
+  "MM402": [3.83194, 73.64806],
+  "MM523": [4.2775, 73.76444],
+  "MM522": [4.445, 73.76444],
+  "OPARI": [4.44475, 73.53081],
+  "MM527": [4.10806, 75.70389],
+  "MM528": [4.88722, 75.40583],
+  "TUMSI": [4.445, 73.88111],
+  "MM529": [5.98, 72.14861],
+  "IDROK": [4.44444, 73.18028],
+  "MM521": [4.44444, 73.29722],
+  "MM525": [3.97222, 73.29778],
+  "DALSO": [3.36694, 73.38444],
+  "MM520": [4.56194, 73.53083],
+  "KABIK": [3.94917, 73.88139],
+  "MM503": [3.94917, 73.76472],
+  "BENKU": [3.94897, 73.53122],
+  "MM509": [4.69389, 75.17833],
+  "MM511": [5.87389, 72.11083],
+  "RONJI": [3.94861, 73.18111],
+  "MM506": [3.94861, 73.29778],
+  "MM501": [3.83167, 73.53111]
+ },
+ "sids": [
+  {
+   "name": "AQAXA 1B",
+   "fix": "AQAXA",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM421", "AQAXA"]
+  },
+  {
+   "name": "TENIV 1B",
+   "fix": "TENIV",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM422", "MM524", "MM429", "TENIV"]
+  },
+  {
+   "name": "HOKEY 1B",
+   "fix": "HOKEY",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM422", "MM524", "MM526", "MM428", "HOKEY"]
+  },
+  {
+   "name": "ATSON 1B",
+   "fix": "ATSON",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM422", "MM524", "MM526", "MM428", "ATSON"]
+  },
+  {
+   "name": "PATLO 1B",
+   "fix": "PATLO",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM422", "MM425", "MM426", "PATLO"]
+  },
+  {
+   "name": "MUNUT 1B",
+   "fix": "MUNUT",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM422", "MM425", "MM426", "MM427", "MUNUT"]
+  },
+  {
+   "name": "ATISA 1B",
+   "fix": "ATISA",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM421", "ATISA"]
+  },
+  {
+   "name": "IGRAM 1B",
+   "fix": "IGRAM",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM421", "IGRAM"]
+  },
+  {
+   "name": "MISAQ 1B",
+   "fix": "MISAQ",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM421", "MISAQ"]
+  },
+  {
+   "name": "ESKOL 1B",
+   "fix": "ESKOL",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM423", "MM430", "ESKOL"]
+  },
+  {
+   "name": "ELBET 1B",
+   "fix": "ELBET",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM423", "MM430", "MM431", "ELBET"]
+  },
+  {
+   "name": "PILIK 1B",
+   "fix": "PILIK",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MM420", "MM423", "MM424", "PILIK"]
+  },
+  {
+   "name": "ELBET 1A",
+   "fix": "ELBET",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM507", "MM411", "ELBET"]
+  },
+  {
+   "name": "ESKOL 1A",
+   "fix": "ESKOL",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM403", "MM406", "ESKOL"]
+  },
+  {
+   "name": "MISAQ 1A",
+   "fix": "MISAQ",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM403", "MM505", "MM404", "MISAQ"]
+  },
+  {
+   "name": "IGRAM 1A",
+   "fix": "IGRAM",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM403", "MM505", "MM404", "IGRAM"]
+  },
+  {
+   "name": "MUNUT 1A",
+   "fix": "MUNUT",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM405", "KAGUM", "MUNUT"]
+  },
+  {
+   "name": "PILIK 1A",
+   "fix": "PILIK",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM405", "PILIK"]
+  },
+  {
+   "name": "PATLO 1A",
+   "fix": "PATLO",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM407", "MM410", "PATLO"]
+  },
+  {
+   "name": "ATSON 1A",
+   "fix": "ATSON",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM401", "MM504", "DOPDO", "MM409", "ATSON"]
+  },
+  {
+   "name": "HOKEY 1A",
+   "fix": "HOKEY",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM401", "MM504", "DOPDO", "MM408", "MM510", "HOKEY"]
+  },
+  {
+   "name": "TENIV 1A",
+   "fix": "TENIV",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM401", "MM504", "MM508", "TENIV"]
+  },
+  {
+   "name": "AQAXA 1A",
+   "fix": "AQAXA",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM401", "MM502", "MM402", "AQAXA"]
+  },
+  {
+   "name": "ATISA 1A",
+   "fix": "ATISA",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MM400", "MM401", "MM502", "MM402", "ATISA"]
+  },
+  {
+   "name": "LELEM 2B",
+   "fix": "LELEM",
+   "runway": "18",
+   "type": "VOR",
+   "path": [],
+   "radial": 324
+  },
+  {
+   "name": "ESKOL 2B",
+   "fix": "ESKOL",
+   "runway": "18",
+   "type": "VOR",
+   "path": [],
+   "radial": 243
+  },
+  {
+   "name": "KAGUM 2D",
+   "fix": "KAGUM",
+   "runway": "18",
+   "type": "VOR",
+   "path": [],
+   "radial": 355
+  },
+  {
+   "name": "KAGUM 2B",
+   "fix": "KAGUM",
+   "runway": "18",
+   "type": "VOR",
+   "path": [],
+   "radial": 355
+  },
+  {
+   "name": "AQAXA 2B",
+   "fix": "AQAXA",
+   "runway": "18",
+   "type": "VOR",
+   "path": [],
+   "radial": 139
+  },
+  {
+   "name": "GOKAM 2B",
+   "fix": "GOKAM",
+   "runway": "18",
+   "type": "VOR",
+   "path": [],
+   "radial": 98
+  },
+  {
+   "name": "DOPDO 2B",
+   "fix": "DOPDO",
+   "runway": "18",
+   "type": "VOR",
+   "path": [],
+   "radial": 69
+  },
+  {
+   "name": "MUGBA 2B",
+   "fix": "MUGBA",
+   "runway": "18",
+   "type": "VOR",
+   "path": [],
+   "radial": 41
+  },
+  {
+   "name": "LELEM 2A",
+   "fix": "LELEM",
+   "runway": "36",
+   "type": "VOR",
+   "path": [],
+   "radial": 324
+  },
+  {
+   "name": "ESKOL 2A",
+   "fix": "ESKOL",
+   "runway": "36",
+   "type": "VOR",
+   "path": [],
+   "radial": 243
+  },
+  {
+   "name": "ATISA 2C",
+   "fix": "ATISA",
+   "runway": "36",
+   "type": "VOR",
+   "path": [],
+   "radial": 183
+  },
+  {
+   "name": "ATISA 2A",
+   "fix": "ATISA",
+   "runway": "36",
+   "type": "VOR",
+   "path": [],
+   "radial": 183
+  },
+  {
+   "name": "AQAXA 2A",
+   "fix": "AQAXA",
+   "runway": "36",
+   "type": "VOR",
+   "path": [],
+   "radial": 139
+  },
+  {
+   "name": "GOKAM 2A",
+   "fix": "GOKAM",
+   "runway": "36",
+   "type": "VOR",
+   "path": [],
+   "radial": 98
+  },
+  {
+   "name": "DOPDO 2A",
+   "fix": "DOPDO",
+   "runway": "36",
+   "type": "VOR",
+   "path": [],
+   "radial": 69
+  },
+  {
+   "name": "MUGBA 2A",
+   "fix": "MUGBA",
+   "runway": "36",
+   "type": "VOR",
+   "path": [],
+   "radial": 41
+  }
+ ],
+ "stars": [
+  {
+   "name": "AQAXA 1B",
+   "fix": "AQAXA",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["AQAXA", "MM524", "MM523", "MM522", "MM425", "OPARI"]
+  },
+  {
+   "name": "TENIV 1B",
+   "fix": "TENIV",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["TENIV", "MM527", "MM526", "MM523", "MM522", "MM425", "OPARI"]
+  },
+  {
+   "name": "HOKEY 1B",
+   "fix": "HOKEY",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["HOKEY", "MM528", "DOPDO", "TUMSI", "MM522", "MM425", "OPARI"]
+  },
+  {
+   "name": "ATSON 1B",
+   "fix": "ATSON",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["ATSON", "DOPDO", "TUMSI", "MM522", "MM425", "OPARI"]
+  },
+  {
+   "name": "PATLO 1B",
+   "fix": "PATLO",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["PATLO", "TUMSI", "MM522", "MM425", "OPARI"]
+  },
+  {
+   "name": "ELBET 1B",
+   "fix": "ELBET",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["ELBET", "MM529", "IDROK", "MM521", "MM424", "OPARI"]
+  },
+  {
+   "name": "ESKOL 1B",
+   "fix": "ESKOL",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["ESKOL", "IDROK", "MM521", "MM424", "OPARI"]
+  },
+  {
+   "name": "MISAQ 1B",
+   "fix": "MISAQ",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MISAQ", "MM525", "MM521", "MM424", "OPARI"]
+  },
+  {
+   "name": "DALSO 1B",
+   "fix": "DALSO",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["DALSO", "MM525", "MM521", "MM424", "OPARI"]
+  },
+  {
+   "name": "MUNUT 1B",
+   "fix": "MUNUT",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["MUNUT", "KAGUM", "MM520", "OPARI"]
+  },
+  {
+   "name": "PILIK 1B",
+   "fix": "PILIK",
+   "runway": "18",
+   "type": "RNAV",
+   "path": ["PILIK", "MM520", "OPARI"]
+  },
+  {
+   "name": "AQAXA 1A",
+   "fix": "AQAXA",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["AQAXA", "KABIK", "MM503", "MM502", "BENKU"]
+  },
+  {
+   "name": "TENIV 1A",
+   "fix": "TENIV",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["TENIV", "KABIK", "MM503", "MM502", "BENKU"]
+  },
+  {
+   "name": "HOKEY 1A",
+   "fix": "HOKEY",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["HOKEY", "MM510", "MM509", "MM508", "KABIK", "MM503", "MM502", "BENKU"]
+  },
+  {
+   "name": "ATSON 1A",
+   "fix": "ATSON",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["ATSON", "MM510", "MM509", "MM508", "KABIK", "MM503", "MM502", "BENKU"]
+  },
+  {
+   "name": "PATLO 1A",
+   "fix": "PATLO",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["PATLO", "MM504", "MM503", "MM502", "BENKU"]
+  },
+  {
+   "name": "MUNUT 1C",
+   "fix": "MUNUT",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MUNUT", "MM407", "MM504", "MM503", "MM502", "BENKU"]
+  },
+  {
+   "name": "ELBET 1A",
+   "fix": "ELBET",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["ELBET", "MM511", "RONJI", "MM506", "MM505", "BENKU"]
+  },
+  {
+   "name": "ESKOL 1A",
+   "fix": "ESKOL",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["ESKOL", "RONJI", "MM506", "MM505", "BENKU"]
+  },
+  {
+   "name": "MISAQ 1A",
+   "fix": "MISAQ",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MISAQ", "RONJI", "MM506", "MM505", "BENKU"]
+  },
+  {
+   "name": "DALSO 1A",
+   "fix": "DALSO",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["DALSO", "MM501", "BENKU"]
+  },
+  {
+   "name": "MUNUT 1A",
+   "fix": "MUNUT",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["MUNUT", "MM507", "MM506", "MM505", "BENKU"]
+  },
+  {
+   "name": "PILIK 1A",
+   "fix": "PILIK",
+   "runway": "36",
+   "type": "RNAV",
+   "path": ["PILIK", "MM507", "MM506", "MM505", "BENKU"]
+  }
+ ],
+ "stands": [
+  {"id": "A1", "lat": 4.190642, "lon": 73.527872, "size": "narrow", "apron": "Main"},
+  {"id": "A2", "lat": 4.190275, "lon": 73.52785, "size": "narrow", "apron": "Main"},
+  {"id": "A3", "lat": 4.189908, "lon": 73.527819, "size": "narrow", "apron": "Main"},
+  {"id": "A4", "lat": 4.189542, "lon": 73.527797, "size": "narrow", "apron": "Main"},
+  {"id": "A5", "lat": 4.189175, "lon": 73.527803, "size": "narrow", "apron": "Main"},
+  {"id": "A6", "lat": 4.188697, "lon": 73.527811, "size": "narrow", "apron": "Main"},
+  {"id": "A7", "lat": 4.188331, "lon": 73.527817, "size": "narrow", "apron": "Main"},
+  {"id": "A8", "lat": 4.187964, "lon": 73.527822, "size": "narrow", "apron": "Main"},
+  {"id": "A9", "lat": 4.187597, "lon": 73.527828, "size": "narrow", "apron": "Main"},
+  {"id": "1", "lat": 4.186825, "lon": 73.5275, "size": "A380", "apron": "Main"},
+  {"id": "1R", "lat": 4.186861, "lon": 73.5275, "size": "narrow", "apron": "Main"},
+  {"id": "1L", "lat": 4.186642, "lon": 73.527778, "size": "narrow", "apron": "Main"},
+  {"id": "2", "lat": 4.186036, "lon": 73.5275, "size": "A380", "apron": "Main"},
+  {"id": "2R", "lat": 4.186064, "lon": 73.5275, "size": "narrow", "apron": "Main"},
+  {"id": "2L", "lat": 4.185839, "lon": 73.527806, "size": "narrow", "apron": "Main"},
+  {"id": "3", "lat": 4.185267, "lon": 73.5275, "size": "wide", "apron": "Main"},
+  {"id": "3R", "lat": 4.185339, "lon": 73.5275, "size": "narrow", "apron": "Main"},
+  {"id": "3L", "lat": 4.185089, "lon": 73.527806, "size": "narrow", "apron": "Main"},
+  {"id": "4", "lat": 4.184506, "lon": 73.5275, "size": "wide", "apron": "Main"},
+  {"id": "4R", "lat": 4.184578, "lon": 73.527778, "size": "narrow", "apron": "Main"},
+  {"id": "4L", "lat": 4.184328, "lon": 73.527778, "size": "narrow", "apron": "Main"},
+  {"id": "5", "lat": 4.183747, "lon": 73.5275, "size": "wide", "apron": "Main"},
+  {"id": "5R", "lat": 4.183822, "lon": 73.527778, "size": "narrow", "apron": "Main"},
+  {"id": "5L", "lat": 4.183567, "lon": 73.527778, "size": "narrow", "apron": "Main"},
+  {"id": "6", "lat": 4.183056, "lon": 73.5275, "size": "wide", "apron": "Main"},
+  {"id": "6R", "lat": 4.183333, "lon": 73.527778, "size": "narrow", "apron": "Main"},
+  {"id": "6L", "lat": 4.183056, "lon": 73.527778, "size": "narrow", "apron": "Main"},
+  {"id": "7", "lat": 4.182114, "lon": 73.527478, "size": "wide", "apron": "Main"},
+  {"id": "7R", "lat": 4.182178, "lon": 73.527567, "size": "narrow", "apron": "Main"},
+  {"id": "7L", "lat": 4.181961, "lon": 73.527756, "size": "narrow", "apron": "Main"},
+  {"id": "8", "lat": 4.181356, "lon": 73.527492, "size": "wide", "apron": "Main"},
+  {"id": "8R", "lat": 4.181417, "lon": 73.527581, "size": "narrow", "apron": "Main"},
+  {"id": "8L", "lat": 4.1812, "lon": 73.527769, "size": "narrow", "apron": "Main"},
+  {"id": "9", "lat": 4.180594, "lon": 73.527503, "size": "wide", "apron": "Main"},
+  {"id": "9R", "lat": 4.180658, "lon": 73.527594, "size": "narrow", "apron": "Main"},
+  {"id": "9L", "lat": 4.180442, "lon": 73.527781, "size": "narrow", "apron": "Main"},
+  {"id": "A10", "lat": 4.179722, "lon": 73.527517, "size": "wide", "apron": "Main"},
+  {"id": "A11", "lat": 4.179067, "lon": 73.527528, "size": "wide", "apron": "Main"},
+  {"id": "A12", "lat": 4.178547, "lon": 73.527789, "size": "narrow", "apron": "Main"},
+  {"id": "F1R", "lat": 4.187258, "lon": 73.5338, "size": "narrow", "apron": "East"},
+  {"id": "F1L", "lat": 4.18765, "lon": 73.5338, "size": "narrow", "apron": "East"},
+  {"id": "F2", "lat": 4.186661, "lon": 73.53335, "size": "wide", "apron": "East"},
+  {"id": "F2R", "lat": 4.186467, "lon": 73.533803, "size": "narrow", "apron": "East"},
+  {"id": "F2L", "lat": 4.186858, "lon": 73.5338, "size": "narrow", "apron": "East"},
+  {"id": "F3", "lat": 4.185872, "lon": 73.53335, "size": "wide", "apron": "East"},
+  {"id": "F3R", "lat": 4.185675, "lon": 73.533803, "size": "narrow", "apron": "East"},
+  {"id": "F3L", "lat": 4.186069, "lon": 73.533803, "size": "narrow", "apron": "East"},
+  {"id": "F4", "lat": 4.185081, "lon": 73.53335, "size": "wide", "apron": "East"},
+  {"id": "F4R", "lat": 4.184883, "lon": 73.533803, "size": "narrow", "apron": "East"},
+  {"id": "F4L", "lat": 4.185278, "lon": 73.533803, "size": "narrow", "apron": "East"}
+ ]
+}

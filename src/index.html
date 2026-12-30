@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATC-Desk</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <strong class="brand">VRMM</strong>
+  <nav id="positions" role="group" aria-label="Position"></nav>
+  <div class="field"><span>Runway</span><div id="runways" class="segmented" role="group" aria-label="Active runway"></div></div>
+  <div id="weather"></div>
+  <div class="right"><span id="feed" role="status"></span><time id="clock"></time></div>
+</header>
+<main>
+  <section id="list" aria-label="Flights"></section>
+  <section id="detail" aria-label="Selected flight"></section>
+  <section id="map" aria-label="Map">
+    <div class="maptabs segmented" id="views" role="group" aria-label="Map view"></div>
+    <svg id="svg" role="img" aria-label="Map"></svg>
+  </section>
+</main>
+<dialog id="manual">
+  <form method="dialog">
+    <h2>Check a flight plan</h2>
+    <div class="grid">
+      <label>Callsign<input name="callsign" required maxlength="10" autocomplete="off"></label>
+      <label>Aircraft<input name="aircraft" placeholder="A20N" maxlength="4" autocomplete="off"></label>
+      <label>Destination<input name="arrival" placeholder="VOBL" required maxlength="4" autocomplete="off"></label>
+      <label>Cruise level<input name="level" placeholder="FL340" required maxlength="6" autocomplete="off"></label>
+    </div>
+    <label>Route<textarea name="route" rows="3" required placeholder="ELBET L894 KITAL"></textarea></label>
+    <label class="tick"><input type="checkbox" name="rnav" checked> RNAV 1 capable</label>
+    <div class="actions"><button type="button" id="manualCancel">Cancel</button><button class="primary" value="ok">Check plan</button></div>
+  </form>
+</dialog>
+<script>/*JS*/</script>
+</body>
+</html>
