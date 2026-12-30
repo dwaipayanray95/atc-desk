@@ -1,2 +1,5 @@
 node_modules/
 .tmp/
+# Licensed sector files must never be published
+*.sct
+*.ese

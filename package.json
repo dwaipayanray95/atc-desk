@@ -1,12 +1,12 @@
 {
   "name": "atc-desk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
     "check": "tsc --noEmit",
-    "test": "esbuild test/rules.test.ts --bundle --platform=node --format=esm --outfile=.tmp/rules.test.mjs --log-level=warning && node --test .tmp/rules.test.mjs"
+    "test": "esbuild test/*.test.ts --bundle --platform=node --format=esm --loader:.txt=text --outdir=.tmp --out-extension:.js=.mjs --log-level=warning && node --test .tmp/*.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

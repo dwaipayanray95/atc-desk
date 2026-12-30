@@ -1,3 +1,4 @@
+import type { Station } from "./clearance";
 import type { Flight, FlightPlan } from "./types";
 
 const FEED = "https://data.vatsim.net/v3/vatsim-data.json";
@@ -21,7 +22,7 @@ interface RawFeed {
 export interface Snapshot {
   updated: Date;
   flights: Flight[];
-  stations: { callsign: string; frequency: string; atisCode?: string }[];
+  stations: Station[];
   usedSquawks: Set<string>;
 }
 

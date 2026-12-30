@@ -2,7 +2,7 @@ import { distanceNm, exitTrack } from "./geo";
 import type { Airport, Amendment, Check, Flight, FlightPlan, PlanReview, Procedure, RunwayId, Severity, Stand, StandSize } from "./types";
 
 const PROCEDURE = /^([A-Z]{3,5})(\d[A-Z])$/;
-const AIRWAY = /^[A-Z]{1,2}\d{1,4}[A-Z]?$/;
+export const AIRWAY = /^[A-Z]{1,2}\d{1,4}[A-Z]?$/;
 
 export interface ParsedRoute {
   sid?: { name: string; fix: string };

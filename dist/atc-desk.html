@@ -13,7 +13,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
-button, input, textarea { font: inherit; color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
 button { background: var(--raised); border: 1px solid var(--line); border-radius: 5px; padding: 5px 11px; cursor: pointer; }
 button:hover { border-color: var(--muted); }
 button.primary { background: var(--accent); border-color: var(--accent); color: #0c1a1e; font-weight: 600; }
@@ -41,7 +41,17 @@ main > section { min-height: 0; overflow: auto; }
 #map { position: relative; border-left: 1px solid var(--line); overflow: hidden; background: #101416; }
 
 .listhead { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 8px; }
-.group { padding: 12px 14px 4px; color: var(--muted); font-size: 13px; }
+.group { margin: 0; padding: 13px 14px 4px; }
+.strip i { font-style: normal; color: var(--muted); font-weight: 400; }
+.strip .note2 { grid-column: 1 / -1; color: var(--accent); }
+.gap { padding: 2px 14px; font-size: 13px; color: var(--muted); border-top: 1px dashed var(--line); } .gap.warning { color: var(--warning); }
+.alert { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border-top: 1px solid var(--line); }
+.alert.error { background: #4a211d; } .alert.warning { background: #3f3318; }
+.alert .go { flex: 1; text-align: left; border: 0; background: none; padding: 0; } .alert b { font-family: var(--mono); }
+.alert button:last-child { padding: 2px 8px; font-size: 13px; background: none; }
+.runway { padding: 10px 14px; border-top: 1px solid var(--line); background: var(--raised); }
+.sub { color: var(--muted); font-size: 13px; } .mono { font-family: var(--mono); }
+.mark.warning { color: var(--warning); } .mark.ok { color: var(--ok); }
 .strip { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 8px 14px; }
 .strip:hover { background: #20272a; }
 .strip[aria-current=true] { background: var(--raised); box-shadow: inset 3px 0 var(--accent); }
@@ -64,34 +74,39 @@ main > section { min-height: 0; overflow: auto; }
 .facts dt { color: var(--muted); font-size: 13px; }
 .facts dd { margin: 0; font: 600 16px var(--mono); }
 .facts dd small { display: block; font: 13px/1.35 "Segoe UI", system-ui, sans-serif; color: var(--muted); }
-.facts input { width: 100%; padding: 1px 6px; font: 600 16px var(--mono); }
-input, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; }
+.facts input, .facts select { width: 100%; padding: 1px 6px; font: 600 16px var(--mono); }
+input, textarea, select { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; }
 input::placeholder, textarea::placeholder { color: #75848a; }
 .route { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
 .clearance { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 15px; }
 .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-.steps { display: flex; flex-wrap: wrap; gap: 6px; }
-.steps button[aria-pressed=true] { background: var(--accent); color: #0c1a1e; border-color: var(--accent); font-weight: 600; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
+.stands { display: flex; flex-wrap: wrap; gap: 5px; } .stands button { font-family: var(--mono); padding: 3px 9px; }
+.stands button[aria-pressed=true] { background: var(--accent); color: #0c1a1e; border-color: var(--accent); }
+#detail > input { width: 100%; }
+.readback { border: 1px solid var(--line); border-radius: 5px; margin: 14px 0 0; padding: 6px 12px 10px; display: flex; flex-wrap: wrap; gap: 4px 18px; } .readback legend { color: var(--muted); font-size: 13px; }
 .note { color: var(--muted); font-size: 13px; }
 
 .maptabs { position: absolute; top: 12px; left: 12px; z-index: 1; }
-#svg { width: 100%; height: 100%; display: block; }
-#svg text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.zoom { position: absolute; top: 12px; right: 12px; z-index: 1; display: flex; gap: 4px; }
+#svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#svg text { font-family: var(--mono); font-size: 11px; fill: #b3bec2; paint-order: stroke; stroke: #101416cc; stroke-width: 3px; user-select: none; }
+#svg text.faint { fill: #7f8d93; } #svg text.on { fill: var(--text); font-weight: 700; font-size: 13px; }
 #svg .ring { fill: none; stroke: #232b2f; } #svg .path { fill: none; stroke: #3a464c; stroke-width: 1.2; }
-#svg .path.on { stroke: var(--accent); stroke-width: 2.5; } #svg .fix { fill: #66767d; } #svg .on.fix { fill: var(--accent); }
-#svg text.on { fill: var(--text); font-weight: 700; font-size: 13px; }
-#svg .rwy { stroke: #ccd4d7; stroke-linecap: butt; }
-#svg .ac { fill: var(--warning); } #svg text.ac { font-size: 12px; font-weight: 600; }
-#svg .ac.sel { fill: #fff; }
-#svg .stand { fill: #2f3a3f; stroke: #56656c; } #svg .stand.free { fill: #2a5136; stroke: var(--ok); } #svg .stand.busy { fill: #6b4a14; stroke: var(--warning); }
+#svg .path.on { stroke: var(--accent); stroke-width: 2.5; } #svg .fix { fill: #66767d; } #svg .fix.on { fill: var(--accent); }
+#svg .rwy { stroke: #05080a; fill: none; } #svg .twy { stroke: #353e43; fill: none; stroke-linejoin: round; } #svg .twyline { stroke: #75641f; fill: none; stroke-width: 1; }
+#svg .apron { fill: #2a3236; } #svg .building { fill: #1c2225; stroke: #3c474d; } #svg text.twylabel { fill: #f0d264; font-weight: 700; font-size: 12px; }
+#svg .taxiroute { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 7 5; }
+#svg .ac { fill: var(--warning); } #svg text.ac { font-size: 12px; font-weight: 700; } #svg .ac.sel { fill: #fff; } #svg text.acsub { fill: #d3c49c; }
+#svg .stand { fill: #3a464c; stroke: #75858c; } #svg .stand.free { fill: #2a5136; stroke: var(--ok); } #svg .stand.busy { fill: #6b4a14; stroke: var(--warning); }
 
 dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; width: min(480px, 92vw); padding: 20px; }
 dialog::backdrop { background: #000a; }
 dialog label { display: block; color: var(--muted); margin-top: 12px; }
-dialog label input:not([type=checkbox]), dialog textarea { width: 100%; display: block; color: var(--text); margin-top: 3px; font-family: var(--mono); text-transform: uppercase; }
+dialog label input:not([type=checkbox]), dialog label select, dialog textarea { width: 100%; display: block; color: var(--text); margin-top: 3px; font-family: var(--mono); text-transform: uppercase; }
 dialog ::placeholder { text-transform: none; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
-dialog .actions { justify-content: flex-end; }
+dialog h3 { margin-top: 22px; } dialog > .actions, dialog form .actions { justify-content: flex-end; }
 
 @media (max-width: 1050px) {
   body { height: auto; min-height: 100vh; }
@@ -99,6 +114,8 @@ dialog .actions { justify-content: flex-end; }
   main > section { overflow: visible; border: 0; }
   #map { height: 420px; border-top: 1px solid var(--line); }
 }
+
+.listhead { flex-wrap: nowrap; } .listhead > span { white-space: nowrap; } .listhead button { padding: 5px 9px; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -107,13 +124,18 @@ dialog .actions { justify-content: flex-end; }
   <nav id="positions" role="group" aria-label="Position"></nav>
   <div class="field"><span>Runway</span><div id="runways" class="segmented" role="group" aria-label="Active runway"></div></div>
   <div id="weather"></div>
-  <div class="right"><span id="feed" role="status"></span><time id="clock"></time></div>
+  <div class="right"><span id="feed" role="status"></span><time id="clock"></time><button type="button" id="openSettings">Settings</button></div>
 </header>
 <main>
-  <section id="list" aria-label="Flights"></section>
+  <section id="list" aria-label="Flights">
+    <div class="listhead"><h2 id="listTitle">Live flights</h2><span><button type="button" id="openManual">Check a plan</button> <button type="button" id="practice">Practice</button></span></div>
+    <div id="alerts" role="alert"></div>
+    <div id="strips"></div>
+  </section>
   <section id="detail" aria-label="Selected flight"></section>
   <section id="map" aria-label="Map">
     <div class="maptabs segmented" id="views" role="group" aria-label="Map view"></div>
+    <div class="zoom"><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset">Reset</button></div>
     <svg id="svg" role="img" aria-label="Map"></svg>
   </section>
 </main>
@@ -126,9 +148,10 @@ dialog .actions { justify-content: flex-end; }
       <label>Destination<input name="arrival" placeholder="VOBL" required maxlength="4" autocomplete="off"></label>
       <label>Cruise level<input name="level" placeholder="FL340" required maxlength="6" autocomplete="off"></label>
     </div>
+    <label>Flight rules<select name="rules"><option value="I">IFR</option><option value="V">VFR</option></select></label>
     <label>Route<textarea name="route" rows="3" required placeholder="ELBET L894 KITAL"></textarea></label>
     <label class="tick"><input type="checkbox" name="rnav" checked> RNAV 1 capable</label>
-    <div class="actions"><button type="button" id="manualCancel">Cancel</button><button class="primary" value="ok">Check plan</button></div>
+    <div class="actions"><button type="button" data-close>Cancel</button><button class="primary" value="ok">Check plan</button></div>
   </form>
 </dialog>
 <dialog id="amend">
@@ -137,10 +160,3295 @@ dialog .actions { justify-content: flex-end; }
     <p class="note">Changes the checks in ATC-Desk only. Nothing is sent to EuroScope or VATSIM.</p>
     <label>Cruise level<input name="level" required maxlength="6" autocomplete="off"></label>
     <label>Route<textarea name="route" rows="5" required></textarea></label>
-    <div class="actions"><button type="button" id="amendCancel">Cancel</button><button class="primary" value="ok">Save amendment</button></div>
+    <div class="actions"><button type="button" data-close>Cancel</button><button class="primary" value="ok">Save amendment</button></div>
   </form>
 </dialog>
-<script>"use strict";(()=>{var dt={icao:"VRMM",name:"Velana International",source:"Maldives AIP VRMM AD 2, AIRAC AMDT 3/25 (10 JUL 25); vACC SRM crib sheet 22.10.10",vor:{id:"MLE",lat:4.2065,lon:73.527611},magVar:-3,transitionAltitude:11e3,runways:[{id:"18",trueHeading:180,lat:4.208611,lon:73.530997},{id:"36",trueHeading:0,lat:4.185125,lon:73.531019}],frequencies:{GND:"121.600",TWR:"118.100",APP:"119.700",CTR:"123.900",ATIS:"125.500"},squawks:{intlDeparture:["7400","7447"],intlArrival:["7450","7477"],domestic:["0200","0277"]},holdingPoints:{"36":{jet:"D6 or D7",turboprop:"D5",northApron:"D4 or D5"},"18":{jet:"D3, or C holding position via D1/D2",turboprop:"D4",northApron:"D4, D3, or C holding position via D1/D2"}},exits:{"36":{jet:"D3",turboprop:"D4"},"18":{jet:"D6 or D7",turboprop:"D5"}},notes:{"36":["Noise abatement: runway heading until 3 DME MLE."],"18":[]},waypoints:{MM420:[3.9725,73.53111],MM621:[3.85528,73.53139],AQAXA:[3.58972,74.10833],MM422:[3.9725,73.64806],MM524:[3.97278,73.76472],MM429:[3.98389,75.69139],TENIV:[3.98667,76.275],MM526:[4.23,74.31139],MM428:[4.76667,75.45472],HOKEY:[5.10833,76.12444],ATSON:[5.33861,76.0375],MM425:[4.44472,73.6475],MM426:[4.59556,73.6475],PATLO:[5.44389,74.51583],MM427:[5.22722,73.50472],MUNUT:[5.52,73.3425],MM421:[3.85528,73.53139],ATISA:[3.35611,73.52722],IGRAM:[3.40222,73.25111],MISAQ:[3.48558,73.06883],MM423:[3.9725,73.41444],MM430:[3.97222,73.18111],ESKOL:[3.79472,72.7975],MM431:[5.9175,72.04944],ELBET:[6.37083,71.83306],MM424:[4.44472,73.41389],PILIK:[4.93889,73.21778],MM400:[4.42194,73.53083],MM507:[4.69056,73.29778],MM411:[5.94222,72.20778],MM403:[4.42194,73.41389],MM406:[4.42194,73.18028],MM505:[3.94889,73.41444],MM404:[3.83167,73.41444],MM405:[4.65194,73.48556],KAGUM:[5.0225,73.41278],MM407:[4.61056,73.69194],MM410:[5.25278,74.24167],MM401:[4.42194,73.6475],MM504:[4.42194,73.76444],DOPDO:[4.54139,74.28944],MM409:[5.13111,75.58111],MM408:[4.80222,75.13139],MM510:[4.96111,75.64528],MM508:[4.2975,74.48722],MM502:[3.94917,73.64806],MM402:[3.83194,73.64806],MM523:[4.2775,73.76444],MM522:[4.445,73.76444],OPARI:[4.44475,73.53081],MM527:[4.10806,75.70389],MM528:[4.88722,75.40583],TUMSI:[4.445,73.88111],MM529:[5.98,72.14861],IDROK:[4.44444,73.18028],MM521:[4.44444,73.29722],MM525:[3.97222,73.29778],DALSO:[3.36694,73.38444],MM520:[4.56194,73.53083],KABIK:[3.94917,73.88139],MM503:[3.94917,73.76472],BENKU:[3.94897,73.53122],MM509:[4.69389,75.17833],MM511:[5.87389,72.11083],RONJI:[3.94861,73.18111],MM506:[3.94861,73.29778],MM501:[3.83167,73.53111]},sids:[{name:"AQAXA 1B",fix:"AQAXA",runway:"18",type:"RNAV",path:["MM420","MM421","AQAXA"]},{name:"TENIV 1B",fix:"TENIV",runway:"18",type:"RNAV",path:["MM420","MM422","MM524","MM429","TENIV"]},{name:"HOKEY 1B",fix:"HOKEY",runway:"18",type:"RNAV",path:["MM420","MM422","MM524","MM526","MM428","HOKEY"]},{name:"ATSON 1B",fix:"ATSON",runway:"18",type:"RNAV",path:["MM420","MM422","MM524","MM526","MM428","ATSON"]},{name:"PATLO 1B",fix:"PATLO",runway:"18",type:"RNAV",path:["MM420","MM422","MM425","MM426","PATLO"]},{name:"MUNUT 1B",fix:"MUNUT",runway:"18",type:"RNAV",path:["MM420","MM422","MM425","MM426","MM427","MUNUT"]},{name:"ATISA 1B",fix:"ATISA",runway:"18",type:"RNAV",path:["MM420","MM421","ATISA"]},{name:"IGRAM 1B",fix:"IGRAM",runway:"18",type:"RNAV",path:["MM420","MM421","IGRAM"]},{name:"MISAQ 1B",fix:"MISAQ",runway:"18",type:"RNAV",path:["MM420","MM421","MISAQ"]},{name:"ESKOL 1B",fix:"ESKOL",runway:"18",type:"RNAV",path:["MM420","MM423","MM430","ESKOL"]},{name:"ELBET 1B",fix:"ELBET",runway:"18",type:"RNAV",path:["MM420","MM423","MM430","MM431","ELBET"]},{name:"PILIK 1B",fix:"PILIK",runway:"18",type:"RNAV",path:["MM420","MM423","MM424","PILIK"]},{name:"ELBET 1A",fix:"ELBET",runway:"36",type:"RNAV",path:["MM400","MM507","MM411","ELBET"]},{name:"ESKOL 1A",fix:"ESKOL",runway:"36",type:"RNAV",path:["MM400","MM403","MM406","ESKOL"]},{name:"MISAQ 1A",fix:"MISAQ",runway:"36",type:"RNAV",path:["MM400","MM403","MM505","MM404","MISAQ"]},{name:"IGRAM 1A",fix:"IGRAM",runway:"36",type:"RNAV",path:["MM400","MM403","MM505","MM404","IGRAM"]},{name:"MUNUT 1A",fix:"MUNUT",runway:"36",type:"RNAV",path:["MM400","MM405","KAGUM","MUNUT"]},{name:"PILIK 1A",fix:"PILIK",runway:"36",type:"RNAV",path:["MM400","MM405","PILIK"]},{name:"PATLO 1A",fix:"PATLO",runway:"36",type:"RNAV",path:["MM400","MM407","MM410","PATLO"]},{name:"ATSON 1A",fix:"ATSON",runway:"36",type:"RNAV",path:["MM400","MM401","MM504","DOPDO","MM409","ATSON"]},{name:"HOKEY 1A",fix:"HOKEY",runway:"36",type:"RNAV",path:["MM400","MM401","MM504","DOPDO","MM408","MM510","HOKEY"]},{name:"TENIV 1A",fix:"TENIV",runway:"36",type:"RNAV",path:["MM400","MM401","MM504","MM508","TENIV"]},{name:"AQAXA 1A",fix:"AQAXA",runway:"36",type:"RNAV",path:["MM400","MM401","MM502","MM402","AQAXA"]},{name:"ATISA 1A",fix:"ATISA",runway:"36",type:"RNAV",path:["MM400","MM401","MM502","MM402","ATISA"]},{name:"LELEM 2B",fix:"LELEM",runway:"18",type:"VOR",path:[],radial:324},{name:"ESKOL 2B",fix:"ESKOL",runway:"18",type:"VOR",path:[],radial:243},{name:"KAGUM 2D",fix:"KAGUM",runway:"18",type:"VOR",path:[],radial:355},{name:"KAGUM 2B",fix:"KAGUM",runway:"18",type:"VOR",path:[],radial:355},{name:"AQAXA 2B",fix:"AQAXA",runway:"18",type:"VOR",path:[],radial:139},{name:"GOKAM 2B",fix:"GOKAM",runway:"18",type:"VOR",path:[],radial:98},{name:"DOPDO 2B",fix:"DOPDO",runway:"18",type:"VOR",path:[],radial:69},{name:"MUGBA 2B",fix:"MUGBA",runway:"18",type:"VOR",path:[],radial:41},{name:"LELEM 2A",fix:"LELEM",runway:"36",type:"VOR",path:[],radial:324},{name:"ESKOL 2A",fix:"ESKOL",runway:"36",type:"VOR",path:[],radial:243},{name:"ATISA 2C",fix:"ATISA",runway:"36",type:"VOR",path:[],radial:183},{name:"ATISA 2A",fix:"ATISA",runway:"36",type:"VOR",path:[],radial:183},{name:"AQAXA 2A",fix:"AQAXA",runway:"36",type:"VOR",path:[],radial:139},{name:"GOKAM 2A",fix:"GOKAM",runway:"36",type:"VOR",path:[],radial:98},{name:"DOPDO 2A",fix:"DOPDO",runway:"36",type:"VOR",path:[],radial:69},{name:"MUGBA 2A",fix:"MUGBA",runway:"36",type:"VOR",path:[],radial:41}],stars:[{name:"AQAXA 1B",fix:"AQAXA",runway:"18",type:"RNAV",path:["AQAXA","MM524","MM523","MM522","MM425","OPARI"]},{name:"TENIV 1B",fix:"TENIV",runway:"18",type:"RNAV",path:["TENIV","MM527","MM526","MM523","MM522","MM425","OPARI"]},{name:"HOKEY 1B",fix:"HOKEY",runway:"18",type:"RNAV",path:["HOKEY","MM528","DOPDO","TUMSI","MM522","MM425","OPARI"]},{name:"ATSON 1B",fix:"ATSON",runway:"18",type:"RNAV",path:["ATSON","DOPDO","TUMSI","MM522","MM425","OPARI"]},{name:"PATLO 1B",fix:"PATLO",runway:"18",type:"RNAV",path:["PATLO","TUMSI","MM522","MM425","OPARI"]},{name:"ELBET 1B",fix:"ELBET",runway:"18",type:"RNAV",path:["ELBET","MM529","IDROK","MM521","MM424","OPARI"]},{name:"ESKOL 1B",fix:"ESKOL",runway:"18",type:"RNAV",path:["ESKOL","IDROK","MM521","MM424","OPARI"]},{name:"MISAQ 1B",fix:"MISAQ",runway:"18",type:"RNAV",path:["MISAQ","MM525","MM521","MM424","OPARI"]},{name:"DALSO 1B",fix:"DALSO",runway:"18",type:"RNAV",path:["DALSO","MM525","MM521","MM424","OPARI"]},{name:"MUNUT 1B",fix:"MUNUT",runway:"18",type:"RNAV",path:["MUNUT","KAGUM","MM520","OPARI"]},{name:"PILIK 1B",fix:"PILIK",runway:"18",type:"RNAV",path:["PILIK","MM520","OPARI"]},{name:"AQAXA 1A",fix:"AQAXA",runway:"36",type:"RNAV",path:["AQAXA","KABIK","MM503","MM502","BENKU"]},{name:"TENIV 1A",fix:"TENIV",runway:"36",type:"RNAV",path:["TENIV","KABIK","MM503","MM502","BENKU"]},{name:"HOKEY 1A",fix:"HOKEY",runway:"36",type:"RNAV",path:["HOKEY","MM510","MM509","MM508","KABIK","MM503","MM502","BENKU"]},{name:"ATSON 1A",fix:"ATSON",runway:"36",type:"RNAV",path:["ATSON","MM510","MM509","MM508","KABIK","MM503","MM502","BENKU"]},{name:"PATLO 1A",fix:"PATLO",runway:"36",type:"RNAV",path:["PATLO","MM504","MM503","MM502","BENKU"]},{name:"MUNUT 1C",fix:"MUNUT",runway:"36",type:"RNAV",path:["MUNUT","MM407","MM504","MM503","MM502","BENKU"]},{name:"ELBET 1A",fix:"ELBET",runway:"36",type:"RNAV",path:["ELBET","MM511","RONJI","MM506","MM505","BENKU"]},{name:"ESKOL 1A",fix:"ESKOL",runway:"36",type:"RNAV",path:["ESKOL","RONJI","MM506","MM505","BENKU"]},{name:"MISAQ 1A",fix:"MISAQ",runway:"36",type:"RNAV",path:["MISAQ","RONJI","MM506","MM505","BENKU"]},{name:"DALSO 1A",fix:"DALSO",runway:"36",type:"RNAV",path:["DALSO","MM501","BENKU"]},{name:"MUNUT 1A",fix:"MUNUT",runway:"36",type:"RNAV",path:["MUNUT","MM507","MM506","MM505","BENKU"]},{name:"PILIK 1A",fix:"PILIK",runway:"36",type:"RNAV",path:["PILIK","MM507","MM506","MM505","BENKU"]}],stands:[{id:"A1",lat:4.190642,lon:73.527872,size:"narrow",apron:"Main"},{id:"A2",lat:4.190275,lon:73.52785,size:"narrow",apron:"Main"},{id:"A3",lat:4.189908,lon:73.527819,size:"narrow",apron:"Main"},{id:"A4",lat:4.189542,lon:73.527797,size:"narrow",apron:"Main"},{id:"A5",lat:4.189175,lon:73.527803,size:"narrow",apron:"Main"},{id:"A6",lat:4.188697,lon:73.527811,size:"narrow",apron:"Main"},{id:"A7",lat:4.188331,lon:73.527817,size:"narrow",apron:"Main"},{id:"A8",lat:4.187964,lon:73.527822,size:"narrow",apron:"Main"},{id:"A9",lat:4.187597,lon:73.527828,size:"narrow",apron:"Main"},{id:"1",lat:4.186825,lon:73.5275,size:"A380",apron:"Main"},{id:"1R",lat:4.186861,lon:73.5275,size:"narrow",apron:"Main"},{id:"1L",lat:4.186642,lon:73.527778,size:"narrow",apron:"Main"},{id:"2",lat:4.186036,lon:73.5275,size:"A380",apron:"Main"},{id:"2R",lat:4.186064,lon:73.5275,size:"narrow",apron:"Main"},{id:"2L",lat:4.185839,lon:73.527806,size:"narrow",apron:"Main"},{id:"3",lat:4.185267,lon:73.5275,size:"wide",apron:"Main"},{id:"3R",lat:4.185339,lon:73.5275,size:"narrow",apron:"Main"},{id:"3L",lat:4.185089,lon:73.527806,size:"narrow",apron:"Main"},{id:"4",lat:4.184506,lon:73.5275,size:"wide",apron:"Main"},{id:"4R",lat:4.184578,lon:73.527778,size:"narrow",apron:"Main"},{id:"4L",lat:4.184328,lon:73.527778,size:"narrow",apron:"Main"},{id:"5",lat:4.183747,lon:73.5275,size:"wide",apron:"Main"},{id:"5R",lat:4.183822,lon:73.527778,size:"narrow",apron:"Main"},{id:"5L",lat:4.183567,lon:73.527778,size:"narrow",apron:"Main"},{id:"6",lat:4.183056,lon:73.5275,size:"wide",apron:"Main"},{id:"6R",lat:4.183333,lon:73.527778,size:"narrow",apron:"Main"},{id:"6L",lat:4.183056,lon:73.527778,size:"narrow",apron:"Main"},{id:"7",lat:4.182114,lon:73.527478,size:"wide",apron:"Main"},{id:"7R",lat:4.182178,lon:73.527567,size:"narrow",apron:"Main"},{id:"7L",lat:4.181961,lon:73.527756,size:"narrow",apron:"Main"},{id:"8",lat:4.181356,lon:73.527492,size:"wide",apron:"Main"},{id:"8R",lat:4.181417,lon:73.527581,size:"narrow",apron:"Main"},{id:"8L",lat:4.1812,lon:73.527769,size:"narrow",apron:"Main"},{id:"9",lat:4.180594,lon:73.527503,size:"wide",apron:"Main"},{id:"9R",lat:4.180658,lon:73.527594,size:"narrow",apron:"Main"},{id:"9L",lat:4.180442,lon:73.527781,size:"narrow",apron:"Main"},{id:"A10",lat:4.179722,lon:73.527517,size:"wide",apron:"Main"},{id:"A11",lat:4.179067,lon:73.527528,size:"wide",apron:"Main"},{id:"A12",lat:4.178547,lon:73.527789,size:"narrow",apron:"Main"},{id:"F1R",lat:4.187258,lon:73.5338,size:"narrow",apron:"East"},{id:"F1L",lat:4.18765,lon:73.5338,size:"narrow",apron:"East"},{id:"F2",lat:4.186661,lon:73.53335,size:"wide",apron:"East"},{id:"F2R",lat:4.186467,lon:73.533803,size:"narrow",apron:"East"},{id:"F2L",lat:4.186858,lon:73.5338,size:"narrow",apron:"East"},{id:"F3",lat:4.185872,lon:73.53335,size:"wide",apron:"East"},{id:"F3R",lat:4.185675,lon:73.533803,size:"narrow",apron:"East"},{id:"F3L",lat:4.186069,lon:73.533803,size:"narrow",apron:"East"},{id:"F4",lat:4.185081,lon:73.53335,size:"wide",apron:"East"},{id:"F4R",lat:4.184883,lon:73.533803,size:"narrow",apron:"East"},{id:"F4L",lat:4.185278,lon:73.533803,size:"narrow",apron:"East"}]};var Gt="https://data.vatsim.net/v3/vatsim-data.json",qt="https://metar.vatsim.net/";function ct(t,e){return{callsign:t,rules:e.flight_rules??"",aircraft:e.aircraft_short??"",equipment:e.aircraft??"",departure:e.departure??"",arrival:e.arrival??"",level:e.altitude??"",route:e.route??"",remarks:e.remarks??""}}async function ut(t){let e=await fetch(t,{signal:AbortSignal.timeout(12e3)});if(!e.ok)throw new Error(`HTTP ${e.status}`);return e}async function pt(t,e){let n=await(await ut(Gt)).json(),a=[],r=new Set,i=s=>!!s&&(s.departure===t||s.arrival===t);for(let s of n.pilots){r.add(s.transponder);let l=s.flight_plan?.assigned_transponder;l&&r.add(l),i(s.flight_plan)&&a.push({plan:ct(s.callsign,s.flight_plan),position:{lat:s.latitude,lon:s.longitude,altitude:s.altitude,groundspeed:s.groundspeed,heading:s.heading},squawk:s.transponder,assignedSquawk:l&&l!=="0000"?l:void 0})}let c=new Set(a.map(s=>s.plan.callsign));for(let s of n.prefiles)i(s.flight_plan)&&!c.has(s.callsign)&&a.push({plan:ct(s.callsign,s.flight_plan)});let d=[...n.controllers,...n.atis].filter(s=>e.some(l=>s.callsign.startsWith(l))).map(s=>({callsign:s.callsign,frequency:s.frequency,atisCode:s.atis_code??void 0}));return{updated:new Date(n.general.update_timestamp),flights:a,stations:d,usedSquawks:r}}async function Mt(t){return(await(await ut(qt+t)).text()).trim()}var ft=t=>t*Math.PI/180;function q(t,e){return[(e[1]-t[1])*60*Math.cos(ft((t[0]+e[0])/2)),(e[0]-t[0])*60]}function H(t,e){return Math.hypot(...q(t,e))}function Ht(t,e){let[n,a]=q(t,e);return(Math.atan2(n,a)*180/Math.PI+360)%360}var B=t=>[t.vor.lat,t.vor.lon];function mt(t,e){let n=t.sids.find(r=>r.fix===e&&r.radial!==void 0)?.radial;if(n!==void 0)return n;let a=t.waypoints[e];if(a)return(Ht(B(t),a)-t.magVar+360)%360}function gt(t){let e=/\b(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT\b/.exec(t);if(e)return{direction:e[1]==="VRB"?null:Number(e[1]),speed:Number(e[2]),gust:e[3]?Number(e[3]):void 0}}function At(t,e){if(t.direction===null)return{head:0,cross:t.speed};let n=ft(t.direction-e);return{head:Math.round(t.speed*Math.cos(n)),cross:Math.round(Math.abs(t.speed*Math.sin(n)))}}var Wt=/^([A-Z]{3,5})(\d[A-Z])$/,j=/^[A-Z]{1,2}\d{1,4}[A-Z]?$/;function Qt(t,e=""){let n=t.toUpperCase().split(/\s+/).map(i=>i.split("/")[0]).filter(i=>i&&i!=="DCT"&&i!=="SID"&&i!==e&&!/^[NKM]\d{3,4}F\d{3}$/.test(i)),a={},r=Wt.exec(n[0]??"");return r&&!j.test(n[0])&&(a.sid={fix:r[1],name:`${r[1]} ${r[2]}`},n.shift()),n[0]==="MLE"&&n.shift(),!a.sid&&n[0]&&j.test(n[0])&&n.shift(),n[0]&&!j.test(n[0])&&(a.firstFix=n[0]),a}function J(t){let e=/^(?:FL|F|A)?(\d{2,5})$/i.exec(t.trim())?.[1];if(!e)return;let n=Number(e);return n>=1e3?n/100:n}function _t(t){return t<180?"odd":"even"}function Y(t,e){return t%10!==0?!1:t<=410?t/10%2===1==(e==="odd"):(t-(e==="odd"?450:430))%40===0}function Xt(t,e){let n=Math.round(t/10)*10,a=[10,20,30,40].map(i=>n-i).find(i=>i>0&&Y(i,e)),r=[10,20,30,40].map(i=>n+i).find(i=>Y(i,e));return[a,r].filter(i=>i!==void 0).map(i=>`FL${String(i).padStart(3,"0")}`).join(" or ")}function jt(t){let e=/PBN\/([A-Z0-9]+)/.exec(t.remarks.toUpperCase())?.[1]??"";return/D[12]/.test(e)}function Yt(t){return/-([A-Z0-9]+)(?:\/|$)/.exec(t.equipment.toUpperCase())?.[1]}var yt=t=>t.departure.startsWith("VR")&&t.arrival.startsWith("VR");function ht(t,e,n){return t.sids.filter(a=>a.fix===e&&a.runway===n).sort((a,r)=>+(r.type==="RNAV")-+(a.type==="RNAV"))}function W(t,e,n){let a=[],r=(R,w,M)=>a.push({severity:R,title:w,detail:M});if(e.rules.toUpperCase().startsWith("V"))return r("ok","VFR flight","SID and IFR level checks do not apply."),{checks:a,worst:"ok"};e.arrival||r("error","No destination","The plan has no arrival airport."),e.route.trim()||r("error","No route","Ask the pilot to file a route.");let i=Qt(e.route,e.departure),c=new Set(t.sids.map(R=>R.fix)),d,s;if(e.route.trim()){let R=i.sid&&i.firstFix&&i.firstFix!==i.sid.fix;if(i.sid&&!c.has(i.sid.fix)&&r("error",`${i.sid.name} is not a ${t.icao} SID`,"It is not in the current AIP. The pilot may have an old nav database."),R&&c.has(i.sid.fix)){let w=ht(t,i.firstFix,n)[0];r("error","Route does not join the SID",`${i.sid.name} ends at ${i.sid.fix}, but the route continues from ${i.firstFix}.`+(w?` Amend the route, or use ${w.name}.`:" Amend the route."))}if(s=[i.sid?.fix,i.firstFix].find(w=>w!==void 0&&c.has(w)),!s&&!i.sid&&r("error","No SID matches this route",i.firstFix?`${i.firstFix} is not a ${t.icao} exit fix.`:"The route does not start with an exit fix."),s){let w=ht(t,s,n),M=jt(e),m=t.sids.find(y=>y.name===i.sid?.name),h=w.find(y=>y.type==="VOR"||M)??w[0];d=m?.runway===n?m:h,d?i.sid&&s===i.sid.fix&&!m?r("error",`${i.sid.name} is not published`,`Use ${d.name}.`):m&&m.runway!==n?r("warning",`${m.name} is for runway ${m.runway}`,`Runway ${n} is active. Clear via ${d.name}.`):R||r("ok",`SID ${d.name}`,m?"Filed SID matches the active runway.":`Route starts at ${s}.`):r("error",`No ${s} SID from runway ${n}`,"Choose another exit fix or give vectors."),d?.type==="RNAV"&&!M&&r("warning","RNAV 1 not shown in plan","No PBN/D1 or D2 filed. Confirm with the pilot; otherwise the AIP says to vector along the route.")}}let l=s?mt(t,s):void 0,g=l===void 0?void 0:_t(l),u=J(e.level);if(u===void 0)r("error","Cruise level missing or unreadable",`Filed: "${e.level||"nothing"}".`);else if(u%10!==0)r("error",`FL${u} is not a standard level`,"IFR levels are whole thousands of feet.");else if(g){let R=`${String(Math.round(l)%360).padStart(3,"0")}° to ${s}`,w=g==="odd"?"eastbound":"westbound";Y(u,g)?r("ok",`FL${String(u).padStart(3,"0")} fits ${w} track`,`${R} (magnetic).`):r("warning",`FL${String(u).padStart(3,"0")} is wrong for ${w} track`,`${R} (magnetic). Offer ${Xt(u,g)}.`)}let x=Yt(e);u!==void 0&&u>=290&&u<=410&&x&&!x.includes("W")&&r("warning","Not RVSM approved","Equipment has no W. Confirm, or offer FL280 or below.");let T={error:0,warning:1,ok:2};return a.sort((R,w)=>T[R.severity]-T[w.severity]),{checks:a,worst:a[0]?.severity??"ok",sid:d,parity:g}}var Z=t=>`${t.departure} ${t.arrival} ${t.level} ${t.route}`;function St(t,e){return!e||e.from!==Z(t)?t:{...t,route:e.route,level:e.level}}function xt(t,e){let n=parseInt(t[1],8);for(let a=parseInt(t[0],8)+1;a<=n;a++){let r=a.toString(8).padStart(4,"0");if(!e.has(r))return r}}var Jt=/^(AT[4-7]\w|DH8\w|DHC\d|SF34|SB20|JS\d\d|E120|F50|F27|B190|BE\w\w|C208|PC12|C130|C30J|SW4|D328|D228|L410)$/,Zt=/^(A3[03]\w|A34\w|A35\w|B74\w|B76\w|B77\w|B78\w|MD11|DC10|IL96|A124|C17|C5M?)$/,tt=t=>Jt.test(t);function et(t){return/^A38\w$/.test(t)?"A380":Zt.test(t)?"wide":"narrow"}var wt={narrow:0,wide:1,A380:2},Rt=(t,e)=>wt[t.size]>=wt[et(e)];function Nt(t,e){let{position:n,plan:a}=e;if(!n||n.groundspeed>2)return;let r=.05;return t.stands.filter(i=>et(a.aircraft)==="narrow"?i.size==="narrow":Rt(i,a.aircraft)).map(i=>({stand:i,d:H([i.lat,i.lon],[n.lat,n.lon])})).filter(({d:i})=>i<=r).sort((i,c)=>i.d-c.d)[0]?.stand}function nt(t,e){if(t===e)return!0;let n=a=>a.replace(/[LR]$/,"");return n(t)===n(e)&&(t===n(t)||e===n(e))}function at(t,e,n){let a=et(e);return t.stands.filter(r=>Rt(r,e)&&!n.some(i=>nt(i,r.id))).sort((r,i)=>+(r.size!==a)-+(i.size!==a))}var te="http://www.w3.org/2000/svg";function N(t,e,n,a){let r=document.createElementNS(te,e);for(let[i,c]of Object.entries(n))r.setAttribute(i,String(c));a!==void 0&&(r.textContent=a),t.append(r)}function Tt(t){t.replaceChildren();let{width:e,height:n}=t.getBoundingClientRect();return t.setAttribute("viewBox",`0 0 ${e||500} ${n||500}`),[e||500,n||500]}function Lt(t,e,n,a,r){let i=r?"ac sel":"ac";N(t,"path",{d:"M0,-8 L5,7 L0,4 L-5,7Z",class:i,transform:`translate(${n} ${a}) rotate(${e.position.heading})`}),N(t,"text",{x:n+10,y:a+4,class:i},e.plan.callsign)}function Et(t,e,n,a,r,i){let[c,d]=Tt(t),s=B(e),g=Math.min(c,d-40)/2/175,u=M=>{let[m,h]=q(s,M);return[c/2+m*g,d/2+16-h*g]},[x,T]=u(s);for(let M of[50,100,150])N(t,"circle",{cx:x,cy:T,r:M*g,class:"ring"}),N(t,"text",{x:x-M*g*.94,y:T+M*g*.34+12,"text-anchor":"start"},`${M} NM`);let R=[...n].sort((M,m)=>+(M===r)-+(m===r)),w=new Set;for(let M of R){let m=M===r?" on":"",h;if(M.path.length){let y=M.path.map(p=>u(e.waypoints[p])),v=M.path[M.path.length-1]===M.fix;N(t,"polyline",{points:(v?[[x,T],...y]:y).map(p=>p.join()).join(" "),class:`path${m}`}),h=v?y[y.length-1]:y[0]}else{let y=(M.radial+e.magVar)*Math.PI/180;if(h=[x+Math.sin(y)*60*g,T-Math.cos(y)*60*g],!m)continue;N(t,"line",{x1:x,y1:T,x2:h[0],y2:h[1],class:"path on"})}if(N(t,"circle",{cx:h[0],cy:h[1],r:m?5:3,class:`fix${m}`}),!w.has(M.fix)||m){let y=h[0]>c-70||h[0]<x-2;N(t,"text",{x:h[0]+(y?-8:8),y:h[1]+(h[1]>T?14:-6),class:m.trim(),"text-anchor":y?"end":"start"},m?M.name:M.fix),w.add(M.fix)}}N(t,"circle",{cx:x,cy:T,r:4,class:"fix on"});for(let M of a){let[m,h]=u([M.position.lat,M.position.lon]);m>0&&h>0&&m<c&&h<d&&Lt(t,M,m,h,M.plan.callsign===i)}}function It(t,e,n,a,r,i,c){let[d,s]=Tt(t),l=e.stands.map(p=>p.lat),g=Math.min(...l),u=Math.max(...l)+5e-4,x=Math.max(...e.runways.map(p=>p.lat)),T=[...e.stands,...e.runways].map(p=>p.lon),R=Math.min(...T),w=Math.max(...T),M=85,m=s-45,h=M+(m-M)*.2,y=([p,I])=>[75+(I-R)/(w-R)*(d-150),p<=u?m-(p-g)/(u-g)*(m-h):h-(p-u)/(x-u)*(h-M)],v=e.runways.map(p=>({r:p,xy:y([p.lat,p.lon])}));N(t,"line",{x1:v[0].xy[0],y1:v[0].xy[1],x2:v[1].xy[0],y2:v[1].xy[1],class:"rwy","stroke-width":9});for(let{r:p,xy:I}of v)N(t,"text",{x:I[0],y:I[1]+(p.trueHeading===0?20:-10),"text-anchor":"middle",class:p.id===a?"on":""},p.id);for(let p of e.stands){let[I,z]=y([p.lat,p.lon]),Ct=/\d[LR]$/.test(p.id),Ut=r.some(G=>nt(G,p.id))?"busy":i.includes(p.id)?"free":"";if(!Ct||p.id.startsWith("F1")||r.includes(p.id)){let G=p.apron==="East";N(t,"rect",{x:I-5,y:z-4,width:10,height:8,rx:1.5,class:`stand ${Ut}`}),N(t,"text",{x:I+(G?10:-10),y:z+4,"text-anchor":G?"start":"end"},p.id)}}N(t,"text",{x:d-12,y:s-12,"text-anchor":"end"},"Diagram, not to scale");for(let p of n){let[I,z]=y([p.position.lat,p.position.lon]);Lt(t,p,I,z,p.plan.callsign===c)}}function Ot(){let t=(e,n,a,r,i,c,d={})=>({plan:{callsign:e,rules:"I",aircraft:n,departure:d.departure??"VRMM",arrival:a,level:r,route:i,equipment:d.equipment??`${n}/M-SDE2E3FGHIRWXY/LB1`,remarks:d.remarks??"PBN/A1B1C1D1L1O1S2"},position:c?{lat:c[0],lon:c[1],altitude:d.altitude??7,groundspeed:d.groundspeed??0,heading:d.heading??270}:void 0,squawk:c?"2000":void 0});return[t("TST101","B77W","OMDB","36000","ELBET1A L894 KITAL N629 TARDI",[4.18448,73.5277]),t("TST202","A333","WSSS","36000","TENIV P756 RUXER",[4.18375,73.5277]),t("TST303","A20N","VOBL","35000","NASIM1A R457 VEDAS",[4.18948,73.528]),t("TST404","B738","VCBI","33000","HOKEY1B M512 KAT",[4.18985,73.528]),t("TST505","AT76","VRMG","16000","ATISA R329 GAN",null,{remarks:""}),t("TST606","A359","VRMM","38000","KITAL L894 ELBET ELBET1A",[5.2,72.8],{departure:"OTHH",altitude:14200,groundspeed:330,heading:140}),t("TST707","A321","VRMM","34000","GUNIP N571 ATSON",[4.6,74.4],{departure:"VTBS",altitude:9100,groundspeed:260,heading:245})]}var A=dt,ee=["DEL","GND","TWR","APP"],bt=["Waiting","Cleared","Pushback","Taxi","Departed"],Pt="atc-desk";function ne(){let t={position:"GND",runway:"36",initialClimb:"",memos:{}};try{return{...t,...JSON.parse(localStorage.getItem(Pt)??"{}")}}catch{return t}}var f=ne(),U=()=>{try{localStorage.setItem(Pt,JSON.stringify(f))}catch{}},V,_=!1,rt="",F=!1,X=[],b,Q="Airfield",S=t=>document.getElementById(t);function o(t,e={},...n){let a=document.createElement(t);for(let[r,i]of Object.entries(e))i!==void 0&&(r==="onclick"?a.addEventListener("click",i):r==="class"?a.className=String(i):a.setAttribute(r,String(i)));return a.append(...n.filter(r=>r!==void 0&&r!==!1)),a}var lt=()=>[...X,...F?Ot():V?.flights??[]],K=()=>lt().map(t=>({...t,plan:St(t.plan,f.memos[t.plan.callsign]?.amendment)})),C=t=>f.memos[t]??={},D=t=>t.position?H(B(A),[t.position.lat,t.position.lon]):1/0,P=t=>!!t.position&&D(t)<3&&t.position.groundspeed<50,O=t=>t.plan.departure===A.icao,$=t=>f.memos[t.plan.callsign]?.stand||Nt(A,t)?.id,k=t=>O(t)&&t.position&&!P(t)?"Departed":f.memos[t.plan.callsign]?.stage??"Waiting";function vt(t){return t.position&&t.position.groundspeed>50?Math.round(D(t)/t.position.groundspeed*60):void 0}function ae(t){let e=f.memos[t.plan.callsign]?.squawk;if(t.assignedSquawk)return{code:t.assignedSquawk,source:"assigned on VATSIM"};if(e)return{code:e,source:"set here"};let n=new Set(V?.usedSquawks);for(let a of Object.values(f.memos))a.squawk&&n.add(a.squawk);return{code:xt(A.squawks[yt(t.plan)?"domestic":"intlDeparture"],n),source:"suggested"}}function ie(){let t=K(),e=(l,g)=>D(l)-D(g),n=t.filter(l=>O(l)&&k(l)!=="Departed"),a=n.filter(l=>l.position||X.some(g=>g.plan.callsign===l.plan.callsign)),r=t.filter(l=>!O(l)&&l.position&&!P(l)).sort(e),i=r.filter(l=>l.position.groundspeed>=50),c=t.filter(l=>!O(l)&&P(l)),d=(...l)=>a.filter(g=>l.includes(k(g))),s=l=>i.filter(g=>D(g)<=l);switch(f.position){case"DEL":return[{name:"Waiting for clearance",flights:d("Waiting")},{name:"Cleared",flights:d("Cleared","Pushback","Taxi")},{name:"Filed, not connected",flights:n.filter(l=>!a.includes(l))}];case"GND":return[...bt.slice(0,4).map(l=>({name:l==="Waiting"?"Waiting for clearance":l,flights:d(l)})),{name:"Landed",flights:c},{name:"Inbound within 100 NM",flights:s(100)}];case"TWR":return[{name:"Taxi",flights:d("Taxi")},{name:"Next to taxi",flights:d("Pushback")},{name:"Inbound within 40 NM",flights:s(40)},{name:"Landed",flights:c}];case"APP":return[{name:"Inbound",flights:i},{name:"Not departed yet",flights:r.filter(l=>!i.includes(l))},{name:"Departed, within 100 NM",flights:t.filter(l=>O(l)&&k(l)==="Departed"&&D(l)<=100).sort(e)},{name:"Taxi",flights:d("Taxi")}]}}var Vt={ok:"OK",warning:"Check",error:"Fix plan"},Dt={ok:"✓",warning:"!",error:"✕"};function it(t,e,n,a){t.replaceChildren(...e.map(r=>o("button",{type:"button","aria-pressed":r===n,onclick:()=>{a(r),U(),E()}},r)))}function re(t){let{plan:e}=t,n=O(t),a=n?W(A,e,f.runway).worst:void 0,r=vt(t),i=J(e.level),c=n?`${e.aircraft||"Type?"} to ${e.arrival||"?"}${i?`, FL${i}`:""}`:`${e.aircraft||"Type?"} from ${e.departure||"?"}`,d=n?$(t)?`Stand ${$(t)}`:"":P(t)?"":`${Math.round(D(t))} NM${r!==void 0?`, ${r} min`:""}`;return o("button",{type:"button",class:"strip","aria-current":e.callsign===b,"data-callsign":e.callsign,onclick:()=>{b=e.callsign,E()}},o("b",{},e.callsign),o("span",{class:`end mark ${a??""}`},a&&a!=="ok"?`${Dt[a]} ${Vt[a]}`:a?"✓ OK":""),o("span",{class:"sub"},c),o("span",{class:"sub end"},d))}function se(){let t=ie().filter(n=>n.flights.length),e=[o("div",{class:"listhead"},o("h2",{},F?"Practice flights":"Live flights"),o("button",{type:"button",onclick:()=>S("manual").showModal()},"Check a plan"))];for(let n of t)e.push(o("div",{class:"group"},`${n.name} (${n.flights.length})`),...n.flights.map(re));t.length||e.push(o("div",{class:"empty"},V||F?`No ${A.icao} traffic for ${f.position} right now.`:_?"Could not load VATSIM traffic. Retrying.":"Loading VATSIM traffic…")),e.push(o("div",{class:"empty"},o("button",{type:"button",onclick:()=>{F=!F,b=void 0,E()}},F?"Back to live traffic":"Load practice flights"))),S("list").replaceChildren(...e)}function L(t,e,n){return o("div",{},o("dt",{},t),o("dd",{},e,n?o("small",{},n):void 0))}function st(t,e,n,a){let r=o("input",{"aria-label":t,value:e,placeholder:n,maxlength:8});return r.addEventListener("change",()=>{a(r.value.trim().toUpperCase()),U(),r.blur(),E()}),r}function oe(t,e,n){let a=e.sid?`${e.sid.name} departure`:"[SID]";return`${t.plan.callsign}, cleared to ${t.plan.arrival||"[destination]"} via ${a}, runway ${f.runway}, climb initially ${f.initialClimb||"[set initial climb]"}, squawk ${n??"[none free]"}.`}function le(t){let{plan:e}=t,n=W(A,e,f.runway),a=ae(t),r=$(t),i=A.holdingPoints[f.runway],c=tt(e.aircraft),d=oe(t,n,a.code),s=o("button",{type:"button"},"Copy clearance");s.addEventListener("click",()=>{navigator.clipboard.writeText(d).then(()=>{s.textContent="Copied"},()=>{s.textContent="Copy failed"})});let l=t.assignedSquawk&&t.squawk&&t.squawk!==t.assignedSquawk&&k(t)!=="Waiting",g=u=>{let x=C(e.callsign);u!=="Waiting"&&!x.squawk&&a.code&&(x.squawk=a.code),x.stage=u,U(),E()};return[...n.checks.map(u=>o("div",{class:`check ${u.severity}`},o("span",{class:"icon","aria-label":Vt[u.severity]},Dt[u.severity]),o("div",{},o("strong",{},u.title),o("p",{},u.detail)))),l?o("div",{class:"check warning"},o("span",{class:"icon"},"!"),o("div",{},o("strong",{},`Squawking ${t.squawk}`),o("p",{},`Assigned ${t.assignedSquawk}.`))):void 0,o("dl",{class:"facts"},L("SID",n.sid?.name??"None",n.sid?.type==="VOR"?"Conventional":void 0),L("Squawk",a.code??"None free",a.source),L("Initial climb",st("Initial climb",f.initialClimb,"Not set",u=>{f.initialClimb=u}),"Used for every clearance"),L("Stand",st("Stand",r??"","?",u=>{C(e.callsign).stand=u||void 0}),f.memos[e.callsign]?.stand?"Set by you":r?"Estimated from position":"Not detected"),L("Holding point",c?i.turboprop:i.jet,c?`Turboprop. North Apron: ${i.northApron}`:"Jet, AIP preference")),o("h3",{},"Clearance"),...n.worst==="error"?[o("p",{class:"note"},"Fix the plan first. The clearance text appears once the red items are resolved.")]:[o("div",{class:"clearance"},d),o("div",{class:"actions"},s)],o("h3",{},"Progress"),o("div",{class:"steps"},...bt.slice(0,4).map(u=>o("button",{type:"button","aria-pressed":k(t)===u,onclick:()=>g(u)},u))),...(A.notes[f.runway]??[]).map(u=>o("p",{class:"note"},u))]}function de(t){let e=t.plan.aircraft,n=vt(t),a=$t(t),r=A.exits[f.runway],i=K().filter(d=>d!==t&&P(d)).map($).filter(d=>!!d),c=at(A,e,i);return[o("dl",{class:"facts"},L("STAR",a?.name??"Not matched"),L("Distance",P(t)?"Landed":`${Math.round(D(t))} NM`,n!==void 0?`About ${n} min, direct`:void 0),L("Altitude",`${(t.position?.altitude??0).toLocaleString("en")} ft`),L("Speed",`${t.position?.groundspeed??0} kt`,"Ground speed"),L("Vacate via",tt(e)?r.turboprop:r.jet,"AIP preference"),L("Stand",st("Stand",$(t)??"","Assign",d=>{C(t.plan.callsign).stand=d||void 0}))),o("h3",{},`Free stands that fit ${e||"this aircraft"}`),o("p",{class:"route"},c.map(d=>d.id).join("  ")||"None"),o("p",{class:"note"},"Based on aircraft seen on VATSIM and AIP stand sizes. Terminal and airline use is not included.")]}function $t(t){let e=t.plan.route.toUpperCase().split(/\s+/).map(n=>n.split("/")[0].replace(/\d[A-Z]$/,""));for(let n of e.reverse()){let a=A.stars.find(r=>r.fix===n&&r.runway===f.runway);if(a)return a}}function ce(){let t=K().find(c=>c.plan.callsign===b),e=S("detail");if(!t){e.replaceChildren(o("p",{class:"empty"},"Select a flight to see its checks."));return}let{plan:n}=t,a=lt().find(c=>c.plan.callsign===b).plan,r=a.route!==n.route||a.level!==n.level,i=O(t)?le(t):de(t);e.replaceChildren(o("div",{class:"title"},o("b",{},n.callsign),o("span",{},`${n.aircraft} ${n.departure} to ${n.arrival}`)),...i.filter(c=>!!c),o("h3",{},r?"Amended route":"Filed route"),o("p",{class:"route"},`${n.level} ${n.route||"(none)"}`),o("div",{class:"actions"},o("button",{type:"button",onclick:()=>ue(n)},"Amend plan"),r&&o("button",{type:"button",onclick:()=>{delete C(n.callsign).amendment,U(),E()}},"Use filed plan")),...r?[o("h3",{},"Published on VATSIM"),o("p",{class:"route note"},`${a.level} ${a.route||"(none)"}`)]:[])}var ot="";function ue(t){ot=t.callsign;let e=S("amend");e.querySelector("input").value=t.level,e.querySelector("textarea").value=t.route,e.showModal()}function pe(){it(S("positions"),ee,f.position,s=>{f.position=s,Q=s==="DEL"||s==="APP"?"Procedures":"Airfield"}),it(S("runways"),A.runways.map(s=>s.id),f.runway,s=>{f.runway=s}),it(S("views"),["Airfield","Procedures"],Q,s=>{Q=s});let t=gt(rt),e=A.runways.find(s=>s.id===f.runway),n=S("weather");if(n.replaceChildren(rt.replace(/^VRMM\s+/,"")||"No METAR"),t){let{head:s}=At(t,e.trueHeading);s<0&&n.append(o("span",{class:"hint"},`Tailwind ${-s} kt on runway ${e.id}`))}let a=V?.stations.find(s=>s.atisCode)?.atisCode,r=V?.stations.filter(s=>!s.callsign.endsWith("_ATIS")).map(s=>s.callsign.replace(`${A.icao}_`,""))??[],i=V?Math.round((Date.now()-V.updated.getTime())/1e3):void 0,c=_||i!==void 0&&i>120,d=S("feed");d.className=c?"bad":"",d.textContent=[r.length?`Online: ${r.join(", ")}`:"",a?`ATIS ${a}`:"",c?i!==void 0?`Traffic is ${Math.round(i/60)} min old`:"Traffic offline":""].filter(Boolean).join("   ")}function Ft(){let t=K().find(a=>a.plan.callsign===b),e=S("svg"),n=K().filter(a=>a.position);if(Q==="Airfield"){let a=n.filter(P).map($).filter(i=>!!i),r=t&&!O(t)?at(A,t.plan.aircraft,a.filter(i=>i!==$(t))).map(i=>i.id):[];It(e,A,n.filter(P),f.runway,a,r,b)}else{let a=t?!O(t):f.position==="APP",r=t?a?$t(t):W(A,t.plan,f.runway).sid:void 0;Et(e,A,(a?A.stars:A.sids).filter(i=>i.runway===f.runway),n.filter(i=>!P(i)),r,b)}}function E(){let t=document.activeElement instanceof HTMLInputElement&&S("detail").contains(document.activeElement),e=document.activeElement?.dataset?.callsign;pe(),se(),t||ce(),Ft(),e&&document.querySelector(`[data-callsign="${CSS.escape(e)}"]`)?.focus()}async function Bt(){try{V=await pt(A.icao,[`${A.icao}_`,"VRMF_"]),_=!1}catch{_=!0}E()}async function kt(){try{rt=await Mt(A.icao),E()}catch{}}S("manual").addEventListener("submit",t=>{let e=t.target,n=new FormData(e),a=i=>String(n.get(i)??"").trim().toUpperCase(),r={plan:{callsign:a("callsign"),rules:"I",aircraft:a("aircraft"),equipment:"",departure:A.icao,arrival:a("arrival"),level:a("level"),route:a("route"),remarks:n.get("rnav")?"PBN/D1":""}};X=[r,...X.filter(i=>i.plan.callsign!==r.plan.callsign)],b=r.plan.callsign,(f.position==="TWR"||f.position==="APP")&&(f.position="DEL"),e.reset(),E()});S("manualCancel").addEventListener("click",()=>S("manual").close());S("amend").addEventListener("submit",t=>{let e=new FormData(t.target),n=r=>String(e.get(r)??"").trim().replace(/\s+/g," ").toUpperCase(),a=lt().find(r=>r.plan.callsign===ot)?.plan;a&&(C(ot).amendment={from:Z(a),route:n("route"),level:n("level")}),U(),E()});S("amendCancel").addEventListener("click",()=>S("amend").close());var Kt=()=>{S("clock").textContent=`${new Date().toISOString().slice(11,16)}Z`};Kt();E();Bt();kt();setInterval(Kt,1e3);setInterval(Bt,2e4);setInterval(kt,3e5);new ResizeObserver(()=>Ft()).observe(S("map"));})();
+<dialog id="settings">
+  <h2>Settings</h2>
+  <div id="settingsBody"></div>
+  <div class="actions"><button type="button" class="primary" data-close>Done</button></div>
+</dialog>
+<script>"use strict";(()=>{var Xa={icao:"VRMM",name:"Velana International",source:"Maldives AIP VRMM AD 2, AIRAC AMDT 3/25 (10 JUL 25); vACC SRM crib sheet 22.10.10",vor:{id:"MLE",lat:4.2065,lon:73.527611},magVar:-3,transitionAltitude:11e3,runways:[{id:"18",trueHeading:180,lat:4.208611,lon:73.530997},{id:"36",trueHeading:0,lat:4.185125,lon:73.531019}],frequencies:{GND:"121.600",TWR:"118.100",APP:"119.700",CTR:"123.900",ATIS:"125.500"},squawks:{intlDeparture:["7400","7447"],intlArrival:["7450","7477"],domestic:["0200","0277"]},defaultHold:{"36":{jet:"D6",turboprop:"D5"},"18":{jet:"D3",turboprop:"D4"}},defaultExit:{"36":{jet:"D3",turboprop:"D4"},"18":{jet:"D6",turboprop:"D5"}},holdingPoints:{"36":{jet:"D6 or D7",turboprop:"D5",northApron:"D4 or D5"},"18":{jet:"D3, or C holding position via D1/D2",turboprop:"D4",northApron:"D4, D3, or C holding position via D1/D2"}},tora:{"36":{D7:3400,D6:3e3,D5:2486,D4:1740},"18":{D1:3400,D2:3035,D3:2413,D4:1660,D5:910}},vfrSectors:[[223,310,"128.900"],[310,347,"128.400"],[347,160,"128.600"],[160,223,"128.700"]],exits:{"36":{jet:"D3",turboprop:"D4"},"18":{jet:"D6 or D7",turboprop:"D5"}},notes:{"36":["Noise abatement: runway heading until 3 DME MLE."],"18":[]},waypoints:{MM420:[3.9725,73.53111],MM621:[3.85528,73.53139],AQAXA:[3.58972,74.10833],MM422:[3.9725,73.64806],MM524:[3.97278,73.76472],MM429:[3.98389,75.69139],TENIV:[3.98667,76.275],MM526:[4.23,74.31139],MM428:[4.76667,75.45472],HOKEY:[5.10833,76.12444],ATSON:[5.33861,76.0375],MM425:[4.44472,73.6475],MM426:[4.59556,73.6475],PATLO:[5.44389,74.51583],MM427:[5.22722,73.50472],MUNUT:[5.52,73.3425],MM421:[3.85528,73.53139],ATISA:[3.35611,73.52722],IGRAM:[3.40222,73.25111],MISAQ:[3.48558,73.06883],MM423:[3.9725,73.41444],MM430:[3.97222,73.18111],ESKOL:[3.79472,72.7975],MM431:[5.9175,72.04944],ELBET:[6.37083,71.83306],MM424:[4.44472,73.41389],PILIK:[4.93889,73.21778],MM400:[4.42194,73.53083],MM507:[4.69056,73.29778],MM411:[5.94222,72.20778],MM403:[4.42194,73.41389],MM406:[4.42194,73.18028],MM505:[3.94889,73.41444],MM404:[3.83167,73.41444],MM405:[4.65194,73.48556],KAGUM:[5.0225,73.41278],MM407:[4.61056,73.69194],MM410:[5.25278,74.24167],MM401:[4.42194,73.6475],MM504:[4.42194,73.76444],DOPDO:[4.54139,74.28944],MM409:[5.13111,75.58111],MM408:[4.80222,75.13139],MM510:[4.96111,75.64528],MM508:[4.2975,74.48722],MM502:[3.94917,73.64806],MM402:[3.83194,73.64806],MM523:[4.2775,73.76444],MM522:[4.445,73.76444],OPARI:[4.44475,73.53081],MM527:[4.10806,75.70389],MM528:[4.88722,75.40583],TUMSI:[4.445,73.88111],MM529:[5.98,72.14861],IDROK:[4.44444,73.18028],MM521:[4.44444,73.29722],MM525:[3.97222,73.29778],DALSO:[3.36694,73.38444],MM520:[4.56194,73.53083],KABIK:[3.94917,73.88139],MM503:[3.94917,73.76472],BENKU:[3.94897,73.53122],MM509:[4.69389,75.17833],MM511:[5.87389,72.11083],RONJI:[3.94861,73.18111],MM506:[3.94861,73.29778],MM501:[3.83167,73.53111]},sids:[{name:"AQAXA 1B",fix:"AQAXA",runway:"18",type:"RNAV",path:["MM420","MM421","AQAXA"]},{name:"TENIV 1B",fix:"TENIV",runway:"18",type:"RNAV",path:["MM420","MM422","MM524","MM429","TENIV"]},{name:"HOKEY 1B",fix:"HOKEY",runway:"18",type:"RNAV",path:["MM420","MM422","MM524","MM526","MM428","HOKEY"]},{name:"ATSON 1B",fix:"ATSON",runway:"18",type:"RNAV",path:["MM420","MM422","MM524","MM526","MM428","ATSON"]},{name:"PATLO 1B",fix:"PATLO",runway:"18",type:"RNAV",path:["MM420","MM422","MM425","MM426","PATLO"]},{name:"MUNUT 1B",fix:"MUNUT",runway:"18",type:"RNAV",path:["MM420","MM422","MM425","MM426","MM427","MUNUT"]},{name:"ATISA 1B",fix:"ATISA",runway:"18",type:"RNAV",path:["MM420","MM421","ATISA"]},{name:"IGRAM 1B",fix:"IGRAM",runway:"18",type:"RNAV",path:["MM420","MM421","IGRAM"]},{name:"MISAQ 1B",fix:"MISAQ",runway:"18",type:"RNAV",path:["MM420","MM421","MISAQ"]},{name:"ESKOL 1B",fix:"ESKOL",runway:"18",type:"RNAV",path:["MM420","MM423","MM430","ESKOL"]},{name:"ELBET 1B",fix:"ELBET",runway:"18",type:"RNAV",path:["MM420","MM423","MM430","MM431","ELBET"]},{name:"PILIK 1B",fix:"PILIK",runway:"18",type:"RNAV",path:["MM420","MM423","MM424","PILIK"]},{name:"ELBET 1A",fix:"ELBET",runway:"36",type:"RNAV",path:["MM400","MM507","MM411","ELBET"]},{name:"ESKOL 1A",fix:"ESKOL",runway:"36",type:"RNAV",path:["MM400","MM403","MM406","ESKOL"]},{name:"MISAQ 1A",fix:"MISAQ",runway:"36",type:"RNAV",path:["MM400","MM403","MM505","MM404","MISAQ"]},{name:"IGRAM 1A",fix:"IGRAM",runway:"36",type:"RNAV",path:["MM400","MM403","MM505","MM404","IGRAM"]},{name:"MUNUT 1A",fix:"MUNUT",runway:"36",type:"RNAV",path:["MM400","MM405","KAGUM","MUNUT"]},{name:"PILIK 1A",fix:"PILIK",runway:"36",type:"RNAV",path:["MM400","MM405","PILIK"]},{name:"PATLO 1A",fix:"PATLO",runway:"36",type:"RNAV",path:["MM400","MM407","MM410","PATLO"]},{name:"ATSON 1A",fix:"ATSON",runway:"36",type:"RNAV",path:["MM400","MM401","MM504","DOPDO","MM409","ATSON"]},{name:"HOKEY 1A",fix:"HOKEY",runway:"36",type:"RNAV",path:["MM400","MM401","MM504","DOPDO","MM408","MM510","HOKEY"]},{name:"TENIV 1A",fix:"TENIV",runway:"36",type:"RNAV",path:["MM400","MM401","MM504","MM508","TENIV"]},{name:"AQAXA 1A",fix:"AQAXA",runway:"36",type:"RNAV",path:["MM400","MM401","MM502","MM402","AQAXA"]},{name:"ATISA 1A",fix:"ATISA",runway:"36",type:"RNAV",path:["MM400","MM401","MM502","MM402","ATISA"]},{name:"LELEM 2B",fix:"LELEM",runway:"18",type:"VOR",path:[],radial:324},{name:"ESKOL 2B",fix:"ESKOL",runway:"18",type:"VOR",path:[],radial:243},{name:"KAGUM 2D",fix:"KAGUM",runway:"18",type:"VOR",path:[],radial:355},{name:"KAGUM 2B",fix:"KAGUM",runway:"18",type:"VOR",path:[],radial:355},{name:"AQAXA 2B",fix:"AQAXA",runway:"18",type:"VOR",path:[],radial:139},{name:"GOKAM 2B",fix:"GOKAM",runway:"18",type:"VOR",path:[],radial:98},{name:"DOPDO 2B",fix:"DOPDO",runway:"18",type:"VOR",path:[],radial:69},{name:"MUGBA 2B",fix:"MUGBA",runway:"18",type:"VOR",path:[],radial:41},{name:"LELEM 2A",fix:"LELEM",runway:"36",type:"VOR",path:[],radial:324},{name:"ESKOL 2A",fix:"ESKOL",runway:"36",type:"VOR",path:[],radial:243},{name:"ATISA 2C",fix:"ATISA",runway:"36",type:"VOR",path:[],radial:183},{name:"ATISA 2A",fix:"ATISA",runway:"36",type:"VOR",path:[],radial:183},{name:"AQAXA 2A",fix:"AQAXA",runway:"36",type:"VOR",path:[],radial:139},{name:"GOKAM 2A",fix:"GOKAM",runway:"36",type:"VOR",path:[],radial:98},{name:"DOPDO 2A",fix:"DOPDO",runway:"36",type:"VOR",path:[],radial:69},{name:"MUGBA 2A",fix:"MUGBA",runway:"36",type:"VOR",path:[],radial:41}],stars:[{name:"AQAXA 1B",fix:"AQAXA",runway:"18",type:"RNAV",path:["AQAXA","MM524","MM523","MM522","MM425","OPARI"]},{name:"TENIV 1B",fix:"TENIV",runway:"18",type:"RNAV",path:["TENIV","MM527","MM526","MM523","MM522","MM425","OPARI"]},{name:"HOKEY 1B",fix:"HOKEY",runway:"18",type:"RNAV",path:["HOKEY","MM528","DOPDO","TUMSI","MM522","MM425","OPARI"]},{name:"ATSON 1B",fix:"ATSON",runway:"18",type:"RNAV",path:["ATSON","DOPDO","TUMSI","MM522","MM425","OPARI"]},{name:"PATLO 1B",fix:"PATLO",runway:"18",type:"RNAV",path:["PATLO","TUMSI","MM522","MM425","OPARI"]},{name:"ELBET 1B",fix:"ELBET",runway:"18",type:"RNAV",path:["ELBET","MM529","IDROK","MM521","MM424","OPARI"]},{name:"ESKOL 1B",fix:"ESKOL",runway:"18",type:"RNAV",path:["ESKOL","IDROK","MM521","MM424","OPARI"]},{name:"MISAQ 1B",fix:"MISAQ",runway:"18",type:"RNAV",path:["MISAQ","MM525","MM521","MM424","OPARI"]},{name:"DALSO 1B",fix:"DALSO",runway:"18",type:"RNAV",path:["DALSO","MM525","MM521","MM424","OPARI"]},{name:"MUNUT 1B",fix:"MUNUT",runway:"18",type:"RNAV",path:["MUNUT","KAGUM","MM520","OPARI"]},{name:"PILIK 1B",fix:"PILIK",runway:"18",type:"RNAV",path:["PILIK","MM520","OPARI"]},{name:"AQAXA 1A",fix:"AQAXA",runway:"36",type:"RNAV",path:["AQAXA","KABIK","MM503","MM502","BENKU"]},{name:"TENIV 1A",fix:"TENIV",runway:"36",type:"RNAV",path:["TENIV","KABIK","MM503","MM502","BENKU"]},{name:"HOKEY 1A",fix:"HOKEY",runway:"36",type:"RNAV",path:["HOKEY","MM510","MM509","MM508","KABIK","MM503","MM502","BENKU"]},{name:"ATSON 1A",fix:"ATSON",runway:"36",type:"RNAV",path:["ATSON","MM510","MM509","MM508","KABIK","MM503","MM502","BENKU"]},{name:"PATLO 1A",fix:"PATLO",runway:"36",type:"RNAV",path:["PATLO","MM504","MM503","MM502","BENKU"]},{name:"MUNUT 1C",fix:"MUNUT",runway:"36",type:"RNAV",path:["MUNUT","MM407","MM504","MM503","MM502","BENKU"]},{name:"ELBET 1A",fix:"ELBET",runway:"36",type:"RNAV",path:["ELBET","MM511","RONJI","MM506","MM505","BENKU"]},{name:"ESKOL 1A",fix:"ESKOL",runway:"36",type:"RNAV",path:["ESKOL","RONJI","MM506","MM505","BENKU"]},{name:"MISAQ 1A",fix:"MISAQ",runway:"36",type:"RNAV",path:["MISAQ","RONJI","MM506","MM505","BENKU"]},{name:"DALSO 1A",fix:"DALSO",runway:"36",type:"RNAV",path:["DALSO","MM501","BENKU"]},{name:"MUNUT 1A",fix:"MUNUT",runway:"36",type:"RNAV",path:["MUNUT","MM507","MM506","MM505","BENKU"]},{name:"PILIK 1A",fix:"PILIK",runway:"36",type:"RNAV",path:["PILIK","MM507","MM506","MM505","BENKU"]}],stands:[{id:"A1",lat:4.190642,lon:73.527872,size:"narrow",apron:"Main"},{id:"A2",lat:4.190275,lon:73.52785,size:"narrow",apron:"Main"},{id:"A3",lat:4.189908,lon:73.527819,size:"narrow",apron:"Main"},{id:"A4",lat:4.189542,lon:73.527797,size:"narrow",apron:"Main"},{id:"A5",lat:4.189175,lon:73.527803,size:"narrow",apron:"Main"},{id:"A6",lat:4.188697,lon:73.527811,size:"narrow",apron:"Main"},{id:"A7",lat:4.188331,lon:73.527817,size:"narrow",apron:"Main"},{id:"A8",lat:4.187964,lon:73.527822,size:"narrow",apron:"Main"},{id:"A9",lat:4.187597,lon:73.527828,size:"narrow",apron:"Main"},{id:"1",lat:4.186825,lon:73.5275,size:"A380",apron:"Main"},{id:"1R",lat:4.186861,lon:73.5275,size:"narrow",apron:"Main"},{id:"1L",lat:4.186642,lon:73.527778,size:"narrow",apron:"Main"},{id:"2",lat:4.186036,lon:73.5275,size:"A380",apron:"Main"},{id:"2R",lat:4.186064,lon:73.5275,size:"narrow",apron:"Main"},{id:"2L",lat:4.185839,lon:73.527806,size:"narrow",apron:"Main"},{id:"3",lat:4.185267,lon:73.5275,size:"wide",apron:"Main"},{id:"3R",lat:4.185339,lon:73.5275,size:"narrow",apron:"Main"},{id:"3L",lat:4.185089,lon:73.527806,size:"narrow",apron:"Main"},{id:"4",lat:4.184506,lon:73.5275,size:"wide",apron:"Main"},{id:"4R",lat:4.184578,lon:73.527778,size:"narrow",apron:"Main"},{id:"4L",lat:4.184328,lon:73.527778,size:"narrow",apron:"Main"},{id:"5",lat:4.183747,lon:73.5275,size:"wide",apron:"Main"},{id:"5R",lat:4.183822,lon:73.527778,size:"narrow",apron:"Main"},{id:"5L",lat:4.183567,lon:73.527778,size:"narrow",apron:"Main"},{id:"6",lat:4.183056,lon:73.5275,size:"wide",apron:"Main"},{id:"6R",lat:4.183333,lon:73.527778,size:"narrow",apron:"Main"},{id:"6L",lat:4.183056,lon:73.527778,size:"narrow",apron:"Main"},{id:"7",lat:4.182114,lon:73.527478,size:"wide",apron:"Main"},{id:"7R",lat:4.182178,lon:73.527567,size:"narrow",apron:"Main"},{id:"7L",lat:4.181961,lon:73.527756,size:"narrow",apron:"Main"},{id:"8",lat:4.181356,lon:73.527492,size:"wide",apron:"Main"},{id:"8R",lat:4.181417,lon:73.527581,size:"narrow",apron:"Main"},{id:"8L",lat:4.1812,lon:73.527769,size:"narrow",apron:"Main"},{id:"9",lat:4.180594,lon:73.527503,size:"wide",apron:"Main"},{id:"9R",lat:4.180658,lon:73.527594,size:"narrow",apron:"Main"},{id:"9L",lat:4.180442,lon:73.527781,size:"narrow",apron:"Main"},{id:"A10",lat:4.179722,lon:73.527517,size:"wide",apron:"Main"},{id:"A11",lat:4.179067,lon:73.527528,size:"wide",apron:"Main"},{id:"A12",lat:4.178547,lon:73.527789,size:"narrow",apron:"Main"},{id:"F1R",lat:4.187258,lon:73.5338,size:"narrow",apron:"East"},{id:"F1L",lat:4.18765,lon:73.5338,size:"narrow",apron:"East"},{id:"F2",lat:4.186661,lon:73.53335,size:"wide",apron:"East"},{id:"F2R",lat:4.186467,lon:73.533803,size:"narrow",apron:"East"},{id:"F2L",lat:4.186858,lon:73.5338,size:"narrow",apron:"East"},{id:"F3",lat:4.185872,lon:73.53335,size:"wide",apron:"East"},{id:"F3R",lat:4.185675,lon:73.533803,size:"narrow",apron:"East"},{id:"F3L",lat:4.186069,lon:73.533803,size:"narrow",apron:"East"},{id:"F4",lat:4.185081,lon:73.53335,size:"wide",apron:"East"},{id:"F4R",lat:4.184883,lon:73.533803,size:"narrow",apron:"East"},{id:"F4L",lat:4.185278,lon:73.533803,size:"narrow",apron:"East"}]};var _a={source:"Maldives AIP aerodrome chart VRMM AD 2-17, 10 JUL 25",runway:{south:[4.181842,73.531008],north:[4.212591,73.531008],widthM:60,lengthM:3400},nodes:{AS:[4.178422,73.528674],A9:[4.178747,73.528674],A8:[4.181191,73.528638],A7:[4.18481,73.528602],A6:[4.186059,73.528584],A5:[4.186928,73.528566],A4:[4.18928,73.52853],A3:[4.190366,73.528512],AN:[4.190764,73.528512],C9:[4.178747,73.529413],C8:[4.181191,73.529377],CD7:[4.181987,73.529359],C7:[4.18481,73.529305],CD6:[4.18548,73.529287],C6:[4.186059,73.529287],C5:[4.186928,73.529269],C4:[4.18928,73.529215],CD5:[4.190095,73.529196],C3:[4.190366,73.529196],CD4:[4.196882,73.529052],CF:[4.19699,73.529052],CG:[4.198221,73.529034],CD3:[4.203668,73.528944],CN:[4.207921,73.528926],CD2:[4.209279,73.529287],CD1:[4.212084,73.530062],D1N:[4.212446,73.530422],R7:[4.181987,73.531008],R6:[4.18548,73.531008],R5:[4.190095,73.531008],R4:[4.196882,73.531008],R3:[4.203668,73.531008],R2:[4.209279,73.531008],R1:[4.212446,73.531008],RE:[4.18481,73.531008],EF:[4.18481,73.532856],EN:[4.187742,73.532928],NF:[4.19699,73.528133],NG:[4.198221,73.528133]},taxiways:[{name:"A",path:["AS","A9","A8","A7","A6","A5","A4","A3","AN"]},{name:"B9",path:["A9","C9"]},{name:"B8",path:["A8","C8"]},{name:"B7",path:["A7","C7"]},{name:"B6",path:["A6","C6"]},{name:"B5",path:["A5","C5"]},{name:"B4",path:["A4","C4"]},{name:"B3",path:["A3","C3"]},{name:"C",path:["C9","C8","CD7","C7","CD6","C6","C5","C4","CD5","C3","CD4","CF","CG","CD3","CN","CD2"]},{name:"D1",path:["CD2","CD1","D1N","R1"]},{name:"D2",path:["CD2","R2"]},{name:"D3",path:["CD3","R3"]},{name:"D4",path:["CD4","R4"]},{name:"D5",path:["CD5","R5"]},{name:"D6",path:["CD6","R6"]},{name:"D7",path:["CD7","R7"]},{name:"E",path:["RE","EF"]},{name:"Lane F",path:["EF","EN"]},{name:"F",path:["CF","NF"]},{name:"G",path:["CG","NG"]},{name:"North Apron",path:["NF","NG"]}],aprons:[{name:"Main Apron",ring:[[4.190964,73.528764],[4.178367,73.528908],[4.178367,73.527358],[4.18738,73.52725],[4.187416,73.527664],[4.190964,73.527646]]},{name:"South GA",ring:[[4.178241,73.529972],[4.177245,73.530026],[4.176431,73.52907],[4.176793,73.528349],[4.17815,73.527809],[4.178367,73.528908]]},{name:"East Apron",ring:[[4.188104,73.532729],[4.187869,73.534027],[4.184394,73.534027],[4.184394,73.532729]]},{name:"North Apron",ring:[[4.199415,73.528115],[4.195796,73.528115],[4.195796,73.527538],[4.199379,73.527538]]},{name:"North GA",ring:[[4.203451,73.528656],[4.19909,73.528656],[4.19909,73.528169],[4.203451,73.528133]]}],buildings:[{name:"New Terminal",ring:[[4.187326,73.527088],[4.18262,73.527178],[4.18262,73.526907],[4.183942,73.526547],[4.183978,73.526331],[4.187326,73.526331]]},{name:"International",ring:[[4.189244,73.527448],[4.187742,73.527502],[4.187742,73.526367],[4.188557,73.526312],[4.189244,73.526997]]},{name:"Domestic",ring:[[4.191199,73.527538],[4.189371,73.527448],[4.189371,73.527088],[4.191199,73.526961]]},{name:"Cargo",ring:[[4.198565,73.527286],[4.197117,73.527286],[4.197117,73.526835],[4.198565,73.526835]]}]};var an=a=>a*Math.PI/180;function F(a,n){return[(n[1]-a[1])*60*Math.cos(an((a[0]+n[0])/2)),(n[0]-a[0])*60]}function y(a,n){return Math.hypot(...F(a,n))}function Ea(a,n){let[e,t]=F(a,n);return(Math.atan2(e,t)*180/Math.PI+360)%360}var x=a=>[a.vor.lat,a.vor.lon];function da(a,n){let e=a.sids.find(i=>i.fix===n&&i.radial!==void 0)?.radial;if(e!==void 0)return e;let t=a.waypoints[n];if(t)return(Ea(x(a),t)-a.magVar+360)%360}function nn(a){let n=/\b(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT\b/.exec(a);if(n)return{direction:n[1]==="VRB"?null:Number(n[1]),speed:Number(n[2]),gust:n[3]?Number(n[3]):void 0}}function en(a,n){if(a.direction===null)return{head:0,cross:a.speed};let e=an(a.direction-n);return{head:Math.round(a.speed*Math.cos(e)),cross:Math.round(Math.abs(a.speed*Math.sin(e)))}}var Me=/^([A-Z]{3,5})(\d[A-Z])$/,Q=/^[A-Z]{1,2}\d{1,4}[A-Z]?$/;function Se(a,n=""){let e=a.toUpperCase().split(/\s+/).map(r=>r.split("/")[0]).filter(r=>r&&r!=="DCT"&&r!=="SID"&&r!==n&&!/^[NKM]\d{3,4}F\d{3}$/.test(r)),t={},i=Me.exec(e[0]??"");return i&&!Q.test(e[0])&&(t.sid={fix:i[1],name:`${i[1]} ${i[2]}`},e.shift()),e[0]==="MLE"&&e.shift(),!t.sid&&e[0]&&Q.test(e[0])&&e.shift(),e[0]&&!Q.test(e[0])&&(t.firstFix=e[0]),t}function Da(a){let n=/^(?:FL|F|A)?(\d{2,5})$/i.exec(a.trim())?.[1];if(!n)return;let e=Number(n);return e>=1e3?e/100:e}function Ae(a){return a<180?"odd":"even"}function ya(a,n){return a%10!==0?!1:a<=410?a/10%2===1==(n==="odd"):(a-(n==="odd"?450:430))%40===0}function pe(a,n){let e=Math.round(a/10)*10,t=[10,20,30,40].map(r=>e-r).find(r=>r>0&&ya(r,n)),i=[10,20,30,40].map(r=>e+r).find(r=>ya(r,n));return[t,i].filter(r=>r!==void 0).map(r=>`FL${String(r).padStart(3,"0")}`).join(" or ")}function ge(a){let n=/PBN\/([A-Z0-9]+)/.exec(a.remarks.toUpperCase())?.[1]??"";return/D[12]/.test(n)}function he(a){return/-([A-Z0-9]+)(?:\/|$)/.exec(a.equipment.toUpperCase())?.[1]}var on=a=>a.departure.startsWith("VR")&&a.arrival.startsWith("VR");function tn(a,n,e){return a.sids.filter(t=>t.fix===n&&t.runway===e).sort((t,i)=>+(i.type==="RNAV")-+(t.type==="RNAV"))}function sn(a,n,e){let t=[],i=(A,o,g)=>t.push({severity:A,title:o,detail:g});if(n.rules.toUpperCase().startsWith("V"))return i("ok","VFR flight","SID and IFR level checks do not apply."),{checks:t,worst:"ok"};n.arrival||i("error","No destination","The plan has no arrival airport."),n.route.trim()||i("error","No route","Ask the pilot to file a route.");let r=Se(n.route,n.departure),d=new Set(a.sids.map(A=>A.fix)),c,l;if(n.route.trim()){let A=r.sid&&r.firstFix&&r.firstFix!==r.sid.fix;if(r.sid&&!d.has(r.sid.fix)&&i("error",`${r.sid.name} is not a ${a.icao} SID`,"It is not in the current AIP. The pilot may have an old nav database."),A&&d.has(r.sid.fix)){let o=tn(a,r.firstFix,e)[0];i("error","Route does not join the SID",`${r.sid.name} ends at ${r.sid.fix}, but the route continues from ${r.firstFix}.`+(o?` Amend the route, or use ${o.name}.`:" Amend the route."))}if(l=[r.sid?.fix,r.firstFix].find(o=>o!==void 0&&d.has(o)),!l&&!r.sid&&i("error","No SID matches this route",r.firstFix?`${r.firstFix} is not a ${a.icao} exit fix.`:"The route does not start with an exit fix."),l){let o=tn(a,l,e),g=ge(n),L=a.sids.find(P=>P.name===r.sid?.name),K=o.find(P=>P.type==="VOR"||g)??o[0];c=L?.runway===e?L:K,c?r.sid&&l===r.sid.fix&&!L?i("error",`${r.sid.name} is not published`,`Use ${c.name}.`):L&&L.runway!==e?i("warning",`${L.name} is for runway ${L.runway}`,`Runway ${e} is active. Clear via ${c.name}.`):A||i("ok",`SID ${c.name}`,L?"Filed SID matches the active runway.":`Route starts at ${l}.`):i("error",`No ${l} SID from runway ${e}`,"Choose another exit fix or give vectors."),c?.type==="RNAV"&&!g&&i("warning","RNAV 1 not shown in plan","No PBN/D1 or D2 filed. Confirm with the pilot; otherwise the AIP says to vector along the route.")}}let M=l?da(a,l):void 0,s=M===void 0?void 0:Ae(M),m=Da(n.level);if(m===void 0)i("error","Cruise level missing or unreadable",`Filed: "${n.level||"nothing"}".`);else if(m%10!==0)i("error",`FL${m} is not a standard level`,"IFR levels are whole thousands of feet.");else if(s){let A=`${String(Math.round(M)%360).padStart(3,"0")}° to ${l}`,o=s==="odd"?"eastbound":"westbound";ya(m,s)?i("ok",`FL${String(m).padStart(3,"0")} fits ${o} track`,`${A} (magnetic).`):i("warning",`FL${String(m).padStart(3,"0")} is wrong for ${o} track`,`${A} (magnetic). Offer ${pe(m,s)}.`)}let u=he(n);m!==void 0&&m>=290&&m<=410&&u&&!u.includes("W")&&i("warning","Not RVSM approved","Equipment has no W. Confirm, or offer FL280 or below.");let p={error:0,warning:1,ok:2};return t.sort((A,o)=>p[A.severity]-p[o.severity]),{checks:t,worst:t[0]?.severity??"ok",sid:c,parity:s}}var Y=a=>`${a.departure} ${a.arrival} ${a.level} ${a.route}`;function ln(a,n){return!n||n.from!==Y(a)?a:{...a,route:n.route,level:n.level}}function un(a,n){let e=parseInt(a[1],8);for(let t=parseInt(a[0],8)+1;t<=e;t++){let i=t.toString(8).padStart(4,"0");if(!n.has(i))return i}}var me=/^(AT[4-7]\w|DH8\w|DHC\d|SF34|SB20|JS\d\d|E120|F50|F27|B190|BE\w\w|C208|PC12|C130|C30J|SW4|D328|D228|L410)$/,Le=/^(A3[03]\w|A34\w|A35\w|B74\w|B76\w|B77\w|B78\w|MD11|DC10|IL96|A124|C17|C5M?)$/,ca=a=>me.test(a);function na(a){return/^A38\w$/.test(a)?"A380":Le.test(a)?"wide":"narrow"}var rn={narrow:0,wide:1,A380:2},dn=(a,n)=>rn[a.size]>=rn[na(n)];function cn(a,n){let{position:e,plan:t}=n;if(!e||e.groundspeed>2)return;let i=.05;return a.stands.filter(r=>na(t.aircraft)==="narrow"?r.size==="narrow":dn(r,t.aircraft)).map(r=>({stand:r,d:y([r.lat,r.lon],[e.lat,e.lon])})).filter(({d:r})=>r<=i).sort((r,d)=>r.d-d.d)[0]?.stand}function ea(a,n){if(a===n)return!0;let e=t=>t.replace(/[LR]$/,"");return e(a)===e(n)&&(a===e(a)||n===e(n))}function wa(a,n,e){let t=na(n);return a.stands.filter(i=>dn(i,n)&&!e.some(r=>ea(r,i.id))).sort((i,r)=>+(i.size!==t)-+(r.size!==t))}var Ga=1852,Sa=(a,n)=>y(a,n)*Ga,Ma=a=>[a.lat,a.lon];function Ke(a,n){let e=a.runway.south,[t,i]=F(e,a.runway.north),[r,d]=F(e,n),c=Math.hypot(t,i);return{along:(r*t+d*i)/c*Ga,across:(r*i-d*t)/c*Ga}}function Aa(a,n){if(!n.position||n.position.altitude>150)return!1;let{along:e,across:t}=Ke(a,[n.position.lat,n.position.lon]);return Math.abs(t)<a.runway.widthM/2+10&&e>-60&&e<a.runway.lengthM+60}var Mn=a=>na(a)!=="narrow"?72:ca(a)?28:42;function Sn(a,n){return a.stand.apron!==n.stand.apron?!1:Sa(Ma(a.stand),Ma(n.stand))<(Mn(a.type)+Mn(n.type))/2+25}function An(a,n,e){let t=pn(a,n);return t?Sa(t.point,e):1/0}function pn(a,n){let e=a.taxiways.find(i=>i.name===(n.apron==="East"?"Lane F":"A"));return e?e.path.slice(1).map((i,r)=>{let d=e.path[r],c=a.nodes[d],l=a.nodes[i],M=Math.min(1,Math.max(0,(n.lat-c[0])/(l[0]-c[0]||1e-9))),s=[c[0]+M*(l[0]-c[0]),c[1]+M*(l[1]-c[1])];return{from:d,to:i,point:s,d:Sa(s,Ma(n))}}).sort((i,r)=>i.d-r.d)[0]:void 0}function pa(a,n,e){let t=pn(a,n),i=a.taxiways.find(A=>A.name===e)?.path.at(-1);if(!t||!i)return;let r=A=>A==="@"?t.point:a.nodes[A],d=new Map,c=(A,o,g)=>{for(let[L,K]of[[A,o],[o,A]])d.set(L,[...d.get(L)??[],{to:K,name:g}])};for(let A of a.taxiways)for(let o=1;o<A.path.length;o++)c(A.path[o-1],A.path[o],A.name);let l=n.apron==="East"?"Lane F":"A";c("@",t.from,l),c("@",t.to,l);let M=new Map([["@",0]]),s=new Map,m=new Set(["@"]);for(;m.size;){let A=[...m].sort((o,g)=>M.get(o)-M.get(g))[0];if(m.delete(A),A===i)break;if(!/^R/.test(A))for(let{to:o,name:g}of d.get(A)??[]){let L=M.get(A)+Sa(r(A),r(o))*(g===l?1.5:1);L<(M.get(o)??1/0)&&(M.set(o,L),s.set(o,{from:A,name:g}),m.add(o))}}if(!s.has(i))return;let u=[],p=[r(i)];for(let A=i;A!=="@";){let o=s.get(A);u[0]!==o.name&&u.unshift(o.name),p.unshift(r(o.from)),A=o.from}return{names:u,points:[Ma(n),...p]}}var Oa={7500:"unlawful interference",7600:"radio failure",7700:"emergency"};function gn(a){let n=[],e=(u,p,A,o)=>n.push({severity:u,key:`${p}:${o??""}`,text:A,callsign:o}),t=x(a.airport),i=u=>u.position?y(t,[u.position.lat,u.position.lon]):1/0,r=a.flights.filter(u=>u.position&&u.plan.departure===a.airport.icao&&a.onGround(u));for(let u of a.flights){let{callsign:p}=u.plan;u.squawk&&Oa[u.squawk]&&i(u)<200&&e("error",`sq${u.squawk}`,`Squawking ${u.squawk}, ${Oa[u.squawk]}`,p)}let d=new Set(["0000","1000","1200","2000","2200","7000",...Object.keys(Oa)]),c=a.flights.filter(u=>u.squawk&&!d.has(u.squawk)&&i(u)<150);c.forEach((u,p)=>{let A=c.slice(p+1).find(o=>o.squawk===u.squawk);A&&e("warning",`same${A.plan.callsign}`,`Same squawk ${u.squawk} as ${A.plan.callsign}`,u.plan.callsign)});for(let u of r){let{callsign:p}=u.plan,A=a.memos[p]??{},o=a.stage(u),g=u.assignedSquawk??A.squawk;["Taxi","Holding","Lined up"].includes(o)&&g&&u.squawk&&u.squawk!==g&&e("warning",`code${g}`,`Squawking ${u.squawk}, assigned ${g}`,p),o!=="Waiting"&&A.clearedRunway&&A.clearedRunway!==a.runway&&e("error",`rwy${a.runway}`,`Cleared for runway ${A.clearedRunway}. Needs a new clearance for ${a.runway}`,p),(o==="Waiting"||o==="Cleared")&&u.position.groundspeed>3&&e("warning",`moving${o}`,`Moving but marked ${o}`,p)}let l=r.filter(u=>a.stage(u)==="Pushback"&&a.standOf(u));l.forEach((u,p)=>{let A=a.standOf(u);for(let o of l.slice(p+1)){let g=a.standOf(o);Sn({stand:A,type:u.plan.aircraft},{stand:g,type:o.plan.aircraft})&&e("error",`push${o.plan.callsign}`,`Pushback may block ${o.plan.callsign} (stands ${A.id} and ${g.id})`,u.plan.callsign)}for(let o of a.flights)o===u||!o.position||!a.onGround(o)||o.position.groundspeed<3||l.includes(o)||An(a.layout,A,[o.position.lat,o.position.lon])<110&&e("error",`behind${o.plan.callsign}`,`${o.plan.callsign} is moving behind stand ${A.id}`,u.plan.callsign)});let M=u=>u.plan.departure===a.airport.icao&&!["Waiting","Cleared","Pushback"].includes(a.stage(u)),s=a.flights.filter(u=>a.onGround(u)&&!M(u)&&u.position.groundspeed<3&&a.standOf(u));for(let u of a.flights){let p=a.memos[u.plan.callsign]?.stand;if(!p||u.plan.arrival!==a.airport.icao||s.includes(u))continue;let A=s.find(o=>ea(a.standOf(o).id,p));A&&e("warning",`stand${p}`,`Stand ${p} is blocked by ${A.plan.callsign}`,u.plan.callsign)}let m=a.flights.filter(u=>Aa(a.layout,u));for(let u of a.flights){if(u.plan.arrival!==a.airport.icao||!u.position||u.position.altitude>2500||a.onGround(u)||i(u)>5)continue;let p=m.find(A=>A!==u);p&&e("error",`occupied${p.plan.callsign}`,`On short final with ${p.plan.callsign} on the runway`,u.plan.callsign)}return n}function hn(a,n,e,t){let i=new Map(a.map(l=>[l.plan.callsign,l])),r=[],d=(l,M,s)=>r.push({severity:"warning",key:`${l}:${s.plan.callsign}:${Y(s.plan)}`,text:M,callsign:s.plan.callsign});for(let l of n){let M=i.get(l.plan.callsign);l.plan.departure===e.icao&&l.position&&!M?.position?d("new","New departure connected",l):M&&Y(M.plan)!==Y(l.plan)&&d("changed","Flight plan changed. Check it again",l)}let c=new Set(n.filter(l=>l.position).map(l=>l.plan.callsign));for(let l of a)l.position&&!c.has(l.plan.callsign)&&l.plan.departure===e.icao&&!["Waiting","Departed"].includes(t(l))&&d("left","Disconnected after clearance",l);return r}var mn=`AGGH|Honiara|-9.43|160.05
+AGGM|Munda|-8.33|157.26
+ANYN|Yaren|-0.55|166.92
+AYBA|Baimuru|-7.5|144.82
+AYBK|Buka Island|-5.42|154.67
+AYBM|Balimo|-8.05|142.93
+AYCH|Kundiawa|-6.02|144.97
+AYDU|Daru|-9.09|143.21
+AYGA|Goronka|-6.08|145.39
+AYGN|Gurney|-10.31|150.33
+AYGR|Popondetta|-8.8|148.31
+AYHK|Kimbe|-5.46|150.41
+AYKM|Kerema|-7.96|145.77
+AYKV|Kavieng|-2.58|150.81
+AYMD|Madang|-5.21|145.79
+AYMH|Mount Hagen|-5.83|144.3
+AYMN|Mendi|-6.15|143.66
+AYMO|Manus Island|-2.06|147.42
+AYNZ|Lae|-6.57|146.73
+AYPY|Port Moresby|-9.44|147.22
+AYTK|Kokopo|-4.34|152.38
+AYVN|Vanimo|-2.69|141.3
+AYWD|Wapenamanda|-5.64|143.89
+AYWK|Wewak|-3.58|143.67
+BGAA|Aasiaat|68.72|-52.78
+BGCO|Neerlerit Inaat|70.74|-22.65
+BGGH|Nuuk|64.19|-51.68
+BGJN|Ilulissat|69.25|-51.05
+BGKK|Kulusuk|65.57|-37.12
+BGQO|Qaqortoq|60.76|-46.07
+BGQQ|Qaanaaq|77.49|-69.39
+BGSF|Kangerlussuaq|67.01|-50.72
+BGSS|Sisimiut|66.95|-53.73
+BIAR|Akureyri|65.66|-18.07
+BIEG|Egilsstaðir|65.28|-14.4
+BIGR|Grímsey|66.55|-18.02
+BIHN|Höfn|64.3|-15.23
+BIIS|Ísafjörður|66.06|-23.14
+BIKF|Reykjavík|63.99|-22.61
+BIRK|Reykjavík|64.13|-21.94
+BIVO|Vopnafjörður|65.72|-14.85
+BKPR|Prishtina|42.57|21.04
+CBBC|Bella Bella|52.19|-128.16
+CYAG|Fort Frances|48.66|-93.44
+CYAM|Sault Ste Marie|46.48|-84.51
+CYAQ|Kasabonika|53.52|-88.64
+CYAV|Winnipeg|50.06|-97.03
+CYAY|St. Anthony|51.39|-56.08
+CYAZ|Tofino|49.08|-125.78
+CYBC|Baie-Comeau|49.13|-68.2
+CYBD|Bella Coola|52.39|-126.6
+CYBF|Bonnyville|54.3|-110.74
+CYBG|Saguenay|48.33|-70.99
+CYBK|Baker Lake|64.3|-96.08
+CYBL|Campbell River|49.95|-125.27
+CYBR|Brandon|49.91|-99.95
+CYBX|Blanc-Sablon|51.44|-57.19
+CYCB|Cambridge Bay|69.11|-105.14
+CYCD|Nanaimo|49.05|-123.87
+CYCG|Castlegar|49.3|-117.63
+CYDA|Dawson City|64.04|-139.13
+CYDF|Deer Lake|49.21|-57.4
+CYDN|Dauphin|51.1|-100.05
+CYEG|Edmonton|53.31|-113.58
+CYEV|Inuvik|68.3|-133.48
+CYFB|Iqaluit|63.76|-68.56
+CYFC|Fredericton|45.87|-66.53
+CYFS|Fort Simpson|61.76|-121.24
+CYGL|La Grande Rivière|53.63|-77.7
+CYGP|Gaspé|48.77|-64.48
+CYGR|Les Îles-de-la-Madeleine|47.43|-61.78
+CYGV|Havre-Saint-Pierre|50.28|-63.61
+CYGW|Kuujjuarapik|55.28|-77.77
+CYHM|Hamilton|43.17|-79.93
+CYHU|Montréal|45.52|-73.42
+CYHY|Hay River|60.84|-115.78
+CYHZ|Halifax|44.88|-63.51
+CYIF|St-Augustin|51.21|-58.66
+CYIV|Island Lake|53.86|-94.65
+CYKA|Kamloops|50.7|-120.45
+CYKF|Breslau|43.46|-80.38
+CYKL|Schefferville|54.81|-66.81
+CYLL|Lloydminster|53.31|-110.07
+CYLS|Barrie|44.49|-79.55
+CYLW|Kelowna|49.96|-119.38
+CYMM|Fort McMurray|56.65|-111.22
+CYMO|Moosonee|51.29|-80.61
+CYMT|Chibougamau|49.77|-74.53
+CYMX|Montréal|45.68|-74.04
+CYNA|Natashquan|50.19|-61.79
+CYND|Gatineau|45.52|-75.56
+CYNL|Points North Landing|58.28|-104.08
+CYOJ|High Level|58.62|-117.17
+CYOW|Ottawa|45.32|-75.67
+CYPA|Prince Albert|53.21|-105.67
+CYPE|Peace River|56.23|-117.45
+CYPK|Pitt Meadows|49.21|-122.71
+CYPL|Pickle Lake|51.45|-90.21
+CYPN|Port-Menier|49.84|-64.29
+CYPQ|Peterborough|44.23|-78.36
+CYPR|Prince Rupert|54.29|-130.45
+CYPW|Powell River|49.83|-124.5
+CYPX|Puvirnituq|60.05|-77.29
+CYPY|Fort Chipewyan|58.77|-111.12
+CYPZ|Burns Lake|54.38|-125.95
+CYQA|Gravenhurst|44.98|-79.31
+CYQB|Quebec|46.79|-71.39
+CYQD|The Pas|53.97|-101.09
+CYQG|Windsor|42.28|-82.96
+CYQH|Watson Lake|60.12|-128.82
+CYQK|Kenora|49.79|-94.36
+CYQL|Lethbridge|49.63|-112.8
+CYQM|Moncton|46.11|-64.68
+CYQN|Nakina|50.18|-86.7
+CYQQ|Comox|49.71|-124.89
+CYQR|Regina|50.43|-104.66
+CYQT|Thunder Bay|48.37|-89.32
+CYQU|Grande Prairie|55.18|-118.89
+CYQX|Gander|48.94|-54.57
+CYQY|Sydney|46.16|-60.05
+CYQZ|Quesnel|53.03|-122.51
+CYRB|Resolute Bay|74.72|-94.97
+CYRJ|Roberval|48.52|-72.27
+CYRL|Red Lake|51.07|-93.79
+CYRT|Rankin Inlet|62.81|-92.12
+CYSB|Sudbury|46.62|-80.8
+CYSF|Stony Rapids|59.25|-105.84
+CYSJ|Saint John|45.32|-65.89
+CYSM|Fort Smith|60.02|-111.96
+CYSN|Niagara-on-the-Lake|43.19|-79.17
+CYTH|Thompson|55.8|-97.86
+CYTS|Timmins|48.57|-81.38
+CYTZ|Toronto|43.63|-79.4
+CYUL|Montréal|45.47|-73.74
+CYUX|Sanirajak|68.78|-81.24
+CYUY|Rouyn-Noranda|48.21|-78.84
+CYVB|Bonaventure|48.07|-65.46
+CYVC|La Ronge|55.15|-105.26
+CYVO|Val-d'Or|48.05|-77.78
+CYVP|Kuujjuaq|58.1|-68.43
+CYVQ|Norman Wells|65.28|-126.8
+CYVR|Vancouver|49.19|-123.18
+CYVV|Wiarton|44.75|-81.11
+CYWG|Winnipeg|49.91|-97.24
+CYWK|Wabush|52.92|-66.86
+CYWL|Williams Lake|52.18|-122.05
+CYXC|Cranbrook|49.61|-115.78
+CYXE|Saskatoon|52.17|-106.7
+CYXH|Medicine Hat|50.02|-110.72
+CYXJ|Fort Saint John|56.24|-120.74
+CYXL|Sioux Lookout|50.11|-91.91
+CYXS|Prince George|53.88|-122.67
+CYXT|Terrace|54.47|-128.58
+CYXU|London|43.03|-81.15
+CYXX|Abbotsford|49.03|-122.36
+CYXY|Whitehorse|60.71|-135.07
+CYYB|North Bay|46.36|-79.42
+CYYC|Calgary|51.12|-114.01
+CYYD|Smithers|54.82|-127.18
+CYYE|Fort Nelson|58.84|-122.6
+CYYF|Penticton|49.46|-119.6
+CYYG|Charlottetown|46.29|-63.13
+CYYJ|Victoria|48.65|-123.43
+CYYL|Lynn Lake|56.86|-101.08
+CYYQ|Churchill|58.74|-94.07
+CYYR|Goose Bay|53.32|-60.43
+CYYT|St. John's|47.62|-52.75
+CYYY|Mont-Joli|48.61|-68.21
+CYYZ|Toronto|43.68|-79.63
+CYZF|Yellowknife|62.46|-114.44
+CYZP|Sandspit|53.25|-131.81
+CYZS|Coral Harbour|64.19|-83.36
+CYZT|Port Hardy|50.68|-127.37
+CYZU|Whitecourt|54.14|-115.79
+CYZV|Sept-Îles|50.22|-66.27
+CZBF|South Tetagouche|47.63|-65.74
+CZMT|Masset|54.03|-132.12
+CZSJ|Sandy Lake|53.06|-93.34
+DAAE|Béjaïa|36.71|5.07
+DAAG|Algiers|36.69|3.21
+DAAJ|Djanet|24.29|9.46
+DAAP|Illizi|26.72|8.62
+DAAS|Sétif|36.18|5.33
+DAAT|Tamanrasset|22.81|5.45
+DAAV|Tahir|36.79|5.87
+DAAY|Mecheria|33.54|-0.24
+DABB|Annaba|36.83|7.81
+DABC|Constantine|36.28|6.62
+DABS|Tébessi|35.43|8.12
+DABT|Batna|35.75|6.31
+DAOF|Tindouf|27.7|-8.17
+DAOI|Chlef|36.22|1.34
+DAON|Zenata|35.01|-1.46
+DAOO|Es-Sénia|35.62|-0.62
+DAOR|Béchar|31.65|-2.27
+DATM|Bordj Badji Mokhtar|21.38|0.93
+DAUA|Adrar|27.84|-0.19
+DAUB|Biskra|34.79|5.74
+DAUE|El Menia|30.58|2.86
+DAUG|El Atteuf|32.38|3.79
+DAUH|Hassi Messaoud|31.67|6.14
+DAUI|In Salah|27.25|2.51
+DAUK|Touggourt|33.07|6.09
+DAUL|Laghouat|33.76|2.93
+DAUO|Guemar|33.51|6.78
+DAUT|Timimoun|29.24|0.28
+DAUU|Ouargla|31.92|5.41
+DAUZ|In Aménas|28.05|9.64
+DBBB|Cotonou|6.36|2.38
+DFFD|Ouagadougou|12.35|-1.51
+DFOO|Bobo Dioulasso|11.16|-4.33
+DGAA|Accra|5.61|-0.17
+DGAH|Ho|6.58|0.53
+DGLE|Tamale|9.55|-0.87
+DGSI|Kumasi|6.71|-1.59
+DGSN|Sunyani|7.36|-2.33
+DGTK|Sekondi-Takoradi|4.9|-1.77
+DIAP|Abidjan|5.26|-3.93
+DIBK|Bouaké|7.74|-5.07
+DIKO|Korhogo|9.39|-5.56
+DISP|San Pedro Airport|4.75|-6.66
+DNAA|Abuja|9.01|7.26
+DNAI|Uyo|4.87|8.09
+DNAK|Akure|7.25|5.3
+DNAS|Asaba|6.2|6.67
+DNBC|Bauchi|10.48|9.74
+DNBE|Benin|6.32|5.6
+DNBK|Birinin Kebbi|12.48|4.37
+DNBY|Yenagoa|4.96|6.2
+DNCA|Calabar|4.98|8.35
+DNEN|Enegu|6.47|7.56
+DNGO|Gombe|10.3|10.9
+DNIB|Ibadan|7.36|3.98
+DNIL|Ilorin|8.44|4.49
+DNIM|Owerri|5.43|7.21
+DNJO|Jos|9.64|8.87
+DNKA|Kaduna|10.7|7.32
+DNKN|Kano|12.05|8.52
+DNKT|Katsina|13.01|7.66
+DNMA|Maiduguri|11.85|13.08
+DNMK|Makurdi|7.7|8.61
+DNMM|Lagos|6.58|3.32
+DNPM|Port Harcourt|4.85|7.02
+DNPO|Port Harcourt|5.02|6.95
+DNSO|Sokoto|12.92|5.21
+DNSU|Okpe|5.6|5.82
+DNYO|Yola|9.26|12.43
+DRRN|Niamey|13.48|2.18
+DRZR|Zinder|13.78|8.98
+DTKA|Tabarka|36.98|8.88
+DTMB|Monastir|35.76|10.75
+DTNH|Enfidha|36.08|10.44
+DTTA|Tunis|36.85|10.23
+DTTJ|Mellita|33.88|10.78
+DTTX|Sfax|34.72|10.69
+DTTZ|Tozeur|33.94|8.11
+DXXX|Lomé|6.17|1.25
+EBAW|Antwerp|51.19|4.46
+EBBR|Zaventem|50.9|4.48
+EBCI|Charleroi|50.46|4.46
+EBLG|Grâce-Hollogne|50.64|5.44
+EBOS|Oostende|51.2|2.87
+EDAH|Zirchow|53.88|14.15
+EDDB|Berlin|52.36|13.5
+EDDC|Dresden|51.13|13.77
+EDDE|Erfurt|50.98|10.96
+EDDF|Frankfurt|50.03|8.56
+EDDG|Greven|52.13|7.69
+EDDH|Hamburg|53.63|9.99
+EDDK|Köln|50.87|7.14
+EDDL|Düsseldorf|51.29|6.77
+EDDM|Munich|48.35|11.79
+EDDN|Nuremberg|49.5|11.08
+EDDP|Schkeuditz|51.42|12.23
+EDDR|Saarbrücken|49.21|7.11
+EDDS|Stuttgart|48.69|9.22
+EDDV|Hannover|52.46|9.69
+EDDW|Bremen|53.05|8.79
+EDFH|Frankfurt am Main|49.95|7.26
+EDFM|Mannheim|49.47|8.51
+EDHL|Lübeck|53.81|10.72
+EDJA|Memmingen|47.99|10.24
+EDLP|Büren|51.61|8.62
+EDLV|Weeze|51.6|6.14
+EDLW|Dortmund|51.52|7.61
+EDNY|Friedrichshafen|47.67|9.51
+EDSB|Rheinmünster|48.78|8.08
+EDVK|Calden|51.42|9.39
+EDXW|Sylt|54.91|8.34
+EEKA|Kärdla|58.99|22.83
+EEKE|Kuressaare|58.23|22.51
+EEPU|Pärnu|58.42|24.47
+EETN|Tallinn|59.41|24.83
+EETU|Tartu|58.31|26.69
+EFET|Enontekio|68.36|23.42
+EFHK|Helsinki|60.32|24.96
+EFIV|Ivalo|68.61|27.41
+EFJO|Joensuu|62.66|29.62
+EFJY|Jyväskylän Maalaiskunta|62.4|25.68
+EFKE|Kemi|65.78|24.58
+EFKI|Kajaani|64.29|27.69
+EFKK|Kokkola|63.72|23.14
+EFKS|Kuusamo|65.99|29.24
+EFKT|Kittilä|67.7|24.85
+EFKU|Kuopio|63.01|27.8
+EFLP|Lappeenranta|61.04|28.14
+EFMA|Mariehamn|60.12|19.9
+EFOU|Oulu|64.93|25.35
+EFPO|Pori|61.46|21.8
+EFRO|Rovaniemi|66.56|25.83
+EFSA|Savonlinna|61.94|28.95
+EFTP|Tampere|61.41|23.6
+EFTU|Turku|60.51|22.26
+EFVA|Vaasa|63.05|21.76
+EGAA|Belfast|54.66|-6.22
+EGAC|Belfast|54.62|-5.87
+EGAE|Derry|55.04|-7.16
+EGBB|Birmingham|52.45|-1.75
+EGCC|Manchester|53.35|-2.28
+EGEC|Campbeltown|55.44|-5.69
+EGED|Eday|59.19|-2.77
+EGFF|Cardiff|51.4|-3.34
+EGGD|Bristol|51.38|-2.72
+EGGP|Liverpool|53.33|-2.85
+EGGW|Luton|51.87|-0.37
+EGHH|Bournemouth|50.78|-1.84
+EGHI|Southampton|50.95|-1.36
+EGHQ|Newquay|50.44|-5.0
+EGJA|Saint Anne|49.71|-2.21
+EGJB|Saint Peter Port|49.44|-2.6
+EGJJ|St. Peter|49.21|-2.2
+EGKK|London|51.15|-0.19
+EGLC|London|51.51|0.06
+EGLL|London Heathrow|51.47|-0.46
+EGMC|Southend-on-Sea|51.57|0.69
+EGNJ|Grimsby|53.58|-0.35
+EGNM|Leeds|53.87|-1.66
+EGNS|Castletown|54.08|-4.62
+EGNT|Newcastle upon Tyne|55.04|-1.69
+EGNV|Darlington|54.51|-1.43
+EGNX|Nottingham|52.83|-1.33
+EGPA|Kirkwall|58.96|-2.91
+EGPB|Lerwick|59.88|-1.3
+EGPC|Wick|58.46|-3.09
+EGPD|Aberdeen|57.2|-2.2
+EGPE|Inverness|57.54|-4.05
+EGPF|Glasgow|55.87|-4.43
+EGPH|Ingliston|55.95|-3.37
+EGPI|Isle of Islay|55.68|-6.26
+EGPK|Prestwick|55.5|-4.58
+EGPL|Balivanich|57.48|-7.36
+EGPN|Dundee|56.45|-3.03
+EGPO|Stornoway|58.22|-6.33
+EGPR|Eoligarry|57.02|-7.44
+EGPU|Balemartine|56.5|-6.87
+EGSH|Norwich|52.68|1.28
+EGSS|London|51.88|0.23
+EGTE|Exeter|50.73|-3.41
+EGYP|Mount Pleasant|-51.82|-58.45
+EHAM|Amsterdam|52.31|4.76
+EHBK|Maastricht|50.91|5.77
+EHEH|Eindhoven|51.45|5.37
+EHGG|Groningen|53.12|6.58
+EHRD|Rotterdam|51.96|4.44
+EICK|Cork|51.84|-8.49
+EIDL|Donegal|55.04|-8.34
+EIDW|Dublin|53.43|-6.26
+EIKN|Charlestown|53.91|-8.82
+EIKY|Farranfore|52.18|-9.52
+EINN|Shannon|52.7|-8.92
+EKAH|Aarhus|56.3|10.62
+EKBI|Billund|55.74|9.16
+EKCH|Copenhagen|55.62|12.66
+EKEB|Esbjerg|55.53|8.55
+EKKA|Karup|56.3|9.1
+EKOD|Odense|55.48|10.33
+EKRK|Roskilde|55.59|12.13
+EKRN|Rønne|55.06|14.76
+EKSB|Sønderborg|54.96|9.79
+EKVG|Vágar|62.06|-7.28
+EKYT|Aalborg|57.09|9.85
+ELLX|Luxembourg|49.63|6.21
+ENAL|Ålesund|62.56|6.11
+ENAN|Andenes|69.3|16.14
+ENAT|Alta|69.98|23.37
+ENBN|Brønnøy|65.46|12.22
+ENBO|Bodø|67.27|14.37
+ENBR|Bergen|60.29|5.22
+ENBS|Båtsfjord|70.6|29.69
+ENBV|Berlevåg|70.87|29.03
+ENCN|Kristiansand|58.2|8.09
+ENDU|Målselv|69.06|18.54
+ENEV|Evenes|68.49|16.68
+ENFL|Florø|61.58|5.02
+ENGM|Oslo|60.19|11.1
+ENHD|Karmøy|59.35|5.21
+ENHF|Hammerfest|70.68|23.67
+ENHV|Honningsvåg|71.01|25.98
+ENKB|Kvernberget|63.11|7.82
+ENKR|Kirkenes|69.73|29.89
+ENLK|Leknes|68.15|13.61
+ENMH|Mehamn|71.03|27.83
+ENML|Årø|62.74|7.26
+ENMS|Mosjøen|65.78|13.21
+ENNA|Lakselv|70.07|24.97
+ENOL|Ørland|63.7|9.6
+ENOV|Ørsta|62.18|6.07
+ENRA|Mo i Rana|66.36|14.3
+ENRM|Rørvik|64.84|11.15
+ENRO|Røros|62.58|11.34
+ENSB|Longyearbyen|78.25|15.47
+ENSH|Svolvær|68.24|14.67
+ENSK|Hadsel|68.58|15.03
+ENSO|Leirvik|59.79|5.34
+ENSR|Sørkjosen|69.79|20.96
+ENSS|Vardø|70.36|31.04
+ENST|Alstahaug|65.96|12.47
+ENTC|Tromsø|69.68|18.92
+ENTO|Sandefjord|59.19|10.26
+ENVA|Trondheim|63.46|10.92
+ENVD|Vadsø|70.07|29.84
+ENZV|Stavanger|58.88|5.64
+EPBY|Bydgoszcz|53.1|17.98
+EPGD|Gdańsk|54.38|18.47
+EPKK|Balice|50.08|19.78
+EPKT|Katowice|50.48|19.08
+EPLB|Lublin|51.24|22.71
+EPLL|Łódź|51.72|19.4
+EPMO|Nowy Dwór Mazowiecki|52.45|20.65
+EPPO|Poznań|52.42|16.82
+EPRA|Radom|51.39|21.21
+EPRZ|Jasionka|50.11|22.02
+EPSC|Szczecin|53.58|14.9
+EPSY|Szymany|53.48|20.94
+EPWA|Warsaw|52.17|20.97
+EPWR|Wrocław|51.1|16.88
+EPZG|Nowe Kramsko|52.14|15.8
+ESDF|Ronneby|56.27|15.27
+ESGG|Göteborg|57.66|12.28
+ESGJ|Jönköping|57.76|14.07
+ESGT|Trollhättan|58.32|12.35
+ESKM|Mora|60.96|14.51
+ESKN|Nyköping|58.79|16.91
+ESKS|Malung-Sälen|61.17|12.83
+ESMQ|Kalmar|56.69|16.29
+ESMS|Malmö|55.54|13.38
+ESMT|Halmstad|56.69|12.82
+ESMX|Växjö|56.93|14.73
+ESNG|Gällivare|67.13|20.81
+ESNK|Nyland|63.05|17.77
+ESNL|Lycksele|64.55|18.72
+ESNN|Sundsvall|62.53|17.44
+ESNO|Örnsköldsvik|63.41|18.99
+ESNQ|Kiruna|67.82|20.34
+ESNS|Skellefteå|64.62|21.08
+ESNU|Umeå|63.79|20.28
+ESNV|Vilhelmina|64.58|16.83
+ESNX|Arvidsjaur|65.59|19.28
+ESNZ|Östersund|63.19|14.5
+ESOE|Örebro|59.22|15.04
+ESOK|Karlstad|59.44|13.34
+ESOW|Stockholm|59.59|16.63
+ESPA|Luleå|65.54|22.12
+ESSA|Stockholm|59.65|17.93
+ESSB|Stockholm|59.35|17.94
+ESSD|Borlange|60.42|15.52
+ESSL|Linköping|58.4|15.68
+ESSP|Norrköping|58.59|16.25
+ESST|Torsby|60.16|12.99
+ESSV|Visby|57.66|18.35
+ESTA|Ängelholm|56.3|12.85
+ETMN|Wurster Nordseeküste|53.77|8.66
+ETNL|Laage|53.92|12.28
+EVRA|Riga|56.92|23.97
+EYKA|Kaunas|54.96|24.09
+EYPA|Palanga|55.97|21.09
+EYVI|Vilnius|54.63|25.29
+FABL|Bloemfontein|-29.09|26.3
+FACT|Cape Town|-33.97|18.6
+FAEL|East London|-33.04|27.83
+FAGG|George|-34.01|22.38
+FAHS|Hoedspruit|-24.36|31.05
+FAKM|Kimberley|-28.81|24.76
+FAKN|Mbombela|-25.38|31.11
+FALA|Johannesburg|-25.94|27.93
+FALE|Durban|-29.61|31.12
+FAMG|Margate|-30.86|30.34
+FAMM|Mafeking|-25.8|25.55
+FAMU|Mkuze|-27.63|32.04
+FAOR|Johannesburg|-26.14|28.25
+FAPE|Gqeberha|-33.99|25.62
+FAPH|Phalaborwa|-23.94|31.16
+FAPI|Polokwane|-23.93|29.48
+FAPM|Pietermaritzburg|-29.65|30.4
+FAPP|Polokwane|-23.85|29.46
+FARB|Richards Bay|-28.74|32.09
+FASS|Sishen|-27.65|23.0
+FASZ|Skukuza|-24.96|31.59
+FAUP|Upington|-28.4|21.26
+FAUT|Mthatha|-31.55|28.67
+FBKE|Kasane|-17.83|25.17
+FBMN|Maun|-19.97|23.43
+FBPM|Francistown|-21.16|27.47
+FBSK|Gaborone|-24.56|25.92
+FCBB|Brazzaville|-4.25|15.25
+FCPP|Pointe Noire|-4.82|11.89
+FDSK|Mpaka|-26.36|31.72
+FEFF|Bangui|4.4|18.52
+FGBT|Bata|1.91|9.81
+FGCO|Corisco Island|0.91|9.33
+FGMY|Mengomeyén|1.68|11.02
+FGSL|Malabo|3.76|8.71
+FHAW|Cat Hill|-7.97|-14.39
+FHSH|Jamestown|-15.96|-5.65
+FIMP|Plaine Magnien|-20.43|57.68
+FIMR|Port Mathurin|-19.76|63.36
+FKKD|Douala|4.01|9.72
+FKKL|Maroua|10.45|14.26
+FKKN|N'Gaoundéré|7.36|13.56
+FKKR|Garoua|9.33|13.37
+FKYS|Yaoundé|3.72|11.55
+FLHN|Livingstone|-17.82|25.82
+FLKK|Lusaka|-15.33|28.45
+FLMF|Mfuwe|-13.26|31.94
+FLSK|Ndola|-12.97|28.52
+FMCH|Moroni|-11.53|43.27
+FMCV|Ouani|-12.13|44.43
+FMCZ|Dzaoudzi|-12.81|45.28
+FMEE|Sainte-Marie|-20.89|55.52
+FMEP|Saint-Pierre|-21.32|55.42
+FMMI|Antananarivo|-18.8|47.48
+FMMS|Vohilava|-17.09|49.82
+FMMT|Toamasina|-18.11|49.39
+FMMV|Morondava|-20.28|44.32
+FMNA|Antisiranana|-12.35|49.29
+FMNM|Mahajanga|-15.67|46.35
+FMNN|Nosy Be|-13.31|48.31
+FMNQ|Besalampy|-16.74|44.48
+FMNR|Maroantsetra|-15.44|49.69
+FMNS|Sambava|-14.28|50.17
+FMSD|Tôlanaro|-25.04|46.96
+FMSM|Mananjary|-21.2|48.36
+FMST|Toliara|-23.38|43.73
+FNBC|Mbanza Congo|-6.27|14.25
+FNBJ|Luanda|-9.05|13.5
+FNCA|Cabinda|-5.6|12.19
+FNCT|Catumbela|-12.48|13.49
+FNDU|Chitato|-7.4|20.82
+FNGI|Ngiva|-17.04|15.68
+FNHU|Huambo|-12.81|15.76
+FNMA|Malanje|-9.53|16.31
+FNME|Menongue|-14.66|17.72
+FNMO|Moçâmedes|-15.26|12.15
+FNNG|Negage|-7.75|15.29
+FNSO|Soyo|-6.14|12.37
+FNUB|Lubango|-14.92|13.58
+FOGO|Oyem|1.54|11.58
+FOOG|Port Gentil|-0.71|8.75
+FOOK|Makokou|0.58|12.89
+FOOL|Libreville|0.46|9.41
+FOON|Franceville|-1.66|13.44
+FPPR|São Tomé & Príncipe|1.66|7.41
+FPST|São Tomé|0.38|6.71
+FQBR|Beira|-19.8|34.91
+FQCH|Chimoio|-19.15|33.43
+FQIN|Inhambane|-23.88|35.41
+FQLC|Lichinga|-13.27|35.27
+FQMA|Maputo|-25.92|32.57
+FQNC|Nacala|-14.49|40.71
+FQNP|Nampula|-15.11|39.28
+FQPB|Pemba|-12.99|40.52
+FQQL|Quelimane|-17.86|36.87
+FQTT|Tete|-16.1|33.64
+FQVL|Vilanculo|-22.02|35.31
+FSIA|Victoria|-4.67|55.52
+FSPP|Praslin Island|-4.32|55.69
+FTTJ|N'Djamena|12.13|15.03
+FVFA|Victoria Falls|-18.1|25.84
+FVJN|Bulawayo|-20.02|28.62
+FVKB|Kariba|-16.52|28.89
+FVRG|Harare|-17.93|31.09
+FWCL|Blantyre|-15.68|34.97
+FWKI|Lumbadzi|-13.79|33.78
+FXMM|Maseru|-29.46|27.55
+FYKM|Mpacha|-17.63|24.18
+FYLZ|Luderitz|-26.69|15.24
+FYOA|Ondangwa|-17.88|15.95
+FYOG|Oranjemund|-28.59|16.45
+FYRU|Rundu|-17.96|19.72
+FYTF|Twyfelfontein|-20.54|14.36
+FYWB|Walvis Bay|-22.98|14.65
+FYWE|Windhoek|-22.6|17.08
+FYWH|Windhoek|-22.48|17.47
+FZAA|Kinshasa|-4.39|15.44
+FZBO|Bandundu|-3.31|17.38
+FZCA|Kikwit|-5.04|18.79
+FZEA|Mbandaka|0.02|18.29
+FZFD|Gbadolite|4.25|20.98
+FZFK|Gemena|3.24|19.77
+FZIC|Kisangani|0.48|25.34
+FZJH|Isiro|2.83|27.59
+FZKA|Bunia|1.57|30.22
+FZNA|Goma|-1.67|29.24
+FZOA|Kindu|-2.92|25.92
+FZQA|Lubumbashi|-11.59|27.53
+FZQM|Kolwezi|-10.77|25.51
+FZRF|Kalemie|-5.88|29.25
+FZUA|Kananga|-5.9|22.47
+FZWA|Mbuji Mayi|-6.12|23.57
+GABS|Bamako|12.53|-7.95
+GAGO|Gao|16.25|-0.01
+GAKD|Kayes|14.48|-11.4
+GAMB|Sévaré|14.51|-4.08
+GATB|Timbuktu|16.73|-3.01
+GBYD|Banjul|13.34|-16.65
+GCFV|El Matorral|28.45|-13.86
+GCHI|El Hierro Island|27.81|-17.89
+GCLA|Sta Cruz de la Palma|28.63|-17.76
+GCLP|Gran Canaria Island|27.93|-15.39
+GCRR|San Bartolomé|28.95|-13.61
+GCTS|Tenerife|28.04|-16.57
+GCXO|Tenerife|28.48|-16.34
+GEML|Melilla|35.28|-2.96
+GFLL|Freetown|8.62|-13.2
+GGOV|Bissau|11.89|-15.65
+GLMR|Monrovia|6.29|-10.76
+GLRB|Monrovia|6.23|-10.36
+GMAD|Agadir|30.32|-9.41
+GMAT|Tan Tan|28.45|-11.16
+GMAZ|Zagora|30.27|-5.86
+GMFB|Bouarfa|32.51|-1.98
+GMFF|Saïss|33.93|-4.98
+GMFK|Errachidia|31.95|-4.4
+GMFO|Ahl Angad|34.79|-1.93
+GMMA|Smara|26.73|-11.68
+GMMD|Oulad Yaich|32.4|-6.32
+GMME|Rabat|34.05|-6.75
+GMMH|Dakhla|23.72|-15.93
+GMMI|Essaouira|31.4|-9.68
+GMML|El Aaiún|27.14|-13.22
+GMMN|Casablanca|33.37|-7.59
+GMMW|Al Aaroui|34.99|-3.03
+GMMX|Marrakesh|31.6|-8.04
+GMMZ|Ouarzazate|30.94|-6.91
+GMTA|Al Hoceima|35.18|-3.84
+GMTN|Tétouan|35.59|-5.32
+GMTT|Tangier|35.73|-5.92
+GOBD|Dakar|14.67|-17.07
+GOGG|Ziguinchor|12.56|-16.28
+GOGS|Cap Skirring|12.4|-16.75
+GQNO|Nouakchott|18.31|-15.97
+GQPP|Nouadhibou|20.93|-17.03
+GQPZ|Zouérate|22.76|-12.48
+GUCY|Conakry|9.58|-13.61
+GVAC|Espargos|16.74|-22.95
+GVBA|Rabil|16.14|-22.89
+GVMA|Vila do Maio|15.16|-23.21
+GVNP|Praia|14.94|-23.48
+GVSN|Preguiça|16.59|-24.28
+GVSV|São Pedro|16.83|-25.06
+HAAB|Addis Ababa|8.98|38.8
+HAAM|Arba Minch|6.04|37.59
+HAAX|Axum|14.15|38.77
+HABC|Jinka|5.75|36.56
+HABD|Bahir Dar|11.61|37.32
+HADR|Dire Dawa|9.62|41.86
+HAGM|Gambela|8.13|34.56
+HAGN|Azezo|12.52|37.43
+HAGO|Gode|5.94|43.58
+HAJJ|Jijiga|9.33|42.91
+HAJM|Jimma|7.67|36.82
+HAKD|Kebri Dahar|6.73|44.24
+HALA|Hawassa|7.1|38.4
+HAMK|Mekele|13.47|39.53
+HASO|Asosa|10.02|34.59
+HBBA|Bujumbura|-3.32|29.32
+HBBE|Gitega|-3.42|29.91
+HCMF|Bosaso|11.28|49.14
+HCMH|Hargeisa|9.51|44.08
+HCMI|Berbera|10.39|44.94
+HCMM|Mogadishu|2.01|45.3
+HDAM|Djibouti City|11.55|43.16
+HEAL|El Alamein|30.92|28.46
+HEAR|El Arish|31.06|33.83
+HEAT|Asyut|27.05|31.01
+HEAX|Alexandria|30.93|29.7
+HEBL|Abu Simbel|22.38|31.61
+HECA|Cairo|30.11|31.4
+HECP|New Cairo|30.06|31.84
+HEGN|Hurghada|27.18|33.8
+HELX|Luxor|25.67|32.71
+HEMA|Marsa Alam|25.56|34.59
+HEMM|Marsa Matruh|31.32|27.22
+HEPS|Port Said|31.28|32.24
+HESG|Suhaj|26.34|31.74
+HESH|Sharm El Sheikh|27.98|34.39
+HESN|Aswan|23.96|32.82
+HESX|Al Jiza|30.11|30.9
+HETB|Taba|29.59|34.78
+HHAS|Asmara|15.29|38.91
+HJJJ|Juba|4.87|31.6
+HKAM|Ol Tukai|-2.64|37.25
+HKEL|Eldoret|0.4|35.24
+HKJK|Nairobi|-1.32|36.93
+HKKI|Kisumu|-0.09|34.73
+HKLU|Lamu|-2.25|40.91
+HKML|Malindi|-3.23|40.1
+HKMO|Mombasa|-4.03|39.59
+HKMS|Serena|-1.4|35.01
+HKNL|Gathiuru|-0.06|37.04
+HKNW|Nairobi|-1.32|36.81
+HKWJ|Wajir|1.73|40.09
+HLKF|Kufra|24.18|23.31
+HLLB|Benina|32.1|20.27
+HLLM|Tripoli|32.89|13.29
+HLLQ|Al Albraq|32.79|21.95
+HLLS|Sabha|26.99|14.47
+HLTD|Ghadames|30.15|9.7
+HRYR|Kigali|-1.97|30.14
+HRZA|Kamembe|-2.46|28.91
+HSDN|Dongola|19.15|30.43
+HSFS|El Fasher|13.61|25.32
+HSKA|Kassala|15.39|36.33
+HSNN|Nyala|12.05|24.96
+HSOB|El-Obeid|13.15|30.23
+HSPN|Port Sudan|19.43|37.23
+HSSK|Khartoum|15.59|32.55
+HSSM|Malakal|9.56|31.65
+HSWW|Wau|7.73|27.98
+HTAR|Arusha|-3.37|36.63
+HTDA|Dar es Salaam|-6.87|39.21
+HTDO|Dodoma|-6.17|35.76
+HTGW|Mbeya|-8.92|33.27
+HTKJ|Arusha|-3.43|37.07
+HTMT|Mtwara|-10.34|40.18
+HTMW|Mwanza|-2.45|32.94
+HTTG|Tanga|-5.09|39.07
+HTZA|Zanzibar|-6.22|39.22
+HUAR|Arua|3.05|30.91
+HUEN|Entebbe|0.04|32.44
+HUGU|Gulu|2.81|32.27
+HUSO|Soroti|1.73|33.62
+KABE|Allentown|40.65|-75.44
+KABI|Abilene|32.41|-99.68
+KABQ|Albuquerque|35.04|-106.61
+KABR|Aberdeen|45.45|-98.42
+KABY|Albany|31.53|-84.2
+KACK|Nantucket|41.25|-70.06
+KACT|Waco|31.61|-97.23
+KACV|Arcata|40.98|-124.11
+KACY|Atlantic City|39.46|-74.58
+KAEX|Alexandria|31.33|-92.55
+KAGS|Augusta|33.37|-81.96
+KAIA|Alliance|42.05|-102.8
+KALB|Albany|42.75|-73.8
+KALO|Waterloo|42.56|-92.4
+KALS|Alamosa|37.43|-105.87
+KALW|Walla Walla|46.09|-118.29
+KAMA|Amarillo|35.22|-101.71
+KAOO|Altoona|40.3|-78.32
+KAPF|Naples|26.15|-81.78
+KAPN|Alpena|45.08|-83.56
+KART|Watertown|43.99|-76.02
+KASE|Aspen|39.22|-106.87
+KATL|Atlanta|33.64|-84.43
+KATW|Appleton|44.26|-88.52
+KATY|Watertown|44.91|-97.15
+KAUG|Augusta|44.32|-69.8
+KAUS|Austin|30.2|-97.66
+KAVL|Asheville|35.44|-82.54
+KAVP|Wilkes-Barre|41.34|-75.72
+KAWO|Arlington|48.16|-122.16
+KAZO|Kalamazoo|42.23|-85.55
+KBBG|Branson|36.53|-93.2
+KBDL|Hartford|41.94|-72.69
+KBED|Bedford|42.47|-71.29
+KBFD|Bradford|41.8|-78.64
+KBFF|Scottsbluff|41.87|-103.6
+KBFI|Seattle|47.53|-122.3
+KBFL|Bakersfield|35.43|-119.06
+KBGM|Binghamton|42.21|-75.98
+KBGR|Bangor|44.81|-68.83
+KBHB|Bar Harbor|44.45|-68.36
+KBHM|Birmingham|33.56|-86.75
+KBIH|Bishop|37.37|-118.36
+KBIL|Billings|45.81|-108.54
+KBIS|Bismarck|46.77|-100.75
+KBKW|Beaver|37.79|-81.12
+KBLI|Bellingham|48.79|-122.54
+KBLV|Belleville|38.55|-89.84
+KBMI|Bloomington|40.48|-88.92
+KBNA|Nashville|36.12|-86.68
+KBOI|Boise|43.56|-116.22
+KBOS|Boston|42.36|-71.01
+KBPT|Beaumont|29.95|-94.02
+KBQK|Brunswick|31.26|-81.47
+KBRD|Brainerd|46.4|-94.13
+KBRL|Burlington|40.78|-91.13
+KBRO|Brownsville|25.91|-97.43
+KBTM|Butte|45.95|-112.5
+KBTR|Baton Rouge|30.53|-91.15
+KBTV|Burlington|44.47|-73.15
+KBUF|Buffalo|42.94|-78.73
+KBUR|Burbank|34.2|-118.36
+KBVU|Boulder City|35.95|-114.86
+KBWI|Baltimore|39.18|-76.67
+KBZN|Bozeman|45.78|-111.15
+KCAE|Columbia|33.94|-81.12
+KCAK|Akron|40.92|-81.44
+KCCR|Concord|37.99|-122.06
+KCDC|Cedar City|37.7|-113.1
+KCDR|Chadron|42.84|-103.1
+KCEC|Crescent City|41.78|-124.24
+KCEZ|Cortez|37.3|-108.63
+KCGI|Cape Girardeau|37.23|-89.57
+KCHA|Chattanooga|35.04|-85.2
+KCHO|Charlottesville|38.14|-78.45
+KCHS|Charleston|32.9|-80.04
+KCID|Cedar Rapids|41.88|-91.71
+KCIU|Kincheloe|46.24|-84.46
+KCKB|Bridgeport|39.3|-80.23
+KCLE|Cleveland|41.41|-81.85
+KCLL|College Station|30.59|-96.36
+KCLT|Charlotte|35.21|-80.94
+KCMH|Columbus|40.0|-82.89
+KCMI|Savoy|40.04|-88.28
+KCMX|Hancock|47.17|-88.49
+KCNM|Carlsbad|32.34|-104.26
+KCNY|Moab|38.76|-109.75
+KCOD|Cody|44.52|-109.02
+KCOS|Colorado Springs|38.81|-104.7
+KCOU|Columbia|38.82|-92.22
+KCPR|Casper|42.91|-106.46
+KCRP|Corpus Christi|27.77|-97.5
+KCRQ|Carlsbad|33.13|-117.28
+KCRW|Charleston|38.37|-81.59
+KCSG|Columbus|32.52|-84.94
+KCVG|Cincinnati|39.05|-84.67
+KCVN|Clovis|34.43|-103.08
+KCWA|Mosinee|44.78|-89.67
+KCYS|Cheyenne|41.16|-104.81
+KDAB|Daytona Beach|29.18|-81.06
+KDAL|Dallas|32.84|-96.85
+KDAY|Dayton|39.9|-84.22
+KDBQ|Dubuque|42.4|-90.71
+KDCA|Washington|38.85|-77.04
+KDDC|Dodge City|37.76|-99.97
+KDEC|Decatur|39.83|-88.87
+KDEN|Denver|39.86|-104.67
+KDFW|Dallas-Fort Worth|32.9|-97.04
+KDHN|Dothan|31.32|-85.45
+KDIK|Dickinson|46.8|-102.8
+KDJT|West Palm Beach|26.68|-80.1
+KDLH|Duluth|46.84|-92.2
+KDOV|Dover|39.13|-75.47
+KDRO|Durango|37.15|-107.75
+KDSM|Des Moines|41.53|-93.66
+KDTS|Destin|30.4|-86.47
+KDTW|Detroit|42.21|-83.35
+KDUJ|Dubois|41.18|-78.9
+KDVL|Devils Lake|48.12|-98.91
+KEAR|Kearney|40.73|-99.01
+KEAT|Wenatchee|47.4|-120.21
+KEAU|Eau Claire|44.87|-91.48
+KECP|Panama City Beach|30.36|-85.8
+KEDC|Pflugerville|30.4|-97.57
+KEGE|Eagle|39.64|-106.92
+KEKO|Elko|40.82|-115.79
+KELD|El Dorado|33.22|-92.81
+KELM|Elmira|42.16|-76.89
+KELP|El Paso|31.81|-106.38
+KERI|Erie|42.08|-80.17
+KESC|Escanaba|45.72|-87.09
+KEUG|Eugene|44.12|-123.21
+KEVV|Evansville|38.04|-87.53
+KEWB|New Bedford|41.68|-70.96
+KEWN|New Bern|35.07|-77.04
+KEWR|Newark|40.69|-74.17
+KEYW|Key West|24.56|-81.76
+KFAR|Fargo|46.92|-96.82
+KFAT|Fresno|36.78|-119.72
+KFAY|Fayetteville|34.99|-78.88
+KFHR|Friday Harbor|48.52|-123.02
+KFLG|Flagstaff|35.14|-111.67
+KFLL|Fort Lauderdale|26.07|-80.15
+KFLO|Florence|34.19|-79.72
+KFNT|Flint|42.97|-83.74
+KFOD|Fort Dodge|42.55|-94.19
+KFSD|Sioux Falls|43.59|-96.74
+KFSM|Fort Smith|35.34|-94.37
+KFTW|Fort Worth|32.82|-97.36
+KFWA|Fort Wayne|40.98|-85.19
+KGCC|Gillette|44.35|-105.54
+KGCK|Garden City|37.93|-100.72
+KGCN|Grand Canyon - Tusayan|35.95|-112.15
+KGDV|Glendive|47.14|-104.81
+KGEG|Spokane|47.62|-117.53
+KGFK|Grand Forks|47.95|-97.18
+KGGG|Longview|32.38|-94.71
+KGGW|Glasgow|48.21|-106.61
+KGJT|Grand Junction|39.13|-108.53
+KGLH|Greenville|33.48|-90.99
+KGNV|Gainesville|29.69|-82.27
+KGPI|Kalispell|48.31|-114.26
+KGPT|Gulfport|30.41|-89.07
+KGRB|Green Bay|44.48|-88.13
+KGRI|Grand Island|40.97|-98.31
+KGRK|Fort Cavazos|31.07|-97.83
+KGRR|Grand Rapids|42.88|-85.52
+KGSO|Greensboro|36.1|-79.94
+KGSP|Greenville|34.9|-82.22
+KGTF|Great Falls|47.48|-111.37
+KGTR|Columbus|33.45|-88.59
+KGUC|Gunnison|38.53|-106.93
+KGUP|Gallup|35.51|-108.79
+KGYY|Gary|41.62|-87.41
+KHDN|Hayden|40.48|-107.22
+KHGR|Hagerstown|39.71|-77.73
+KHHR|Hawthorne|33.92|-118.33
+KHIB|Hibbing|47.38|-92.84
+KHII|Lake Havasu City|34.57|-114.36
+KHLN|Helena|46.61|-111.98
+KHOB|Hobbs|32.69|-103.22
+KHOT|Hot Springs|34.48|-93.1
+KHOU|Houston|29.65|-95.28
+KHPN|White Plains|41.07|-73.71
+KHRL|Harlingen|26.23|-97.65
+KHRO|Harrison|36.26|-93.15
+KHSV|Huntsville|34.64|-86.77
+KHTS|Huntington|38.37|-82.56
+KHVN|New Haven|41.26|-72.89
+KHVR|Havre|48.54|-109.76
+KHXD|Hilton Head Island|32.22|-80.7
+KHYA|Hyannis|41.67|-70.28
+KHYS|Hays|38.84|-99.27
+KIAD|Dulles|38.94|-77.46
+KIAG|Niagara Falls|43.11|-78.95
+KIAH|Houston|29.98|-95.34
+KICT|Wichita|37.65|-97.43
+KIDA|Idaho Falls|43.51|-112.07
+KILG|Wilmington|39.68|-75.61
+KILM|Wilmington|34.27|-77.91
+KIMT|Kingsford|45.82|-88.11
+KIND|Indianapolis|39.72|-86.29
+KINL|International Falls|48.57|-93.4
+KIPL|Imperial|32.84|-115.57
+KIPT|Williamsport|41.24|-76.92
+KIRK|Kirksville|40.09|-92.54
+KISP|Islip|40.8|-73.1
+KITH|Ithaca|42.49|-76.46
+KIWA|Mesa|33.31|-111.65
+KJAC|Jackson|43.61|-110.74
+KJAN|Jackson|32.31|-90.08
+KJAX|Jacksonville|30.49|-81.69
+KJBR|Jonesboro|35.83|-90.65
+KJFK|New York|40.64|-73.78
+KJLN|Joplin|37.15|-94.5
+KJMS|Jamestown|46.93|-98.68
+KJQF|Concord|35.39|-80.71
+KJST|Johnstown|40.32|-78.83
+KLAF|West Lafayette|40.41|-86.94
+KLAL|Lakeland|27.99|-82.02
+KLAN|Lansing|42.78|-84.59
+KLAR|Laramie|41.31|-105.68
+KLAS|Las Vegas|36.08|-115.15
+KLAW|Lawton|34.57|-98.42
+KLAX|Los Angeles|33.94|-118.41
+KLBB|Lubbock|33.66|-101.82
+KLBE|Latrobe|40.28|-79.4
+KLBF|North Platte|41.13|-100.68
+KLBL|Liberal|37.04|-100.96
+KLCH|Lake Charles|30.13|-93.22
+KLCK|Columbus|39.81|-82.93
+KLEB|Lebanon|43.63|-72.3
+KLEX|Lexington|38.04|-84.61
+KLFT|Lafayette|30.21|-91.99
+KLGA|New York|40.78|-73.87
+KLGB|Long Beach|33.82|-118.15
+KLIT|Little Rock|34.73|-92.22
+KLNK|Lincoln|40.84|-96.76
+KLNS|Lancaster|40.12|-76.3
+KLRD|Laredo|27.54|-99.46
+KLRU|Las Cruces|32.29|-106.92
+KLSE|La Crosse|43.88|-91.26
+KLUK|Cincinnati|39.1|-84.42
+KLWB|Lewisburg|37.86|-80.4
+KLWS|Lewiston|46.37|-117.01
+KLYH|Lynchburg|37.33|-79.2
+KMAF|Midland|31.94|-102.2
+KMBS|Freeland|43.53|-84.08
+KMCE|Merced|37.28|-120.51
+KMCI|Kansas City|39.3|-94.71
+KMCK|McCook|40.21|-100.59
+KMCN|Macon|32.69|-83.65
+KMCO|Orlando|28.43|-81.31
+KMCW|Mason City|43.16|-93.33
+KMDT|Harrisburg|40.19|-76.76
+KMDW|Chicago|41.79|-87.75
+KMEI|Meridian|32.33|-88.75
+KMEM|Memphis|35.04|-89.98
+KMFE|McAllen|26.18|-98.24
+KMFR|Medford|42.37|-122.87
+KMGC|Michigan City|41.7|-86.82
+KMGM|Montgomery|32.3|-86.39
+KMGW|Morgantown|39.64|-79.92
+KMHK|Manhattan|39.14|-96.67
+KMHT|Manchester|42.93|-71.44
+KMIA|Miami|25.8|-80.29
+KMKE|Milwaukee|42.95|-87.9
+KMKG|Muskegon|43.17|-86.24
+KMKL|Jackson|35.6|-88.92
+KMLB|Melbourne|28.1|-80.64
+KMLI|Moline|41.45|-90.51
+KMLU|Monroe|32.51|-92.04
+KMMH|Mammoth Lakes|37.63|-118.84
+KMOB|Mobile|30.69|-88.24
+KMOT|Minot|48.26|-101.28
+KMRY|Monterey|36.59|-121.84
+KMSL|Muscle Shoals|34.75|-87.61
+KMSN|Madison|43.14|-89.34
+KMSO|Missoula|46.92|-114.09
+KMSP|Minneapolis|44.88|-93.22
+KMSS|Massena|44.94|-74.84
+KMSY|New Orleans|29.99|-90.26
+KMTJ|Montrose|38.51|-107.89
+KMWA|Marion|37.75|-89.02
+KMWL|Mineral Wells|32.78|-98.06
+KMYL|McCall|44.89|-116.1
+KMYR|Myrtle Beach|33.68|-78.93
+KNYL|Yuma|32.65|-114.61
+KOAJ|Richlands|34.83|-77.61
+KOAK|Oakland|37.72|-122.22
+KOGD|Ogden|41.2|-112.01
+KOGS|Ogdensburg|44.68|-75.47
+KOKC|Oklahoma City|35.39|-97.6
+KOLF|Wolf Point|48.09|-105.57
+KOLM|Olympia|46.97|-122.9
+KOMA|Omaha|41.3|-95.89
+KONT|Ontario|34.06|-117.6
+KOPF|Miami|25.91|-80.28
+KORD|Chicago|41.98|-87.9
+KORF|Norfolk|36.9|-76.2
+KORH|Worcester|42.27|-71.88
+KORS|Eastsound|48.71|-122.91
+KOTH|North Bend|43.42|-124.25
+KOWB|Owensboro|37.74|-87.17
+KOXB|Ocean City|38.31|-75.12
+KPAE|Everett|47.91|-122.28
+KPAH|Paducah|37.06|-88.77
+KPBG|Plattsburgh|44.65|-73.47
+KPCW|Port Clinton|41.52|-82.87
+KPDK|Atlanta|33.88|-84.3
+KPDT|Pendleton|45.7|-118.84
+KPDX|Portland|45.59|-122.6
+KPGA|Page|36.92|-111.45
+KPGD|Punta Gorda|26.92|-81.99
+KPGV|Greenville|35.64|-77.38
+KPHF|Newport News|37.13|-76.49
+KPHL|Philadelphia|39.87|-75.24
+KPHX|Phoenix|33.44|-112.01
+KPIA|Peoria|40.66|-89.69
+KPIB|Moselle|31.47|-89.34
+KPIE|Pinellas Park|27.91|-82.69
+KPIH|Pocatello|42.91|-112.6
+KPIR|Pierre|44.38|-100.29
+KPIT|Pittsburgh|40.49|-80.23
+KPKB|Parkersburg|39.35|-81.44
+KPLN|Pellston|45.57|-84.8
+KPNS|Pensacola|30.47|-87.19
+KPQI|Presque Isle|46.69|-68.04
+KPRC|Prescott|34.65|-112.42
+KPSC|Pasco|46.26|-119.12
+KPSM|Portsmouth|43.08|-70.82
+KPSP|Palm Springs|33.83|-116.51
+KPUB|Pueblo|38.29|-104.5
+KPUW|Pullman|46.74|-117.11
+KPVD|Providence|41.73|-71.43
+KPVU|Provo|40.22|-111.72
+KPWM|Portland|43.65|-70.31
+KRAP|Rapid City|44.05|-103.06
+KRDD|Redding|40.51|-122.29
+KRDM|Redmond|44.25|-121.15
+KRDU|Raleigh|35.88|-78.79
+KRFD|Chicago|42.2|-89.1
+KRHI|Rhinelander|45.63|-89.47
+KRIC|Richmond|37.51|-77.32
+KRIW|Riverton|43.06|-108.46
+KRKD|Rockland|44.06|-69.1
+KRKS|Rock Springs|41.59|-109.07
+KRNO|Reno|39.5|-119.77
+KROA|Roanoke|37.33|-79.98
+KROC|Rochester|43.12|-77.67
+KROW|Roswell|33.3|-104.53
+KRST|Rochester|43.91|-92.5
+KRSW|Fort Myers|26.53|-81.75
+KRUT|Rutland|43.53|-72.95
+KSAF|Santa Fe|35.62|-106.09
+KSAN|San Diego|32.73|-117.19
+KSAT|San Antonio|29.53|-98.47
+KSAV|Savannah|32.13|-81.2
+KSAW|Gwinn|46.35|-87.4
+KSBA|Santa Barbara|34.43|-119.84
+KSBD|San Bernardino|34.1|-117.24
+KSBN|South Bend|41.71|-86.32
+KSBP|San Luis Obispo|35.24|-120.64
+KSBY|Salisbury|38.34|-75.51
+KSCK|Stockton|37.89|-121.24
+KSDF|Louisville|38.17|-85.74
+KSDY|Sidney|47.71|-104.19
+KSEA|Seattle|47.45|-122.31
+KSFB|Orlando|28.77|-81.23
+KSFO|San Francisco|37.62|-122.37
+KSGF|Springfield|37.25|-93.39
+KSGJ|St Augustine|29.96|-81.34
+KSGU|St George|37.04|-113.51
+KSHD|Weyers Cave|38.26|-78.9
+KSHR|Sheridan|44.77|-106.98
+KSHV|Shreveport|32.44|-93.83
+KSJC|San Jose|37.36|-121.93
+KSJT|San Angelo|31.36|-100.5
+KSKX|Taos|36.45|-105.68
+KSLC|Salt Lake City|40.79|-111.98
+KSLE|Salem|44.91|-123.0
+KSLK|Saranac Lake|44.39|-74.2
+KSLN|Salina|38.79|-97.65
+KSMF|Sacramento|38.7|-121.59
+KSMN|Salmon|45.12|-113.88
+KSMX|Santa Maria|34.9|-120.46
+KSNA|Santa Ana|33.68|-117.87
+KSOW|Show Low|34.26|-110.01
+KSPI|Springfield|39.84|-89.68
+KSPS|Wichita Falls|33.99|-98.49
+KSQL|San Carlos|37.51|-122.25
+KSRQ|Sarasota|27.39|-82.55
+KSTC|Saint Cloud|45.55|-94.06
+KSTL|St Louis|38.75|-90.37
+KSTS|Santa Rosa|38.51|-122.81
+KSUN|Hailey|43.5|-114.3
+KSUX|Sioux City|42.4|-96.38
+KSVC|Silver City|32.64|-108.15
+KSWF|Newburgh|41.5|-74.11
+KSWO|Stillwater|36.16|-97.09
+KSYR|Syracuse|43.11|-76.11
+KTBN|Fort Leonard Wood|37.74|-92.14
+KTEB|Teterboro|40.85|-74.06
+KTEX|Telluride|37.95|-107.91
+KTIW|Tacoma|47.27|-122.58
+KTLH|Tallahassee|30.4|-84.35
+KTOL|Toledo|41.59|-83.81
+KTPA|Tampa|27.98|-82.53
+KTRI|Blountville|36.48|-82.41
+KTRK|Truckee|39.32|-120.14
+KTTN|Ewing Township|40.28|-74.81
+KTUL|Tulsa|36.2|-95.89
+KTUP|Tupelo|34.27|-88.77
+KTUS|Tucson|32.12|-110.94
+KTVC|Traverse City|44.74|-85.58
+KTVF|Thief River Falls|48.07|-96.18
+KTWF|Twin Falls|42.48|-114.49
+KTXK|Texarkana|33.45|-93.99
+KTYR|Tyler|32.35|-95.4
+KTYS|Knoxville|35.81|-83.99
+KUIN|Quincy|39.94|-91.19
+KUNV|State College|40.85|-77.85
+KUUU|Newport|41.53|-71.28
+KVCT|Victoria|28.85|-96.92
+KVEL|Vernal|40.44|-109.51
+KVLD|Valdosta|30.78|-83.28
+KVPS|Valparaiso|30.48|-86.52
+KVRB|Vero Beach|27.66|-80.42
+KWST|Westerly|41.35|-71.8
+KWYS|West Yellowstone|44.69|-111.12
+KXNA|Fayetteville|36.28|-94.31
+KXWA|Williston|48.26|-103.75
+KYKM|Yakima|46.57|-120.54
+LATI|Rinas|41.41|19.72
+LBBG|Burgas|42.57|27.52
+LBPD|Plovdiv|42.07|24.85
+LBSF|Sofia|42.7|23.42
+LBWN|Varna|43.23|27.83
+LCEN|Tymbou|35.15|33.51
+LCLK|Larnaca|34.88|33.62
+LCPH|Paphos|34.72|32.49
+LDDU|Dubrovnik|42.56|18.27
+LDOS|Osijek|45.46|18.81
+LDPL|Pula|44.89|13.92
+LDRI|Rijeka|45.22|14.57
+LDSB|Gornji Humac|43.28|16.68
+LDSP|Split|43.54|16.3
+LDZA|Velika Gorica|45.74|16.07
+LDZD|Zadar|44.1|15.35
+LEAL|Alicante|38.28|-0.56
+LEAM|Almería|36.84|-2.37
+LEAS|Ranón|43.56|-6.03
+LEBA|Córdoba|37.84|-4.85
+LEBB|Bilbao|43.3|-2.91
+LEBL|Barcelona|41.3|2.08
+LEBZ|Badajoz|38.89|-6.82
+LECH|Castellón de la Plana|40.21|0.07
+LECO|Culleredo|43.3|-8.38
+LEDA|Lleida|41.73|0.54
+LEGE|Girona|41.9|2.76
+LEGR|Granada|37.19|-3.78
+LEIB|Ibiza|38.87|1.37
+LEJR|Jerez de la Frontera|36.74|-6.06
+LELN|La Virgen del Camino|42.59|-5.65
+LEMD|Madrid|40.49|-3.57
+LEMG|Málaga|36.68|-4.5
+LEMH|Mahón|39.86|4.22
+LEMI|Corvera|37.8|-1.12
+LEPA|Palma de Mallorca|39.55|2.74
+LEPP|Pamplona|42.77|-1.65
+LERJ|Logroño|42.46|-2.32
+LERS|Reus|41.15|1.17
+LESA|Salamanca|40.95|-5.5
+LESO|Hondarribia|43.36|-1.79
+LEST|Santiago de Compostela|42.9|-8.42
+LESU|La Seu d'Urgell Pyrenees and Andorra|42.34|1.41
+LEVC|Valencia|39.49|-0.48
+LEVD|Valladolid|41.71|-4.85
+LEVT|Alava|42.88|-2.72
+LEVX|Vigo|42.23|-8.63
+LEXJ|Santander|43.43|-3.82
+LEZG|Zaragoza|41.67|-1.04
+LEZL|Seville|37.42|-5.89
+LFBD|Bordeaux|44.83|-0.72
+LFBE|Bergerac|44.83|0.52
+LFBH|La Rochelle|46.18|-1.2
+LFBI|Poitiers|46.59|0.31
+LFBL|Limoges|45.86|1.18
+LFBO|Toulouse|43.63|1.36
+LFBP|Pau|43.38|-0.42
+LFBT|Tarbes|43.18|-0.01
+LFBZ|Biarritz|43.47|-1.52
+LFCK|Castres|43.56|2.29
+LFCR|Rodez|44.41|2.48
+LFGJ|Dole|47.04|5.43
+LFJL|Goin|48.98|6.25
+LFKB|Bastia|42.55|9.48
+LFKC|Calvi|42.53|8.79
+LFKF|Figari|41.5|9.1
+LFKJ|Ajaccio|41.92|8.8
+LFLB|Chambéry|45.64|5.88
+LFLC|Clermont-Ferrand|45.79|3.17
+LFLL|Colombier-Saugnieu|45.73|5.09
+LFLP|Annecy|45.93|6.1
+LFLS|Grenoble|45.36|5.33
+LFLW|Aurillac|44.89|2.42
+LFMK|Carcassonne|43.22|2.31
+LFML|Marignane|43.44|5.21
+LFMN|Nice|43.66|7.22
+LFMP|Perpignan|42.74|2.87
+LFMT|Montpellier|43.58|3.96
+LFMU|Béziers|43.32|3.35
+LFMV|Avignon|43.91|4.9
+LFOB|Beauvais|49.45|2.11
+LFOK|Chalons en Champagne|48.77|4.21
+LFOT|Tours|47.43|0.73
+LFPG|Paris|49.01|2.55
+LFPO|Paris|48.73|2.36
+LFQQ|Lesquin|50.57|3.1
+LFRB|Brest|48.45|-4.42
+LFRG|Deauville|49.37|0.15
+LFRK|Caen|49.18|-0.45
+LFRN|Saint-Jacques-de-la-Lande|48.07|-1.73
+LFRS|Nantes|47.15|-1.61
+LFSB|Bâle|47.6|7.52
+LFSL|Brive|45.04|1.49
+LFST|Strasbourg|48.54|7.63
+LFTH|Hyères|43.1|6.15
+LFTW|Nîmes|43.76|4.42
+LFVP|Saint-Pierre|46.76|-56.17
+LGAL|Alexandroupolis|40.86|25.96
+LGAV|Spata-Artemida|37.94|23.94
+LGBL|Nea Anchialos|39.22|22.79
+LGHI|Chios Island|38.34|26.14
+LGIO|Ioannina|39.7|20.82
+LGIR|Heraklion|35.34|25.18
+LGKF|Kefallinia Island|38.12|20.5
+LGKL|Kalamata|37.07|22.03
+LGKO|Kos Island|36.79|27.09
+LGKP|Karpathos Island|35.42|27.15
+LGKR|Kerkyra|39.6|19.91
+LGKV|Kavala|40.91|24.62
+LGKZ|Kozani|40.29|21.84
+LGMK|Mykonos|37.44|25.35
+LGMT|Mytilene|39.06|26.6
+LGPZ|Preveza|38.93|20.77
+LGRP|Rhodes|36.41|28.09
+LGRX|Patras|38.15|21.43
+LGSA|Souda|35.53|24.15
+LGSK|Skiathos|39.18|23.5
+LGSM|Samos Island|37.69|26.91
+LGSR|Santorini Island|36.4|25.48
+LGST|Crete Island|35.22|26.1
+LGTS|Thessaloniki|40.52|22.97
+LGZA|Zakynthos|37.75|20.88
+LHBP|Budapest|47.43|19.26
+LHDC|Debrecen|47.49|21.62
+LHPP|Pécs|45.99|18.24
+LHPR|Győr|47.63|17.8
+LHSM|Sármellék|46.69|17.16
+LIBC|Isola di Capo Rizzuto|39.0|17.08
+LIBD|Bari|41.14|16.76
+LIBF|Foggia|41.43|15.53
+LIBP|Pescara|42.43|14.18
+LIBR|Brindisi|40.66|17.95
+LICA|Lamezia Terme|38.91|16.25
+LICB|Comiso|37.0|14.61
+LICC|Catania|37.47|15.07
+LICD|Lampedusa|35.5|12.62
+LICG|Pantelleria|36.82|11.97
+LICJ|Palermo|38.18|13.09
+LICR|Reggio Calabria|38.07|15.65
+LICT|Trapani|37.91|12.49
+LIDT|Trento|46.02|11.12
+LIEA|Alghero|40.63|8.29
+LIEE|Cagliari|39.25|9.05
+LIEO|Olbia|40.9|9.52
+LIMC|Ferno|45.63|8.73
+LIME|Orio al Serio|45.67|9.71
+LIMF|Caselle Torinese|45.2|7.65
+LIMJ|Genova|44.41|8.84
+LIML|Segrate|45.45|9.28
+LIMP|Parma|44.83|10.3
+LIMZ|Levaldigi|44.55|7.62
+LIPB|Bolzano|46.46|11.33
+LIPE|Bologna|44.54|11.29
+LIPH|Treviso|45.65|12.19
+LIPK|Forlì|44.19|12.07
+LIPO|Montichiari|45.43|10.33
+LIPQ|Ronchi dei Legionari|45.83|13.47
+LIPR|Rimini|44.02|12.61
+LIPX|Caselle|45.39|10.89
+LIPY|Falconara Marittima|43.62|13.36
+LIPZ|Venezia|45.51|12.35
+LIRA|Rome|41.8|12.6
+LIRF|Rome|41.8|12.25
+LIRI|Salerno|40.62|14.91
+LIRJ|Campo nell'Elba|42.76|10.24
+LIRN|Napoli|40.89|14.29
+LIRP|Pisa|43.68|10.39
+LIRQ|Firenze|43.81|11.2
+LIRZ|Perugia|43.1|12.51
+LJLJ|Zgornji Brnik|46.22|14.46
+LJMB|Maribor|46.48|15.69
+LKCS|České Budějovice|48.95|14.43
+LKKV|Karlovy Vary|50.2|12.91
+LKMT|Mošnov|49.7|18.11
+LKPD|Pardubice|50.02|15.74
+LKPR|Prague|50.1|14.26
+LKTB|Brno|49.15|16.69
+LLBG|Tel Aviv|32.01|34.89
+LLER|Eilat|29.73|35.01
+LLHA|Haifa|32.81|35.04
+LMML|Valletta|35.85|14.49
+LOWG|Feldkirchen bei Graz|46.99|15.44
+LOWI|Innsbruck|47.26|11.34
+LOWK|Klagenfurt am Wörthersee|46.64|14.34
+LOWL|Linz|48.24|14.19
+LOWS|Salzburg|47.79|13.0
+LOWW|Vienna|48.11|16.57
+LPAZ|Vila do Porto|36.97|-25.17
+LPBG|Bragança|41.86|-6.71
+LPCS|Cascais|38.72|-9.36
+LPFL|Santa Cruz das Flores|39.46|-31.13
+LPFR|Faro|37.02|-7.97
+LPGR|Santa Cruz da Graciosa|39.09|-28.03
+LPHR|Horta|38.52|-28.72
+LPLA|Praia da Vitória|38.76|-27.09
+LPMA|Funchal|32.7|-16.77
+LPPD|Ponta Delgada|37.74|-25.7
+LPPI|Pico Island|38.55|-28.44
+LPPM|Portimão|37.15|-8.58
+LPPR|Porto|41.25|-8.68
+LPPS|Vila Baleira|33.07|-16.35
+LPPT|Lisbon|38.78|-9.14
+LPSJ|Velas|38.67|-28.18
+LPVR|Vila Real|41.27|-7.72
+LPVZ|Viseu|40.73|-7.89
+LQBK|Mahovljani|44.94|17.3
+LQMO|Mostar|43.28|17.85
+LQSA|Sarajevo|43.82|18.33
+LQTZ|Dubrave Gornje|44.46|18.72
+LRAR|Arad|46.18|21.26
+LRBC|Bacău|46.52|26.91
+LRBM|Tăuții-Măgherăuș|47.66|23.46
+LRBS|Bucharest|44.5|26.1
+LRBV|Brașov|45.71|25.52
+LRCK|Constanța|44.36|28.49
+LRCL|Cluj-Napoca|46.79|23.69
+LRCV|Craiova|44.32|23.89
+LRIA|Iaşi|47.18|27.62
+LROD|Oradea|47.03|21.9
+LROP|Otopeni|44.57|26.1
+LRSB|Sibiu|45.79|24.09
+LRSM|Satu Mare|47.7|22.89
+LRSV|Suceava|47.69|26.35
+LRTM|Recea|46.47|24.41
+LRTR|Timişoara|45.81|21.34
+LSGG|Geneva|46.24|6.11
+LSZA|Agno|46.0|8.91
+LSZB|Bern|46.91|7.5
+LSZH|Zurich|47.46|8.55
+LSZR|St. Gallen|47.49|9.56
+LTAC|Ankara|40.13|33.0
+LTAI|Antalya|36.9|30.8
+LTAJ|Gaziantep|36.95|37.48
+LTAL|Kastamonu|41.31|33.8
+LTAN|Konya|37.98|32.56
+LTAP|Amasya|40.83|35.52
+LTAR|Sivas|39.81|36.9
+LTAS|Zonguldak|41.51|32.09
+LTAT|Malatya|38.44|38.09
+LTAU|Kayseri|38.77|35.5
+LTAW|Tokat|40.32|36.39
+LTAY|Denizli|37.79|29.7
+LTAZ|Nevşehir|38.77|34.53
+LTBF|Balıkesir|39.62|27.93
+LTBH|Çanakkale|40.14|26.43
+LTBJ|Gaziemir|38.29|27.16
+LTBR|Yenişehir|40.26|29.56
+LTBS|Dalaman|36.71|28.79
+LTBU|Çorlu|41.14|27.92
+LTBY|Eskişehir|39.81|30.52
+LTBZ|Altıntaş|39.11|30.13
+LTCA|Elazığ|38.6|39.28
+LTCB|Ordu|40.97|38.09
+LTCC|Diyarbakır|37.89|40.2
+LTCD|Erzincan|39.71|39.53
+LTCE|Erzurum|39.96|41.17
+LTCF|Kars|40.56|43.12
+LTCG|Trabzon|41.0|39.79
+LTCI|Van|38.47|43.33
+LTCJ|Batman|37.93|41.12
+LTCK|Muş|38.75|41.66
+LTCM|Sinop|42.02|35.07
+LTCN|Kahramanmaraş|37.54|36.95
+LTCO|Ağrı|39.66|43.03
+LTCP|Adıyaman|37.73|38.47
+LTCR|Mardin|37.22|40.63
+LTCS|Şanlıurfa|37.45|38.9
+LTCT|Iğdır|39.98|43.88
+LTCU|Bingöl|38.86|40.59
+LTCV|Şırnak|37.36|42.06
+LTCW|Hakkari|37.55|44.24
+LTDA|Antakya|36.36|36.29
+LTDB|Tarsus|36.89|35.07
+LTFC|Isparta|37.86|30.37
+LTFD|Edremit|39.55|27.01
+LTFE|Bodrum|37.25|27.66
+LTFG|Gazipaşa|36.3|32.3
+LTFH|Samsun|41.25|36.57
+LTFJ|Pendik|40.9|29.31
+LTFM|Istanbul|41.27|28.73
+LTFO|Rize|41.18|40.85
+LUKK|Chişinău|46.93|28.93
+LWOH|Ohrid|41.18|20.74
+LWSK|Ilinden|41.96|21.62
+LXGB|Gibraltar|36.15|-5.35
+LYBE|Belgrade|44.82|20.31
+LYKV|Kraljevo|43.82|20.59
+LYNI|Niš|43.34|21.86
+LYPG|Podgorica|42.36|19.25
+LYTV|Tivat|42.4|18.72
+LZIB|Bratislava|48.17|17.21
+LZKZ|Košice|48.66|21.24
+LZSL|Sliač|48.64|19.13
+LZTT|Poprad|49.07|20.24
+MBGT|Cockburn Town|21.44|-71.14
+MBNC|North Caicos|21.92|-71.94
+MBPV|Providenciales|21.77|-72.27
+MBSC|South Caicos|21.52|-71.53
+MDBH|Barahona|18.25|-71.12
+MDCY|Samana|19.27|-69.74
+MDJB|La Isabela|18.57|-69.99
+MDLR|La Romana|18.45|-68.91
+MDPC|Punta Cana|18.57|-68.36
+MDPP|Puerto Plata|19.76|-70.57
+MDSD|Santo Domingo|18.43|-69.67
+MDST|Santiago|19.4|-70.6
+MGGT|Guatemala City|14.58|-90.53
+MGMM|San Benito|16.91|-89.87
+MGPB|Puerto Barrios|15.73|-88.58
+MGRT|Retalhuleu|14.52|-91.7
+MHLC|La Ceiba|15.74|-86.85
+MHLM|San Pedro Sula|15.45|-87.92
+MHNJ|Guanaja|16.45|-85.91
+MHPR|Palmerola|14.38|-87.62
+MHRO|Coxen Hole|16.32|-86.52
+MHTG|Tegucigalpa|14.06|-87.22
+MKBS|Boscobel|18.4|-76.97
+MKJP|Kingston|17.94|-76.79
+MKJS|Montego Bay|18.5|-77.91
+MKTP|Tinson Pen|17.99|-76.82
+MMAA|Acapulco|16.76|-99.75
+MMAS|Aguascalientes|21.7|-102.32
+MMBT|Huatulco|15.78|-96.26
+MMCE|Ciudad del Carmen|18.65|-91.8
+MMCL|Culiacán|24.77|-107.48
+MMCM|Chetumal|18.5|-88.33
+MMCN|Ciudad Obregón|27.39|-109.83
+MMCP|Campeche|19.82|-90.5
+MMCS|Ciudad Juárez|31.64|-106.43
+MMCU|Chihuahua|28.7|-105.96
+MMCV|Ciudad Victoria|23.7|-98.96
+MMCZ|Cozumel|20.51|-86.93
+MMDO|Durango|24.13|-104.53
+MMEP|Tepic|21.42|-104.84
+MMGL|Guadalajara|20.52|-103.31
+MMGM|Guaymas|27.97|-110.93
+MMHO|Hermosillo|29.09|-111.05
+MMIA|Colima|19.28|-103.58
+MMIO|Saltillo|25.54|-100.93
+MMIT|Ixtepec|16.45|-95.09
+MMLM|Los Mochis|25.69|-109.08
+MMLO|Silao|20.99|-101.48
+MMLP|La Paz|24.07|-110.36
+MMLT|Loreto|25.99|-111.35
+MMMA|Matamoros|25.77|-97.53
+MMMD|Mérida|20.93|-89.65
+MMML|Mexicali|32.63|-115.24
+MMMM|Morelia|19.85|-101.03
+MMMT|Cosoleacaque|18.1|-94.58
+MMMX|Mexico City|19.44|-99.07
+MMMY|Monterrey|25.78|-100.11
+MMMZ|Mazatlàn|23.16|-106.26
+MMNL|Nuevo Laredo|27.44|-99.57
+MMOX|Oaxaca|17.0|-96.73
+MMPA|Poza Rica|20.6|-97.46
+MMPB|Puebla|19.16|-98.37
+MMPG|Piedras Negras|28.63|-100.54
+MMPN|Uruapan|19.4|-102.04
+MMPR|Puerto Vallarta|20.68|-105.25
+MMPS|Puerto Escondido|15.88|-97.09
+MMQT|Querétaro|20.62|-100.19
+MMRX|Reynosa|26.01|-98.23
+MMSD|San José del Cabo|23.15|-109.72
+MMSL|Cabo San Lucas|22.95|-109.94
+MMSM|Mexico City|19.74|-99.02
+MMSP|San Luis Potosí|22.26|-100.94
+MMTC|Torreón|25.56|-103.4
+MMTG|Tuxtla Gutiérrez|16.56|-93.03
+MMTJ|Tijuana|32.54|-116.97
+MMTL|Tulum|20.17|-87.66
+MMTM|Ciudad Madero|22.29|-97.87
+MMTO|Toluca|19.34|-99.57
+MMTP|Tapachula|14.79|-92.37
+MMUN|Cancún|21.04|-86.87
+MMVA|Villahermosa|17.99|-92.82
+MMVR|Veracruz|19.14|-96.19
+MMZC|Zacatecas|22.89|-102.69
+MMZH|Ixtapa|17.6|-101.46
+MMZO|Manzanillo|19.14|-104.56
+MNBL|Bluefields|11.99|-83.77
+MNMG|Managua|12.14|-86.17
+MNPC|Puerto Cabezas|14.05|-83.39
+MPBO|Isla Colón|9.34|-82.25
+MPCE|Chitré|7.99|-80.41
+MPCH|Changuinola|9.46|-82.52
+MPDA|David|8.39|-82.44
+MPEJ|Colón|9.36|-79.87
+MPMG|Albrook|8.97|-79.56
+MPPA|Panamá City|8.91|-79.6
+MPTO|Tocumen|9.07|-79.38
+MRAN|La Fortuna|10.47|-84.58
+MRAO|Roxana|10.42|-83.61
+MRGF|Golfito|8.65|-83.18
+MRLB|Liberia|10.59|-85.54
+MRLM|Limón|9.96|-83.02
+MRNS|Nicoya|9.98|-85.65
+MROC|San José|9.99|-84.21
+MRPJ|Puerto Jimenez|8.53|-83.3
+MRPV|San Jose|9.96|-84.14
+MRQP|Quepos|9.44|-84.13
+MSLP|San Salvador|13.44|-89.06
+MSSS|San Salvador|13.7|-89.12
+MTCA|Les Cayes|18.27|-73.79
+MTCH|Cap Haitien|19.73|-72.2
+MTJE|Carrefour Sanon|18.66|-74.17
+MTPP|Port-au-Prince|18.58|-72.29
+MUBA|Baracoa|20.37|-74.51
+MUBY|Bayamo|20.4|-76.62
+MUCC|Cayo Coco|22.46|-78.33
+MUCF|Cienfuegos|22.15|-80.41
+MUCL|Cayo Largo del Sur|21.62|-81.55
+MUCM|Camaguey|21.42|-77.85
+MUCU|Santiago|19.97|-75.84
+MUHA|Havana|22.99|-82.41
+MUHG|Holguin|20.79|-76.32
+MUMZ|Manzanillo|20.29|-77.09
+MUNG|Nueva Gerona|21.83|-82.78
+MUSC|Santa Clara|22.49|-79.94
+MUTD|Trinidad|21.79|-80.0
+MUVR|Matanzas|23.03|-81.44
+MUVT|Las Tunas|20.99|-76.94
+MWCB|West End|19.69|-79.88
+MWCR|George Town|19.29|-81.36
+MYAF|Andros Town|24.7|-77.8
+MYAK|Andros|24.16|-77.59
+MYAM|Marsh Harbour|26.51|-77.08
+MYAN|Andros Island|25.05|-78.05
+MYAP|Spring Point|22.44|-73.97
+MYAT|Treasure Cay|26.75|-77.39
+MYBC|Chub Cay|25.42|-77.88
+MYBS|South Bimini|25.7|-79.26
+MYCA|Arthur's Town|24.63|-75.67
+MYCB|Cat Island|24.32|-75.45
+MYCI|Colonel Hill|22.75|-74.18
+MYEF|Moss Town|23.56|-75.88
+MYEH|North Eleuthera|25.48|-76.68
+MYEM|Governor's Harbour|25.28|-76.33
+MYER|Rock Sound|24.89|-76.18
+MYGF|Freeport|26.56|-78.7
+MYIG|Matthew Town|20.98|-73.67
+MYLD|Deadman's Cay|23.18|-75.09
+MYLS|Stella Maris|23.58|-75.27
+MYMM|Abraham Bay Settlement|22.38|-73.01
+MYNN|Nassau|25.04|-77.47
+MYSM|San Salvador|24.06|-74.52
+MZBE|Belize City|17.52|-88.2
+MZBZ|Belize City|17.54|-88.3
+MZCK|Caye Caulker|17.74|-88.03
+MZCP|Caye Chapel|17.68|-88.04
+MZCZ|Corozal|18.38|-88.41
+MZPB|Dangriga|16.98|-88.23
+MZPL|Placencia|16.54|-88.36
+MZSP|San Pedro|17.91|-87.97
+NCRG|Avarua|-21.2|-159.81
+NFFN|Nadi|-17.76|177.44
+NFNA|Nausori|-18.04|178.56
+NFNL|Labasa|-16.47|179.34
+NFTF|Nuku'alofa|-21.24|-175.15
+NFTL|Lifuka|-19.78|-174.34
+NFTV|Vava'u Island|-18.59|-173.96
+NGFU|Funafuti|-8.52|179.2
+NGTA|South Tarawa|1.38|173.15
+NIUE|Alofi|-19.08|-169.92
+NLWW|Wallis Island|-13.24|-176.2
+NSFA|Apia|-13.83|-172.01
+NSTU|Pago Pago|-14.33|-170.71
+NTAA|Papeete|-17.55|-149.61
+NTAR|Rurutu Airport|-22.43|-151.36
+NTAT|Tubuai Airport|-23.37|-149.52
+NTGA|Anaa|-17.35|-145.51
+NTGB|Fangatau|-15.82|-140.89
+NTGC|Tuherahera|-15.12|-148.23
+NTGF|Fakarava Airport|-16.05|-145.66
+NTGI|Manihi Airport|-14.44|-146.07
+NTGJ|Totegegie Airport|-23.08|-134.89
+NTGK|Raitahiti|-15.66|-146.88
+NTGM|Makemo|-16.58|-143.66
+NTGT|Takapoto Airport|-14.71|-145.25
+NTGU|Arutua Airport|-15.25|-146.62
+NTGV|Mataiva Airport|-14.87|-148.71
+NTHE|Ahe Atoll|-14.43|-146.26
+NTKR|Takaroa Airport|-14.46|-145.02
+NTMD|Nuku Hiva|-8.8|-140.23
+NTMN|Hiva Oa Island|-9.77|-139.01
+NTTB|Motu Mute|-16.44|-151.75
+NTTG|Rangiroa Airport|-14.95|-147.66
+NTTH|Fare|-16.69|-151.02
+NTTM|Moorea-Maiao|-17.49|-149.76
+NTTO|Otepa|-18.07|-140.95
+NTTP|Maupiti Airport|-16.43|-152.24
+NTTR|Uturoa|-16.72|-151.47
+NVSS|Luganville|-15.51|167.22
+NVVV|Port Vila|-17.7|168.32
+NVVW|Tanna Island|-19.46|169.22
+NWWA|Tiga|-21.1|167.8
+NWWD|Koné|-21.05|164.84
+NWWE|Île des Pins|-22.59|167.46
+NWWL|Lifou|-20.77|167.24
+NWWM|Nouméa|-22.26|166.47
+NWWR|Maré|-21.48|168.04
+NWWU|Touho|-20.79|165.26
+NWWV|Ouvéa|-20.64|166.57
+NWWW|Nouméa|-22.01|166.21
+NZAA|Auckland|-37.01|174.79
+NZAP|Taupo|-38.74|176.08
+NZCH|Christchurch|-43.49|172.53
+NZCI|Te One|-43.81|-176.47
+NZDN|Dunedin|-45.93|170.2
+NZGS|Gisborne|-38.66|177.98
+NZHK|Hokitika Airfield|-42.71|170.99
+NZHN|Hamilton|-37.87|175.33
+NZKK|Kerikeri|-35.26|173.91
+NZKT|Awanui|-35.07|173.29
+NZNP|New Plymouth|-39.01|174.18
+NZNR|Napier|-39.47|176.87
+NZNS|Nelson|-41.3|173.22
+NZNV|Invercargill|-46.41|168.31
+NZPM|Palmerston North|-40.32|175.62
+NZQN|Queenstown|-45.02|168.75
+NZRO|Rotorua|-38.11|176.32
+NZTG|Tauranga|-37.67|176.2
+NZTU|Timaru Airport|-44.3|171.23
+NZWB|Blenheim|-41.52|173.87
+NZWF|Wanaka|-44.72|169.25
+NZWK|Whakatāne|-37.92|176.92
+NZWN|Wellington|-41.33|174.81
+NZWR|Whangarei|-35.77|174.36
+NZWS|Westport|-41.74|171.58
+NZWU|Wanganui|-39.96|175.02
+OAHR|Guzara|34.21|62.23
+OAKB|Kabul|34.57|69.21
+OAKN|Kandahar|31.51|65.85
+OAKS|Khost|33.28|69.81
+OAMS|Mazar-i-Sharif|36.7|67.21
+OBBI|Manama|26.27|50.64
+OEAB|Abha|18.24|42.66
+OEAH|Hofuf|25.29|49.49
+OEAO|Al-Ula|26.48|38.12
+OEBA|Al-Baha|20.3|41.64
+OEBH|Bisha|19.98|42.62
+OEDF|Ad Dammam|26.47|49.8
+OEDM|Dawadmi|24.45|44.12
+OEGN|Jizan|16.9|42.59
+OEGS|Qassim|26.3|43.77
+OEGT|Gurayat|31.41|37.28
+OEHL|Hail|27.44|41.69
+OEJN|Jeddah|21.68|39.16
+OEKK|King Khaled Military City|27.9|45.53
+OEMA|Medina|24.55|39.71
+OENG|Najran|17.61|44.42
+OENN|Sharma|27.92|35.29
+OEPA|Qaisumah|28.34|46.13
+OERF|Rafha|29.63|43.49
+OERK|Riyadh|24.96|46.7
+OERR|Arar|30.91|41.14
+OERS|Hanak|25.63|37.09
+OESH|Sharurah|17.47|47.12
+OESK|Al-Jawf|29.78|40.1
+OETB|Tabuk|28.37|36.62
+OETF|Taif|21.48|40.54
+OETR|Turaif|31.69|38.73
+OEWD|Wadi Al Dawasir|20.5|45.2
+OEWJ|Al Wajh|26.2|36.48
+OEYN|Yanbu|24.14|38.06
+OIAA|Abadan|30.37|48.23
+OIAD|Dezful|32.43|48.4
+OIAH|Gachsaran|30.33|50.83
+OIAM|Mahshahr|30.56|49.15
+OIAW|Ahvaz|31.34|48.76
+OIBA|Abu Musa|25.88|55.03
+OIBB|Bushehr|28.94|50.83
+OIBK|Kish Island|26.53|53.98
+OIBL|Bandar Lengeh|26.53|54.82
+OIBP|Khiyaroo|27.38|52.74
+OIBQ|Khark|29.26|50.32
+OICC|Kermanshah|34.35|47.16
+OICK|Khoram Abad Airport|33.44|48.28
+OICS|Sanandaj Airport|35.25|47.01
+OIFK|Kashan|33.9|51.58
+OIFM|Isfahan|32.76|51.88
+OIGG|Rasht|37.32|49.62
+OIHH|Hamadan|34.87|48.56
+OIIE|Tehran|35.42|51.15
+OIII|Tehran|35.69|51.31
+OIIP|Karaj|35.78|50.83
+OIKB|Bandar Abbas|27.22|56.38
+OIKK|Kerman|30.27|56.95
+OIKM|Bam|29.08|58.45
+OIKQ|Qeshm|26.75|55.9
+OIKR|Rafsanjan|30.3|56.05
+OIMB|Birjand|32.9|59.28
+OIMM|Mashhad|36.23|59.64
+OIMN|Bojnord|37.49|57.31
+OIMS|Sabzevar|36.17|57.6
+OINN|Nowshahr|36.66|51.46
+OINR|Ramsar|36.91|50.69
+OINZ|Sari|36.64|53.19
+OISL|Lar|27.67|54.38
+OISR|Lamerd|27.37|53.19
+OISS|Shiraz|29.54|52.59
+OITL|Ardabil|38.33|48.42
+OITR|Urmia|37.67|45.07
+OITT|Tabriz|38.13|46.24
+OIYY|Yazd|31.9|54.28
+OIZC|Konarak|25.44|60.38
+OIZH|Zahedan|29.48|60.91
+OJAI|Amman|31.72|35.99
+OJAM|Amman|31.97|35.99
+OJAQ|Aqaba|29.61|35.02
+OKKK|Kuwait City|29.22|47.97
+OLBA|Beirut|33.82|35.49
+OMAA|Abu Dhabi|24.44|54.65
+OMAL|Al Ain|24.26|55.61
+OMDB|Dubai|25.25|55.37
+OMDW|Dubai|24.9|55.16
+OMFJ|Fujairah|25.11|56.33
+OMRK|Ras Al Khaimah|25.61|55.94
+OMSJ|Sharjah|25.33|55.52
+OODQ|Duqm|19.5|57.63
+OOKB|Khasab|26.17|56.24
+OOMS|Muscat|23.6|58.29
+OOSA|Salalah|17.04|54.09
+OOSH|Suhar|24.39|56.63
+OPBW|Bahawalpur|29.35|71.72
+OPCH|Chitral|35.89|71.8
+OPDG|Dera Ghazi Khan|29.96|70.49
+OPFA|Faisalabad|31.36|73.0
+OPGT|Gilgit|35.92|74.33
+OPGW|Gurandani|25.3|62.5
+OPIS|Attock|33.55|72.83
+OPKC|Karachi|24.91|67.16
+OPLA|Lahore|31.52|74.4
+OPMT|Multan|30.2|71.42
+OPNH|Nawabashah|26.22|68.39
+OPPS|Peshawar|33.99|71.51
+OPQT|Quetta|30.25|66.94
+OPRK|Rahim Yar Khan|28.38|70.28
+OPSD|Skardu|35.34|75.54
+OPSK|Sukkur|27.72|68.79
+OPST|Sialkot|32.54|74.36
+OPTU|Turbat|25.98|63.03
+OPZB|Fort Sandeman|31.36|69.46
+ORBI|Baghdad|33.26|44.23
+ORER|Arbil|36.24|43.95
+ORKK|Kirkuk|35.47|44.35
+ORMM|Basra|30.55|47.66
+ORNI|Najaf|31.99|44.41
+ORSJ|Sulaymaniyah|35.56|45.32
+OSAP|Aleppo|36.18|37.23
+OSDI|Damascus|33.41|36.52
+OSKL|Qamishli|37.02|41.19
+OTHH|Doha|25.27|51.61
+OYAA|Aden|12.83|45.03
+OYGD|Al Ghaydah|16.19|52.17
+OYRN|Mukalla|14.66|49.38
+OYSN|Sanaa|15.48|44.22
+OYSQ|Mori|12.63|53.91
+OYSY|Seiyun|15.97|48.79
+OYTZ|Taiz|13.69|44.14
+PABA|Barter Island|70.13|-143.58
+PABE|Bethel|60.78|-161.84
+PABR|Utqiaġvik|71.29|-156.77
+PACD|Cold Bay|55.21|-162.73
+PACV|Cordova|60.49|-145.48
+PADE|Deering|66.07|-162.77
+PADK|Adak|51.88|-176.64
+PADL|Dillingham|59.04|-158.51
+PADQ|Kodiak|57.75|-152.49
+PADU|Unalaska|53.9|-166.54
+PAEM|Emmonak|62.79|-164.49
+PAEN|Kenai|60.57|-151.25
+PAFA|Fairbanks|64.82|-147.86
+PAFM|Ambler|67.11|-157.86
+PAGA|Galena|64.74|-156.94
+PAGK|Gulkana|62.16|-145.45
+PAGM|Gambell|63.77|-171.73
+PAGS|Gustavus|58.43|-135.71
+PAHC|Holy Cross|62.19|-159.77
+PAHL|Huslia|65.7|-156.35
+PAHN|Haines|59.24|-135.52
+PAHO|Homer|59.64|-151.48
+PAII|Egegik|58.18|-157.37
+PAIK|Kiana|66.98|-160.44
+PAIL|Iliamna|59.75|-154.91
+PAIM|Utopia Creek|65.99|-153.7
+PAJN|Juneau|58.35|-134.57
+PAKN|King Salmon|58.68|-156.65
+PAKP|Anaktuvuk Pass|68.13|-151.74
+PAKT|Ketchikan|55.36|-131.71
+PAKW|Klawock|55.58|-133.08
+PALU|Cape Lisburne|68.88|-166.11
+PAMC|McGrath|62.95|-155.61
+PAMR|Anchorage|61.21|-149.84
+PAMY|Mekoryuk|60.37|-166.27
+PANC|Anchorage|61.18|-149.99
+PANI|Aniak|61.58|-159.54
+PANV|Anvik|62.65|-160.19
+PAOM|Nome|64.51|-165.45
+PAOR|Northway|62.96|-141.93
+PAOT|Kotzebue|66.88|-162.6
+PAPB|St George|56.58|-169.66
+PAPG|Petersburg|56.8|-132.95
+PAPH|Port Heiden|56.96|-158.63
+PAPM|Platinum|59.02|-161.83
+PAQT|Nuiqsut|70.21|-151.01
+PARC|Arctic Village|68.11|-145.58
+PARY|Ruby|64.73|-155.47
+PASA|Savoonga|63.69|-170.49
+PASC|Deadhorse|70.19|-148.46
+PASD|Sand Point|55.31|-160.52
+PASI|Sitka|57.05|-135.36
+PASN|St Paul Island|57.17|-170.22
+PATQ|Atqasuk|70.47|-157.44
+PAUN|Unalakleet|63.89|-160.8
+PAVD|Valdez|61.13|-146.25
+PAWG|Wrangell|56.48|-132.37
+PAWI|Wainwright|70.64|-159.99
+PAYA|Yakutat|59.51|-139.66
+PFYU|Fort Yukon|66.57|-145.25
+PGRO|Rota Island|14.17|145.24
+PGSN|I Fadang|15.12|145.73
+PGUM|Hagåtña|13.48|144.8
+PGWT|Tinian Island|15.0|145.62
+PHHN|Hana|20.8|-156.01
+PHJH|Lahaina|20.96|-156.67
+PHKO|Kailua-Kona|19.74|-156.05
+PHLI|Lihue|21.97|-159.34
+PHMK|Kaunakakai|21.15|-157.1
+PHMU|Waimea|20.0|-155.67
+PHNL|Honolulu|21.32|-157.93
+PHNY|Lanai City|20.79|-156.95
+PHOG|Kahului|20.9|-156.43
+PHTO|Hilo|19.72|-155.05
+PKMJ|Majuro Atoll|7.07|171.27
+PKWA|Kwajalein|8.72|167.73
+PLCH|Kiritimati|1.99|-157.35
+PPIZ|Point Lay|69.73|-163.01
+PTKK|Weno Island|7.46|151.84
+PTPN|Pohnpei Island|6.99|158.21
+PTRO|Babelthuap Island|7.37|134.54
+PTSA|Okat|5.36|162.96
+PTYA|Yap Island|9.5|138.08
+PWAK|Wake Island|19.28|166.64
+RCBS|Shang-I|24.43|118.36
+RCFG|Matsu|26.16|119.96
+RCFN|Taitung City|22.75|121.1
+RCKH|Kaohsiung|22.58|120.35
+RCKU|Shuishang|23.46|120.39
+RCLY|Orchid Island|22.03|121.54
+RCMQ|Taichung|24.26|120.62
+RCMT|Matsu|26.22|120.0
+RCNN|Tainan|22.95|120.21
+RCQC|Huxi|23.57|119.63
+RCSQ|Pingtung|22.7|120.48
+RCSS|Taipei|25.07|121.55
+RCTP|Taoyuan|25.08|121.23
+RCYU|Hualien City|24.02|121.62
+RJAA|Narita|35.77|140.39
+RJAF|Matsumoto|36.17|137.92
+RJAH|Omitama|36.18|140.41
+RJBB|Osaka|34.43|135.24
+RJBD|Shirahama|33.66|135.36
+RJBE|Kobe|34.63|135.22
+RJBT|Toyooka|35.51|134.79
+RJCB|Obihiro|42.73|143.22
+RJCC|Sapporo|42.77|141.69
+RJCH|Hakodate|41.77|140.82
+RJCK|Kushiro|43.04|144.19
+RJCM|Ōzora|43.88|144.16
+RJCN|Nakashibetsu|43.58|144.96
+RJCO|Sapporo|43.12|141.38
+RJCW|Wakkanai|45.4|141.8
+RJDA|Amakusa|32.48|130.16
+RJDB|Iki|33.75|129.79
+RJDC|Ube|33.93|131.28
+RJDT|Tsushima|34.28|129.33
+RJEB|Monbetsu|44.3|143.4
+RJEC|Higashikagura|43.67|142.45
+RJEO|Okushiri Island|42.07|139.43
+RJER|Rishiri|45.24|141.19
+RJFC|Yakushima|30.39|130.66
+RJFE|Goto|32.67|128.83
+RJFF|Fukuoka|33.59|130.45
+RJFG|Tanegashima|30.61|130.99
+RJFK|Kagoshima|31.8|130.72
+RJFM|Miyazaki|31.88|131.45
+RJFO|Oita|33.48|131.74
+RJFR|Kitakyushu|33.85|131.04
+RJFS|Saga|33.15|130.3
+RJFT|Kumamoto|32.84|130.85
+RJFU|Nagasaki|32.92|129.91
+RJGG|Tokoname|34.86|136.8
+RJKA|Amami|28.43|129.71
+RJKB|Wadomari|27.43|128.71
+RJKI|Kikai|28.32|129.93
+RJKN|Amagi|27.84|128.88
+RJNA|Nagoya|35.26|136.92
+RJNK|Kanazawa|36.39|136.41
+RJNO|Okinoshima|36.18|133.32
+RJNS|Makinohara|34.8|138.19
+RJNT|Toyama|36.65|137.19
+RJNW|Wajima|37.29|136.96
+RJOA|Hiroshima|34.44|132.92
+RJOB|Okayama|34.76|133.85
+RJOC|Izumo|35.41|132.89
+RJOH|Yonago|35.49|133.24
+RJOI|Iwakuni|34.15|132.25
+RJOK|Nankoku|33.55|133.67
+RJOM|Matsuyama|33.83|132.7
+RJOO|Osaka|34.78|135.44
+RJOR|Tottori|35.53|134.17
+RJOS|Tokushima|34.13|134.61
+RJOT|Takamatsu|34.21|134.02
+RJOW|Masuda|34.68|131.79
+RJSA|Aomori|40.73|140.69
+RJSC|Higashine|38.41|140.37
+RJSD|Sado|38.06|138.41
+RJSF|Sukagawa|37.23|140.43
+RJSI|Hanamaki|39.43|141.13
+RJSK|Akita|39.62|140.22
+RJSM|Misawa|40.7|141.37
+RJSN|Niigata|37.95|139.11
+RJSR|Kitaakita|40.19|140.37
+RJSS|Natori|38.14|140.92
+RJSY|Shonai|38.81|139.79
+RJTF|Chofu|35.67|139.53
+RJTH|Hachijojima|33.11|139.79
+RJTO|Izu Oshima|34.78|139.36
+RJTQ|Miyakejima|34.07|139.56
+RJTT|Tokyo|35.55|139.79
+RKJB|Muan|34.99|126.38
+RKJJ|Gwangju|35.12|126.81
+RKJK|Gunsan|35.9|126.62
+RKJY|Yeosu|34.84|127.62
+RKNW|Wonju|37.44|127.96
+RKNY|Gonghang-ro|38.06|128.67
+RKPC|Jeju City|33.51|126.49
+RKPK|Busan|35.18|128.94
+RKPS|Sacheon|35.09|128.07
+RKPU|Ulsan|35.59|129.35
+RKSI|Seoul Incheon|37.47|126.45
+RKSS|Seoul|37.56|126.79
+RKTH|Pohang|35.99|129.42
+RKTN|Daegu|35.89|128.66
+RKTU|Cheongju|36.72|127.5
+ROAH|Naha|26.19|127.64
+ROIG|Ishigaki|24.4|124.25
+ROKJ|Kumejima|26.36|126.71
+ROMD|Minamidaito|25.85|131.26
+ROMY|Miyakojima|24.78|125.29
+RORK|Kitadaitōjima|25.94|131.33
+RORS|Miyakojima|24.83|125.14
+RORT|Tarama|24.65|124.68
+RORY|Yoron|27.04|128.4
+ROYN|Yonaguni|24.47|122.98
+RPLB|Olongapo|14.79|120.27
+RPLC|Mabalacat|15.19|120.56
+RPLI|Laoag City|18.18|120.53
+RPLK|Legazpi|13.11|123.68
+RPLL|Manila|14.51|121.02
+RPLT|Itbayat|20.72|121.81
+RPMC|Datu Odin Sinsuat|7.16|124.21
+RPMD|Davao|7.13|125.65
+RPME|Butuan|8.95|125.48
+RPMG|Dipolog|8.6|123.34
+RPMH|Mambajao|9.25|124.71
+RPMJ|Jolo|6.05|121.01
+RPMN|Bongao|5.05|119.74
+RPMO|Ozamiz|8.18|123.84
+RPMP|Pagadian|7.83|123.46
+RPMR|General Santos|6.06|125.1
+RPMS|Surigao City|9.76|125.48
+RPMY|Laguindingan|8.61|124.46
+RPMZ|Zamboanga|6.92|122.06
+RPSP|Panglao|9.57|123.77
+RPUH|San Jose|12.36|121.05
+RPUN|Naga|13.58|123.27
+RPUO|Basco|20.45|121.98
+RPUT|Tuguegarao City|17.64|121.73
+RPUV|Virac|13.58|124.21
+RPUY|Cauayan City|16.93|121.75
+RPVA|Tacloban City|11.23|125.03
+RPVB|Bacolod City|10.78|123.02
+RPVC|Calbayog City|12.07|124.55
+RPVD|Dumaguete City|9.33|123.3
+RPVE|Caticlan|11.92|121.95
+RPVF|Catarman|12.5|124.64
+RPVI|Cabatuan|10.83|122.49
+RPVJ|Masbate|12.37|123.63
+RPVK|Kalibo|11.68|122.38
+RPVM|Cebu City|10.31|123.98
+RPVP|Puerto Princesa|9.74|118.76
+RPVR|Roxas City|11.6|122.75
+RPVU|Tablas Island|12.31|122.08
+RPVV|Coron|12.12|120.1
+SAAP|Parana|-31.79|-60.48
+SAAR|Rosario|-32.9|-60.78
+SAAV|Santa Fe|-31.71|-60.81
+SABE|Buenos Aires|-34.56|-58.42
+SACO|Cordoba|-31.31|-64.21
+SAEZ|Buenos Aires|-34.82|-58.54
+SAME|Mendoza|-32.83|-68.79
+SAMR|San Rafael|-34.59|-68.4
+SANC|Catamarca|-28.59|-65.75
+SANE|Santiago del Estero|-27.77|-64.31
+SANL|La Rioja|-29.38|-66.8
+SANR|Termas de Río Hondo|-27.5|-64.94
+SANT|San Miguel de Tucumán|-26.84|-65.1
+SANU|San Juan|-31.57|-68.42
+SAOU|San Luis|-33.27|-66.36
+SARC|Corrientes|-27.45|-58.76
+SARE|Resistencia|-27.45|-59.06
+SARF|Formosa|-26.21|-58.23
+SARI|Puerto Iguazu|-25.74|-54.47
+SARP|Posadas|-27.39|-55.97
+SASA|Salta|-24.86|-65.49
+SASJ|San Salvador de Jujuy|-24.39|-65.1
+SAVC|Comodoro Rivadavia|-45.79|-67.46
+SAVE|Esquel|-42.91|-71.14
+SAVH|Las Heras|-46.54|-68.97
+SAVT|Rawson|-43.21|-65.27
+SAVV|Viedma|-40.87|-63.0
+SAVY|Puerto Madryn|-42.76|-65.1
+SAWC|El Calafate|-50.28|-72.05
+SAWD|Puerto Deseado|-47.74|-65.9
+SAWE|Rio Grande|-53.78|-67.75
+SAWG|Rio Gallegos|-51.61|-69.31
+SAWH|Ushuaia|-54.84|-68.3
+SAWP|Perito Moreno|-46.54|-70.98
+SAZB|Bahía Blanca|-38.73|-62.17
+SAZL|Santa Teresita|-36.54|-56.72
+SAZM|Mar del Plata|-37.93|-57.57
+SAZN|Neuquén|-38.95|-68.16
+SAZO|Necochea|-38.49|-58.82
+SAZR|Santa Rosa|-36.59|-64.28
+SAZS|San Carlos de Bariloche|-41.15|-71.16
+SAZY|Chapelco|-40.08|-71.14
+SBAE|Bauru|-22.16|-49.07
+SBAQ|Araraquara|-21.81|-48.13
+SBAR|Aracaju|-10.98|-37.07
+SBAT|Alta Floresta|-9.87|-56.11
+SBAU|Araçatuba|-21.14|-50.42
+SBAX|Araxá|-19.56|-46.96
+SBBE|Belém|-1.38|-48.48
+SBBR|Brasília|-15.87|-47.92
+SBBV|Boa Vista|2.85|-60.69
+SBCA|Cascavel|-25.0|-53.5
+SBCF|Belo Horizonte|-19.64|-43.97
+SBCG|Campo Grande|-20.47|-54.67
+SBCH|Chapecó|-27.13|-52.66
+SBCJ|Parauapebas|-6.12|-50.0
+SBCP|Campos dos Goytacazes|-21.7|-41.3
+SBCR|Corumbá|-19.01|-57.67
+SBCT|Curitiba|-25.53|-49.18
+SBCX|Caxias do Sul|-29.2|-51.19
+SBCY|Cuiabá|-15.65|-56.12
+SBCZ|Cruzeiro Do Sul|-7.6|-72.77
+SBDN|Presidente Prudente|-22.18|-51.42
+SBEG|Manaus|-3.04|-60.05
+SBFI|Foz do Iguaçu|-25.59|-54.49
+SBFL|Florianópolis|-27.67|-48.55
+SBFN|Fernando de Noronha|-3.85|-32.42
+SBFZ|Fortaleza|-3.78|-38.53
+SBGL|Rio De Janeiro|-22.81|-43.25
+SBGO|Goiânia|-16.63|-49.22
+SBGR|São Paulo|-23.43|-46.47
+SBGV|Governador Valadares|-18.9|-41.98
+SBHT|Altamira|-3.25|-52.25
+SBIH|Itaituba|-4.24|-56.0
+SBIL|Ilhéus|-14.82|-39.03
+SBIP|Ipatinga|-19.47|-42.49
+SBIZ|Imperatriz|-5.53|-47.46
+SBJE|Cruz|-2.91|-40.36
+SBJF|Juiz de Fora|-21.79|-43.39
+SBJP|João Pessoa|-7.15|-34.95
+SBJV|Joinville|-26.22|-48.8
+SBKG|Campina Grande|-7.27|-35.9
+SBKP|Campinas|-23.01|-47.13
+SBLJ|Lages|-27.78|-50.28
+SBLO|Londrina|-23.33|-51.13
+SBMA|Marabá|-5.37|-49.14
+SBMG|Maringá|-23.48|-52.02
+SBMK|Montes Claros|-16.71|-43.82
+SBML|Marília|-22.2|-49.93
+SBMO|Maceió|-9.51|-35.79
+SBMQ|Macapá|0.05|-51.07
+SBMS|Mossoró|-5.2|-37.36
+SBMY|Manicoré|-5.81|-61.28
+SBNF|Navegantes|-26.88|-48.65
+SBNM|Santo Ângelo|-28.28|-54.17
+SBPA|Porto Alegre|-29.99|-51.17
+SBPB|Parnaíba|-2.89|-41.73
+SBPF|Passo Fundo|-28.24|-52.33
+SBPG|Ponta Grossa|-25.18|-50.14
+SBPJ|Palmas|-10.29|-48.36
+SBPK|Pelotas|-31.72|-52.33
+SBPL|Petrolina|-9.36|-40.57
+SBPP|Ponta Porã|-22.55|-55.7
+SBPS|Porto Seguro|-16.44|-39.08
+SBPV|Porto Velho|-8.71|-63.9
+SBRB|Rio Branco|-9.87|-67.89
+SBRD|Rondonópolis|-16.58|-54.72
+SBRF|Recife|-8.13|-34.92
+SBRJ|Rio de Janeiro|-22.91|-43.16
+SBRP|Ribeirão Preto|-21.13|-47.77
+SBSG|Natal|-5.77|-35.37
+SBSJ|São José Dos Campos|-23.23|-45.86
+SBSL|São Luís|-2.59|-44.24
+SBSM|Santa Maria|-29.71|-53.69
+SBSN|Santarém|-2.42|-54.79
+SBSP|São Paulo|-23.63|-46.65
+SBSR|São José do Rio Preto|-20.82|-49.41
+SBSV|Salvador|-12.91|-38.32
+SBTB|Oriximiná|-1.49|-56.4
+SBTE|Teresina|-5.06|-42.82
+SBTF|Tefé|-3.38|-64.72
+SBTT|Tabatinga|-4.26|-69.94
+SBTU|Tucuruí|-3.79|-49.72
+SBUA|São Gabriel da Cachoeira|-0.15|-66.99
+SBUF|Paulo Afonso|-9.4|-38.25
+SBUG|Uruguaiana|-29.78|-57.04
+SBUL|Uberlândia|-18.88|-48.23
+SBUR|Uberaba|-19.77|-47.96
+SBVC|Vitória da Conquista|-14.91|-40.91
+SBVH|Vilhena|-12.69|-60.1
+SBVT|Vitória|-20.26|-40.28
+SBZM|Juiz de Fora|-21.51|-43.17
+SCAR|Arica|-18.35|-70.34
+SCAT|Copiapo|-27.26|-70.78
+SCBA|Balmaceda|-45.92|-71.69
+SCCF|Calama|-22.5|-68.9
+SCCI|Punta Arenas|-53.0|-70.85
+SCDA|Iquique|-20.54|-70.18
+SCEL|Santiago|-33.39|-70.79
+SCES|El Salvador|-26.31|-69.77
+SCFA|Antofagasta|-23.45|-70.45
+SCGZ|Puerto Williams|-54.93|-67.63
+SCIE|Concepcion|-36.77|-73.06
+SCIP|Isla De Pascua|-27.17|-109.42
+SCJO|Osorno|-40.61|-73.06
+SCNT|Puerto Natales|-51.67|-72.53
+SCQP|Temuco|-38.93|-72.65
+SCSE|La Serena-Coquimbo|-29.92|-71.2
+SCTE|Puerto Montt|-41.44|-73.09
+SCVD|Valdivia|-39.65|-73.09
+SECO|Coca|-0.46|-76.99
+SECU|Cuenca|-2.89|-78.98
+SEGS|Isla Baltra|-0.45|-90.27
+SEGU|Guayaquil|-2.16|-79.88
+SELT|Latacunga|-0.91|-78.62
+SEMC|Macas|-2.3|-78.12
+SEMT|Manta|-0.95|-80.68
+SEQM|Quito|-0.13|-78.35
+SERO|Santa Rosa|-3.44|-80.0
+SESA|Salinas|-2.21|-80.99
+SETN|Tachina|0.98|-79.63
+SETU|Tulcán|0.81|-77.71
+SGAS|Asunción|-25.24|-57.52
+SGEN|Encarnación|-27.23|-55.84
+SGES|Ciudad del Este|-25.46|-54.84
+SKAR|Armenia|4.45|-75.77
+SKAS|Puerto Asís|0.51|-76.5
+SKBG|Bucaramanga|7.13|-73.18
+SKBO|Bogota|4.7|-74.15
+SKBQ|Barranquilla|10.89|-74.78
+SKBS|Bahía Solano|6.2|-77.39
+SKBU|Buenaventura|3.82|-76.99
+SKCC|Cúcuta|7.93|-72.51
+SKCG|Cartagena|10.44|-75.51
+SKCL|Cali|3.54|-76.38
+SKCO|Tumaco|1.81|-78.75
+SKCZ|Corozal|9.33|-75.29
+SKEJ|Barrancabermeja|7.02|-73.81
+SKFL|Florencia|1.59|-75.56
+SKGP|Guapi|2.57|-77.9
+SKIB|Ibagué|4.42|-75.13
+SKIP|Ipiales|0.86|-77.67
+SKLC|Carepa|7.81|-76.72
+SKLT|Leticia|-4.19|-69.94
+SKMD|Medellín|6.22|-75.59
+SKMR|Montería|8.82|-75.83
+SKMU|Mitú|1.25|-70.23
+SKMZ|Manizales|5.03|-75.46
+SKNV|Neiva|2.95|-75.29
+SKPC|Puerto Carreño|6.18|-67.49
+SKPD|Puerto Inírida|3.85|-67.91
+SKPE|Pereira|4.81|-75.74
+SKPP|Popayán|2.45|-76.61
+SKPS|Chachagüí|1.4|-77.29
+SKPV|Providencia|13.36|-81.36
+SKRG|Medellín|6.16|-75.42
+SKRH|Riohacha|11.53|-72.93
+SKSJ|San José Del Guaviare|2.58|-72.64
+SKSM|Santa Marta|11.12|-74.23
+SKSP|San Andrés|12.58|-81.71
+SKSV|San Vicente Del Caguán|2.15|-74.77
+SKTM|Tame|6.45|-71.76
+SKUC|Arauca|7.07|-70.74
+SKUI|Quibdó|5.69|-76.64
+SKVP|Valledupar|10.44|-73.25
+SKVV|Villavicencio|4.17|-73.61
+SKYP|Yopal|5.32|-72.38
+SLAL|Sucre|-19.25|-65.15
+SLCB|Cochabamba|-17.42|-66.18
+SLCO|Cobija|-11.04|-68.78
+SLET|Santa Cruz|-17.81|-63.17
+SLGM|Guayaramerín|-10.89|-65.38
+SLLP|La Paz|-16.51|-68.19
+SLOR|Oruro|-17.96|-67.08
+SLPS|Puerto Suárez|-18.98|-57.82
+SLRI|Riberalta|-11.01|-66.08
+SLTJ|Tarija|-21.56|-64.7
+SLTR|Trinidad|-14.82|-64.92
+SLUY|Quijarro|-20.44|-66.86
+SLVR|Santa Cruz|-17.64|-63.14
+SMEG|Kwatta|5.86|-55.19
+SMJP|Paramaribo|5.45|-55.19
+SOCA|Matoury|4.82|-52.36
+SOOA|Maripasoula|3.66|-54.04
+SOOM|Saint-Laurent-du-Maroni|5.48|-54.03
+SPCL|Pucallpa|-8.38|-74.57
+SPEO|Chimbote|-9.15|-78.52
+SPHI|Chiclayo|-6.79|-79.83
+SPHO|Ayacucho|-13.15|-74.2
+SPJC|Lima|-12.02|-77.11
+SPJE|Jaén|-5.59|-78.77
+SPJJ|Jauja|-11.78|-75.47
+SPJL|Juliaca|-15.47|-70.16
+SPJR|Cajamarca|-7.14|-78.49
+SPLO|Ilo|-17.7|-71.34
+SPME|Tumbes|-3.55|-80.38
+SPMS|Yurimaguas|-5.89|-76.12
+SPNC|Huánuco|-9.88|-76.2
+SPPY|Chachapoyas|-6.2|-77.86
+SPQT|Iquitos|-3.78|-73.31
+SPQU|Arequipa|-16.34|-71.57
+SPRU|Trujillo|-8.08|-79.11
+SPST|Tarapoto|-6.51|-76.37
+SPTN|Tacna|-18.05|-70.28
+SPTU|Puerto Maldonado|-12.61|-69.23
+SPUR|Piura|-5.21|-80.62
+SPYL|Talara|-4.58|-81.25
+SPZA|Nazca|-14.85|-74.96
+SPZO|Cusco|-13.54|-71.94
+SULS|Punta del Este|-34.86|-55.09
+SUMU|Ciudad de la Costa|-34.84|-56.03
+SURV|Rivera|-30.97|-55.48
+SVBC|Barcelona|10.11|-64.69
+SVBI|Barinas|8.62|-70.21
+SVBM|Barquisimeto|10.04|-69.36
+SVCN|Canaima|6.23|-62.85
+SVCP|Carúpano|10.66|-63.26
+SVCR|Coro|11.41|-69.68
+SVCU|Cumaná|10.45|-64.13
+SVJC|Paraguaná|11.78|-70.15
+SVMC|Maracaibo|10.56|-71.73
+SVMG|Isla Margarita|10.91|-63.97
+SVMI|Maiquetía|10.6|-66.99
+SVMT|Maturín|9.75|-63.15
+SVPR|Guyana City|8.29|-62.76
+SVSA|San Antonio del Tachira|7.84|-72.44
+SVSE|Santa Elena de Uairén|4.55|-61.15
+SVSO|Santo Domingo|7.57|-72.04
+SVST|El Tigre|8.95|-64.15
+SVVA|Valencia|10.15|-67.93
+SVVG|El Vigía|8.62|-71.67
+SVVL|Valera|9.34|-70.58
+SWGN|Araguaína|-7.23|-48.24
+SYCJ|Georgetown|6.5|-58.25
+SYEC|Ogle|6.81|-58.11
+SYKA|Kaieteur Falls|5.18|-59.49
+SYLT|Lethem|3.37|-59.79
+TAPA|Osbourn|17.14|-61.79
+TAPB|Codrington|17.62|-61.8
+TBPB|Bridgetown|13.07|-59.49
+TDCF|Canefield|15.34|-61.39
+TDPD|Marigot|15.55|-61.3
+TFFF|Fort-de-France|14.59|-61.0
+TFFG|Grand Case|18.1|-63.05
+TFFJ|Gustavia|17.9|-62.84
+TFFM|Grand-Bourg|15.87|-61.27
+TFFR|Pointe-à-Pitre|16.27|-61.53
+TGPY|Saint George's|12.0|-61.79
+TIST|Charlotte Amalie|18.34|-64.97
+TISX|Christiansted|17.7|-64.8
+TJBQ|Aguadilla|18.49|-67.13
+TJCP|Culebra|18.31|-65.3
+TJIG|San Juan|18.46|-66.1
+TJMZ|Mayaguez|18.26|-67.15
+TJPS|Ponce|18.01|-66.56
+TJRV|Ceiba|18.25|-65.64
+TJSJ|San Juan|18.44|-66.0
+TJVQ|Vieques|18.13|-65.49
+TKPK|Basseterre|17.31|-62.72
+TKPN|Charlestown|17.21|-62.59
+TLPC|Castries|14.02|-60.99
+TLPL|Vieux Fort|13.73|-60.95
+TNCA|Oranjestad|12.5|-70.01
+TNCB|Kralendijk|12.13|-68.27
+TNCC|Willemstad|12.19|-68.96
+TNCE|Oranjestad|17.5|-62.98
+TNCM|Sint Maarten|18.04|-63.11
+TNCS|Zion's Hill|17.65|-63.22
+TQPF|The Valley|18.2|-63.05
+TRPG|Gerald's Park|16.79|-62.19
+TTCP|Scarborough|11.15|-60.83
+TTPP|Port of Spain|10.6|-61.34
+TUPJ|Beef Island|18.45|-64.54
+TUPW|Spanish Town|18.45|-64.43
+TVSA|Kingstown|13.16|-61.15
+TVSB|Bequia|12.99|-61.26
+TVSC|Canouan|12.7|-61.34
+TVSM|Lovell|12.89|-61.18
+TVSU|Union Island|12.6|-61.41
+TXKF|Hamilton|32.36|-64.68
+UAAA|Almaty|43.35|77.04
+UAAH|Balkhash|46.89|75.0
+UAAT|Taldykorgan|45.12|78.44
+UACC|Astana|51.03|71.47
+UACK|Kokshetau|53.33|69.59
+UACP|Petropavl|54.78|69.19
+UADD|Taraz|42.85|71.3
+UAII|Shymkent|42.37|69.48
+UAIT|Turkıstan|43.31|68.55
+UAKD|Zhezkazgan|47.71|67.74
+UAKK|Karaganda|49.67|73.33
+UAOL|Baikonur|45.62|63.21
+UAOO|Kyzylorda|44.71|65.59
+UARR|Uralsk|51.15|51.54
+UASK|Ust-Kamenogorsk|50.04|82.5
+UASP|Pavlodar|52.19|77.07
+UASS|Semey|50.35|80.23
+UATE|Aktau|43.86|51.09
+UATG|Atyrau|47.12|51.82
+UATT|Aktobe|50.25|57.2
+UAUU|Kostanay|53.21|63.55
+UBBB|Baku|40.47|50.05
+UBBG|Ganja|40.74|46.32
+UBBN|Nakhchivan|39.19|45.46
+UBBQ|Gabala|40.81|47.73
+UBLC|Lachin|39.88|46.36
+UCFB|Batken|40.04|70.84
+UCFD|Jalal-Abad|40.94|72.98
+UCFK|Karakol|42.51|78.41
+UCFL|Tamchy|42.59|76.7
+UCFM|Bishkek|43.06|74.48
+UCFO|Osh|40.61|72.79
+UDSG|Gyumri|40.75|43.86
+UDYZ|Yerevan|40.15|44.4
+UEEE|Yakutsk|62.09|129.77
+UELL|Neryungri|56.91|124.91
+UEMA|Khonuu|66.45|143.26
+UEMO|Olyokminsk|60.4|120.48
+UEMT|Ust-Nera|64.55|143.12
+UENW|Vilyuisk|63.76|121.69
+UERL|Lensk|60.72|114.83
+UERP|Yakutia|66.4|112.03
+UERR|Mirny|62.53|114.04
+UERS|Saskylakh|71.93|114.08
+UESK|Srednekolymsk|67.48|153.74
+UESO|Chokurdah|70.62|147.9
+UESS|Cherskiy|68.74|161.34
+UEST|Tiksi|71.7|128.9
+UESU|Zyryanka|65.75|150.89
+UEVV|Zhigansk|66.8|123.36
+UGAM|Ambrolauri|42.53|43.14
+UGKO|Kopitnari|42.18|42.49
+UGSB|Batumi|41.61|41.6
+UGSS|Sukhumi|42.86|41.13
+UGTB|Tbilisi|41.67|44.95
+UHBB|Blagoveschensk|50.43|127.42
+UHHH|Khabarovsk|48.53|135.19
+UHKK|Komsomolsk-on-Amur|50.41|136.93
+UHMA|Anadyr|64.73|177.74
+UHMF|Omsukchan|62.46|155.74
+UHMK|Keperveem|67.85|166.14
+UHMM|Magadan|59.91|150.72
+UHMP|Apapelgino|69.78|170.6
+UHNN|Nikolayevsk-na-Amure Airport|53.15|140.65
+UHOO|Okhotsk|59.41|143.06
+UHPP|Petropavlovsk-Kamchatsky|53.17|158.45
+UHSS|Yuzhno-Sakhalinsk|46.89|142.72
+UHWW|Artyom|43.4|132.15
+UIAA|Chita|52.03|113.31
+UIBB|Bratsk|56.37|101.7
+UIII|Irkutsk|52.27|104.4
+UITT|Ust-Kut|56.86|105.73
+UIUU|Ulan Ude|51.81|107.44
+ULAA|Archangelsk|64.6|40.72
+ULAM|Naryan Mar|67.64|53.12
+ULDD|Amderma|69.76|61.56
+ULKK|Kotlas|61.24|46.7
+ULLI|St. Petersburg|59.8|30.26
+ULMM|Murmansk|68.78|32.75
+ULOO|Pskov|57.78|28.39
+ULPB|Petrozavodsk|61.89|34.15
+ULWC|Cherepovets|59.27|38.02
+ULWU|Velikiy Ustyug|60.79|46.26
+UMBB|Brest|52.11|23.9
+UMGG|Gomel|52.53|31.02
+UMKK|Kaliningrad|54.89|20.6
+UMMS|Minsk|53.89|28.04
+UMOO|Mogilev|53.95|30.1
+UNAA|Abakan|53.74|91.39
+UNBB|Barnaul|53.36|83.54
+UNEE|Kemerovo|55.27|86.11
+UNII|Yeniseysk|58.47|92.11
+UNIS|Severo-Yeniseysk|60.37|93.01
+UNIW|Vanavara|60.36|102.31
+UNKL|Krasnoyarsk|56.18|92.49
+UNKM|Krasnoyarsk|56.18|92.55
+UNKY|Kyzyl|51.67|94.4
+UNNT|Novosibirsk|55.02|82.62
+UNOO|Omsk|54.96|73.31
+UNTT|Tomsk|56.38|85.21
+UNWW|Novokuznetsk|53.81|86.88
+UOHH|Khatanga|71.98|102.49
+UOII|Igarka|67.44|86.62
+UOOO|Norilsk|69.31|87.33
+URKG|Gelendzhik|44.58|38.01
+URKK|Krasnodar|45.03|39.17
+URMG|Grozny|43.39|45.7
+URML|Makhachkala|42.82|47.65
+URMM|Mineralnyye Vody|44.23|43.08
+URMN|Nalchik|43.51|43.64
+URMO|Beslan|43.21|44.61
+URMS|Sunzha|43.32|45.01
+URMT|Stavropol|45.11|42.11
+URSS|Sochi|43.45|39.96
+URWA|Astrakhan|46.28|48.01
+URWI|Elista|46.37|44.33
+URWW|Volgograd|48.78|44.34
+USCC|Chelyabinsk|55.3|61.5
+USCM|Magnitogorsk|53.39|58.76
+USDA|Sabetta|71.22|72.05
+USDB|Bovanenkovo|70.32|68.33
+USDD|Salekhard|66.59|66.61
+USHH|Khanty-Mansiysk|61.03|69.09
+USHN|Nyagan|62.11|65.61
+USHQ|Beloyarskiy Airport|63.69|66.7
+USHS|Sovetskiy|61.33|63.6
+USHU|Uray|60.1|64.83
+USII|Izhevsk|56.83|53.46
+USKK|Kirov|58.5|49.35
+USMM|Nadym|65.48|72.7
+USMU|Novy Urengoy|66.07|76.52
+USNN|Nizhnevartovsk|60.95|76.48
+USPP|Perm|57.91|56.02
+USRK|Kogalym|62.19|74.53
+USRO|Noyabrsk|63.18|75.27
+USRR|Surgut|61.34|73.41
+USSS|Yekaterinburg|56.74|60.8
+USTJ|Tobolsk|58.06|68.35
+USTR|Tyumen|57.18|65.33
+USUU|Kurgan|55.48|65.42
+UTAA|Ashgabat|37.99|58.36
+UTAK|Turkmenbaşy|40.06|53.01
+UTAM|Mary|37.62|61.9
+UTAN|Balkanabat|39.68|54.21
+UTAT|Daşoguz|41.76|59.84
+UTAV|Türkmenabat|38.93|63.56
+UTDD|Dushanbe|38.54|68.82
+UTDK|Kulob|37.99|69.81
+UTDL|Khujand|40.22|69.69
+UTDT|Bokhtar|37.87|68.86
+UUBA|Kostroma|57.8|41.02
+UUBI|Ivanovo|56.94|40.94
+UUBW|Moscow|55.55|38.15
+UUDD|Moscow|55.41|37.91
+UUDL|Tunoshna|57.56|40.16
+UUEE|Moscow Sheremetyevo|55.98|37.39
+UUOO|Voronezh|51.81|39.23
+UUWW|Moscow|55.59|37.26
+UUYH|Ukhta|63.57|53.8
+UUYP|Pechora|65.12|57.13
+UUYS|Usinsk|66.0|57.37
+UUYW|Vorkuta|67.49|63.99
+UUYY|Syktyvkar|61.65|50.85
+UWGG|Nizhny Novgorod|56.23|43.79
+UWKB|Bugulma|54.64|52.8
+UWKD|Kazan|55.61|49.28
+UWKE|Nizhnekamsk|55.56|52.09
+UWKS|Cheboksary|56.09|47.35
+UWLL|Ulyanovsk|54.27|48.23
+UWLW|Cherdakly|54.4|48.8
+UWOO|Orenburg|51.79|55.46
+UWOR|Orsk|51.07|58.6
+UWPP|Penza|53.11|45.02
+UWPS|Saransk|54.13|45.21
+UWSB|Balakovo|51.86|47.75
+UWSG|Saratov|51.71|46.17
+UWUU|Ufa|54.56|55.87
+UWWW|Samara|53.5|50.16
+UZFA|Andijan|40.73|72.29
+UZFF|Fergana|40.36|71.75
+UZFN|Namangan|40.98|71.56
+UZNN|Nukus|42.49|59.62
+UZNU|Urgench|41.58|60.64
+UZSA|Navoi|40.12|65.17
+UZSB|Bukhara|39.78|64.48
+UZSK|Karshi|38.8|65.77
+UZSS|Samarkand|39.7|66.98
+UZST|Termez|37.29|67.31
+UZTT|Tashkent|41.26|69.28
+UZTZ|Zomin|40.01|68.41
+VAAH|Ahmedabad|23.08|72.63
+VAAM|Amravati|20.81|77.72
+VAAU|Aurangabad|19.86|75.4
+VABB|Mumbai|19.09|72.87
+VABJ|Bhuj|23.29|69.67
+VABO|Vadodara|22.34|73.23
+VABP|Bhopal|23.29|77.34
+VABV|Bhavnagar|21.75|72.19
+VAGD|Gondia|21.53|80.29
+VAHS|Rajkot|22.38|71.04
+VAID|Indore|22.72|75.8
+VAJB|Jabalpur|23.18|80.05
+VAJM|Jamnagar|22.47|70.01
+VAKE|Kandla|23.11|70.1
+VAKP|Kolhapur|16.66|74.29
+VAKS|Keshod|21.32|70.27
+VALT|Latur|18.41|76.46
+VAND|Nanded|19.18|77.32
+VANM|Navi Mumbai|18.98|73.07
+VANP|Nagpur|21.09|79.05
+VAOZ|Nashik|20.12|73.91
+VAPO|Pune|18.58|73.92
+VAPR|Porbandar|21.65|69.66
+VASD|Kakadi|19.69|74.37
+VASU|Surat|21.12|72.74
+VAUD|Udaipur|24.62|73.9
+VCBI|Colombo|7.18|79.88
+VCCA|Anuradhapura|8.3|80.43
+VCCB|Batticaloa|7.71|81.68
+VCCC|Colombo|6.82|79.89
+VCCG|Ampara|7.34|81.62
+VCCH|Polonnaruwa Town|8.05|80.98
+VCCJ|Jaffna|9.79|80.07
+VCCK|Galle|5.99|80.32
+VCCN|Kalutara|6.55|79.98
+VCCS|Sigiriya|7.96|80.73
+VCCT|Trincomalee|8.54|81.18
+VCCV|Vavuniya|8.74|80.5
+VCCW|Weerawila|6.25|81.24
+VCRI|Mattala|6.28|81.12
+VDBG|Battambang|13.1|103.22
+VDDS|Ta Noun|10.91|103.23
+VDSA|Siem Reap|13.37|104.22
+VDSV|Preah Sihanouk|10.57|103.63
+VDTI|Phnom Penh|11.36|104.92
+VEAB|Allahabad|25.44|81.73
+VEAP|Ambikapur|22.99|83.2
+VEAT|Agartala|23.89|91.24
+VEAY|Faizabad|26.75|82.16
+VEBD|Siliguri|26.68|88.33
+VEBI|Shillong|25.7|91.98
+VEBN|Varanasi|25.45|82.86
+VEBS|Bhubaneswar|20.25|85.81
+VEBU|Bilaspur|21.99|82.11
+VECC|Kolkata|22.65|88.45
+VECX|Kanpur|26.4|80.41
+VEDG|Durgapur|23.62|87.24
+VEDH|Darbhanga|26.19|85.92
+VEGK|Gorakhpur|26.74|83.45
+VEGT|Guwahati|26.11|91.59
+VEGY|Gaya|24.74|84.95
+VEHO|Hollongi|26.97|93.64
+VEIM|Imphal|24.76|93.9
+VEJT|Jorhat|26.73|94.18
+VEKO|Khajuraho|24.82|79.92
+VEKU|Silchar|24.91|92.98
+VELP|Aizawl|23.84|92.62
+VELR|Lilabari|27.3|94.1
+VEMN|Dibrugarh|27.48|95.02
+VEMR|Dimapur|25.88|93.77
+VEPT|Patna|25.59|85.09
+VERC|Ranchi|23.31|85.32
+VERP|Raipur|21.18|81.74
+VERW|Rewa|24.5|81.22
+VETZ|Tezpur Airport|26.71|92.78
+VEUK|Bhawanipatna|20.1|83.18
+VGBR|Barisal|22.8|90.3
+VGCB|Cox's Bazar|21.46|91.96
+VGEG|Chattogram|22.25|91.81
+VGHS|Dhaka|23.84|90.4
+VGJR|Jashore|23.18|89.16
+VGRJ|Rajshahi|24.44|88.62
+VGSD|Saidpur|25.76|88.91
+VGSY|Sylhet|24.96|91.86
+VHHH|Hong Kong|22.31|113.91
+VIAG|Agra|27.16|77.96
+VIAR|Amritsar|31.71|74.8
+VIBR|Bhuntar|31.88|77.15
+VIBY|Bareilly|28.42|79.45
+VICG|Chandigarh|30.67|76.79
+VIDN|Dehradun|30.19|78.18
+VIDP|Delhi|28.56|77.1
+VIGG|Kangra|32.16|76.26
+VIGR|Gwalior|26.29|78.23
+VIHR|Hisar|29.19|75.74
+VIHX|Halwara|30.75|75.63
+VIJO|Jodhpur|26.25|73.05
+VIJP|Jaipur|26.82|75.81
+VIJR|Jaisalmer Airport|26.89|70.86
+VIJU|Jammu|32.69|74.84
+VIKG|Ajmer|26.59|74.81
+VILH|Leh|34.14|77.55
+VILK|Lucknow|26.76|80.89
+VIMB|Moradabad|28.82|78.92
+VIND|Gautam Buddha Nagar|28.18|77.61
+VIPK|Pathankot|32.23|75.63
+VIPT|Pantnagar|29.03|79.47
+VISR|Srinagar|33.99|74.77
+VLBK|Ton Phueng|20.32|100.17
+VLLB|Luang Phabang|19.9|102.17
+VLPS|Pakse|15.13|105.78
+VLVT|Vientiane|17.99|102.57
+VMMC|Nossa Senhora do Carmo|22.15|113.59
+VNBW|Siddharthanagar|27.5|83.41
+VNJP|Janakpur|26.71|85.92
+VNKT|Kathmandu|27.7|85.36
+VNLK|Lukla|27.69|86.73
+VNNG|Nepalgunj|28.1|81.67
+VNPK|Pokhara|28.2|83.98
+VNPR|Pokhara|28.18|84.01
+VNTJ|Taplejung|27.35|87.7
+VNVT|Biratnagar|26.48|87.26
+VOAT|Agatti|10.82|72.18
+VOBL|Bengaluru|13.2|77.71
+VOBM|Belgaum|15.86|74.62
+VOBZ|Vijayawada|16.53|80.8
+VOCB|Coimbatore|11.03|77.04
+VOCI|Kochi|10.15|76.4
+VOCL|Calicut|11.14|75.96
+VOCP|Kadapa|14.51|78.77
+VOGA|Mopa|15.74|73.86
+VOGO|Vasco da Gama|15.38|73.83
+VOHB|Hubballi|15.36|75.08
+VOHS|Hyderabad|17.23|78.43
+VOKN|Kannur|11.92|75.54
+VOKU|Orvakal|15.72|78.17
+VOMD|Madurai|9.83|78.09
+VOML|Mangaluru|12.95|74.89
+VOMM|Chennai|12.99|80.17
+VOMY|Mysore|12.23|76.65
+VOPB|Port Blair|11.64|92.73
+VOPC|Puducherry|11.97|79.81
+VORY|Madhurapudi|17.11|81.81
+VOSR|Chipi|16.0|73.53
+VOTP|Tirupati|13.63|79.54
+VOTR|Tiruchirappalli|10.76|78.72
+VOTV|Thiruvananthapuram|8.48|76.92
+VOVI|Visakhapatnam|17.97|83.5
+VQPR|Paro|27.4|89.42
+VRAH|Hoarafushi Airport|6.97|72.9
+VRBK|Kulhudhuffushi|6.63|73.07
+VRCF|Funadhoo|6.16|73.29
+VRDA|Noonu Atoll|5.82|73.47
+VREI|Ifuru Island|5.71|73.03
+VRMD|Baa Atoll|5.16|73.13
+VRMF|Fuvahmulah Island|-0.31|73.44
+VRMG|Gan|-0.69|73.15
+VRMH|Haa Dhaalu Atoll|6.74|73.17
+VRMK|Kadhdhoo|1.86|73.52
+VRMM|Malé|4.19|73.53
+VRMO|Huvadhu Atoll|0.73|73.43
+VRMT|Huvadhu Atoll|0.49|73.0
+VRMU|Kudahuvadhoo|2.67|72.89
+VRMV|Maamigili|3.47|72.83
+VRNT|Thimarafushi|2.21|73.15
+VRQF|Faresmaathodaa|0.19|73.2
+VRQM|Maavaarulu|0.34|73.51
+VTBD|Bangkok|13.91|100.61
+VTBO|Laem Ngop|12.27|102.32
+VTBS|Bangkok|13.68|100.75
+VTBU|Rayong|12.68|101.0
+VTCC|Chiang Mai|18.77|98.96
+VTCH|Mae Hong Son|19.3|97.98
+VTCL|Lampang Airport|18.27|99.5
+VTCN|Nan Airport|18.81|100.78
+VTCT|Chiang Rai|19.95|99.88
+VTPB|Phetchabun Airport|16.68|101.19
+VTPH|Hua Hin|12.64|99.95
+VTPM|Mae Sot Airport|16.7|98.55
+VTPO|Sukhothai Airport|17.24|99.82
+VTPP|Phitsanulok|16.78|100.28
+VTSB|Surat Thani|9.13|99.14
+VTSC|Narathiwat Airport|6.52|101.74
+VTSE|Chumphon|10.71|99.36
+VTSF|Nakhon Si Thammarat|8.54|99.94
+VTSG|Krabi|8.1|98.99
+VTSM|Na Thon|9.55|100.06
+VTSP|Phuket|8.11|98.32
+VTSR|Ranong|9.78|98.59
+VTSS|Hat Yai|6.93|100.39
+VTST|Trang|7.51|99.62
+VTUD|Udon Thani|17.39|102.79
+VTUI|Sakon Nakhon Airport|17.2|104.12
+VTUJ|Surin|14.87|103.5
+VTUK|Khon Kaen|16.47|102.78
+VTUL|Loei Airport|17.44|101.72
+VTUO|Buriram|15.23|103.25
+VTUU|Ubon Ratchathani|15.25|104.87
+VTUV|Roi Et|16.12|103.77
+VTUW|Nakhon Phanom|17.38|104.64
+VVBM|Buon Ma Thuot|12.67|108.12
+VVCI|Haiphong|20.82|106.72
+VVCM|Ca Mau City|9.18|105.18
+VVCR|Nha Trang|12.0|109.22
+VVCS|Con Dao|8.73|106.63
+VVCT|Can Tho|10.08|105.71
+VVDB|Dien Bien Phu|21.4|103.01
+VVDH|Dong Hoi|17.52|106.59
+VVDL|Da Lat|11.75|108.37
+VVDN|Da Nang|16.04|108.2
+VVNB|Hanoi|21.22|105.81
+VVPB|Huế|16.4|107.7
+VVPC|Quy Nohn|13.96|109.04
+VVPK|Pleiku|14.0|108.02
+VVPQ|Phu Quoc Island|10.17|103.99
+VVRG|Rach Gia|9.96|105.13
+VVTH|Tuy Hoa|13.05|109.33
+VVTS|Ho Chi Minh City|10.82|106.65
+VVVD|Van Don|21.12|107.42
+VVVH|Vinh|18.74|105.67
+VYDW|Dawei|14.1|98.2
+VYHH|Heho|20.75|96.79
+VYKG|Kengtung|21.3|99.64
+VYKP|Kyaukpyu|19.43|93.53
+VYKT|Kawthoung|10.05|98.54
+VYLK|Loikaw|19.69|97.21
+VYLS|Lashio|22.98|97.75
+VYMD|Mandalay|21.7|95.98
+VYME|Mkeik|12.44|98.62
+VYMK|Myitkyina|25.38|97.35
+VYMS|Mong Hsat|20.52|99.26
+VYNT|Naypyitaw|19.62|96.2
+VYPT|Putao|27.33|97.43
+VYSW|Sittwe|20.13|92.87
+VYTD|Thandwe|18.46|94.3
+VYTL|Tachileik|20.48|99.94
+VYYY|Yangon|16.91|96.13
+WAAA|Makassar|-5.08|119.55
+WABB|Biak|-1.19|136.11
+WADB|Bima|-8.54|118.69
+WADD|Denpasar|-8.75|115.17
+WADL|Mataram|-8.76|116.28
+WAEE|Ternate|0.83|127.38
+WAFB|Toraja|-3.18|119.92
+WAFF|Palu|-0.92|119.91
+WAGG|Palangkaraya|-2.23|113.94
+WAHH|Yogyakarta|-7.79|110.43
+WAHI|Yogyakarta|-7.91|110.06
+WAHL|Cilacap|-7.65|109.03
+WAHQ|Surakarta|-7.52|110.76
+WAHS|Semarang|-6.97|110.37
+WAJJ|Sentani|-2.58|140.52
+WAJO|Oksibil|-4.91|140.63
+WAKK|Merauke|-8.52|140.42
+WAKT|Tanah Merah|-6.1|140.3
+WALL|Balikpapan|-1.27|116.89
+WALS|Samarinda|-0.37|117.25
+WAMH|Tabukan Utara|3.68|125.53
+WAMM|Manado|1.55|124.93
+WAON|Tanta-Tabalong|-2.22|115.44
+WAOO|Banjarbaru|-3.44|114.76
+WAPF|Langgur|-5.76|132.76
+WAPN|Namniwel|-3.14|126.98
+WAPP|Ambon|-3.71|128.09
+WAQQ|Tarakan|3.33|117.56
+WAQT|Tanjung Redeb - Borneo Island|2.15|117.43
+WARA|Malang|-7.93|112.71
+WARD|Kediri|-7.75|111.95
+WARR|Surabaya|-7.38|112.79
+WASF|Fakfak|-2.92|132.27
+WASK|Kaimana|-3.64|133.7
+WASS|Sorong|-0.89|131.29
+WATT|Kupang|-10.17|123.67
+WAUU|Manokwari|-0.89|134.05
+WAVV|Wamena|-4.1|138.95
+WAWD|Wangi-wangi Island|-5.29|123.64
+WAWP|Kolaka|-4.34|121.52
+WAYY|Timika|-4.53|136.89
+WBGB|Bintulu|3.12|113.02
+WBGG|Kuching|1.49|110.35
+WBGJ|Limbang|4.81|115.01
+WBGK|Mukah|2.88|112.04
+WBGM|Marudi|4.18|114.33
+WBGR|Miri|4.32|113.99
+WBGS|Sibu|2.26|111.99
+WBGZ|Bario|3.73|115.48
+WBKD|Lahad Datu|5.03|118.32
+WBKK|Kota Kinabalu|5.93|116.05
+WBKL|Labuan|5.3|115.25
+WBKS|Sandakan|5.9|118.06
+WBKW|Tawau|4.31|118.12
+WBMU|Mulu|4.05|114.81
+WBSB|Bandar Seri Begawan|4.94|114.93
+WIBB|Pekanbaru|0.46|101.44
+WIBD|Dumai|1.61|101.43
+WICA|Kertajati|-6.65|108.17
+WICC|Bandung|-6.9|107.58
+WIDD|Batam|1.12|104.12
+WIDN|Tanjung Pinang-Bintan Island|0.92|104.53
+WIDO|Ranai-Natuna Besar Island|3.91|108.39
+WIEE|Padang|-0.79|100.28
+WIGG|Bengkulu|-3.86|102.34
+WIHH|Jakarta|-6.27|106.89
+WIII|Jakarta|-6.13|106.66
+WIKK|Pangkal Pinang|-2.16|106.14
+WILL|Bandar Lampung|-5.25|105.18
+WIMB|Gunungsitoli|1.17|97.71
+WIMM|Beringin|3.64|98.87
+WIMS|Sibolga|1.56|98.89
+WIMU|Kutacane|3.39|97.86
+WIOG|Nanga Pinoh-Borneo Island|-0.35|111.75
+WIOK|Ketapang|-1.82|109.96
+WIOO|Pontianak|-0.15|109.4
+WIOP|Putussibau-Borneo Island|0.83|112.94
+WIOS|Sintang|-0.05|111.46
+WIPP|Palembang|-2.9|104.7
+WIPQ|Talang Gudang-Sumatra Island|-3.29|103.88
+WITC|Kuala Pesisir|4.04|96.25
+WITK|Takengon|4.72|96.85
+WITT|Banda Aceh|5.53|95.42
+WMBT|Tioman Island|2.82|104.16
+WMKA|Alor Satar|6.19|100.4
+WMKC|Kota Baharu|6.17|102.29
+WMKD|Kuantan|3.78|103.21
+WMKI|Ipoh|4.57|101.09
+WMKJ|Johor Bahru|1.64|103.67
+WMKK|Kuala Lumpur|2.75|101.71
+WMKL|Langkawi|6.33|99.73
+WMKM|Malacca|2.27|102.25
+WMKN|Kuala Terengganu|5.38|103.1
+WMKP|Penang|5.3|100.28
+WMSA|Subang|3.13|101.55
+WPDB|Suai|-9.3|125.29
+WPDL|Dili|-8.55|125.52
+WPEC|Baucau|-8.49|126.4
+WPOC|Oecussi-Ambeno|-9.2|124.34
+WSSL|Seletar|1.42|103.87
+WSSS|Singapore|1.35|103.99
+XXXX|North Pole|90.0|0.0
+YABA|Albany|-34.94|117.81
+YARM|Armidale|-30.53|151.62
+YAYE|Yulara|-25.19|130.98
+YBAR|Barcaldine|-23.57|145.3
+YBAS|Alice Springs|-23.81|133.9
+YBBN|Brisbane|-27.38|153.12
+YBCG|Gold Coast|-28.17|153.51
+YBCK|Blackall|-24.43|145.43
+YBCS|Cairns|-16.88|145.75
+YBCV|Charleville|-26.41|146.26
+YBDV|Birdsville Airport|-25.9|139.35
+YBHI|Broken Hill|-32.0|141.47
+YBHM|Hamilton Island|-20.36|148.95
+YBIE|Bedourie|-24.35|139.46
+YBKE|Bourke Airport|-30.04|145.95
+YBMA|Mount Isa|-20.67|139.49
+YBMK|Mackay|-21.17|149.18
+YBNA|Ballina|-28.83|153.56
+YBOK|Oakey Army Aviation Centre|-27.41|151.74
+YBOU|Boulia Airport|-22.91|139.9
+YBPN|Proserpine|-20.49|148.55
+YBRK|Rockhampton|-23.38|150.48
+YBRM|Broome|-17.95|122.23
+YBSU|Maroochydore|-26.59|153.08
+YBTH|Bathurst|-33.41|149.65
+YBTL|Townsville|-19.25|146.77
+YBUD|Bundaberg|-24.91|152.32
+YBWP|Weipa|-12.68|141.92
+YBWW|Toowoomba|-27.56|151.79
+YCAR|Carnarvon|-24.88|113.67
+YCBA|Cobar Airport|-31.54|145.79
+YCBP|Coober Pedy|-29.04|134.72
+YCCY|Cloncurry|-20.67|140.5
+YCDU|Ceduna Airport|-32.13|133.71
+YCFS|Coffs Harbour|-30.32|153.12
+YCKN|Cooktown Airport|-15.44|145.18
+YCMU|Cunnamulla Airport|-28.03|145.62
+YCNM|Coonamble Airport|-30.98|148.38
+YCOE|Coen|-13.76|143.11
+YCOM|Cooma|-36.3|148.97
+YDPO|Devonport|-41.17|146.43
+YELD|Elcho Island|-12.02|135.57
+YEML|Emerald|-23.57|148.18
+YESP|Esperance|-33.68|121.82
+YFTZ|Fitzroy Crossing Airport|-18.18|125.56
+YGEL|Moonyoonooka|-28.8|114.71
+YGLA|Gladstone|-23.87|151.23
+YGTE|Groote Eylandt|-13.97|136.46
+YGTH|Griffith|-34.25|146.07
+YHBA|Hervey Bay|-25.32|152.88
+YHID|Horn|-10.59|142.29
+YHOT|Mount Hotham|-37.05|147.33
+YKII|King Island Airport|-39.88|143.88
+YKOW|Kowanyama|-15.49|141.75
+YKSC|Kingscote Airport|-35.71|137.52
+YLEO|Leonora|-28.88|121.32
+YLHR|Lockhart River|-12.79|143.3
+YLIS|Lismore|-28.83|153.26
+YLRD|Lightning Ridge Airport|-29.45|147.98
+YLRE|Longreach|-23.43|144.28
+YLST|Leinster Airport|-27.84|120.7
+YMAV|Geelong|-38.04|144.47
+YMAY|East Albury|-36.07|146.96
+YMEK|Meekatharra Airport|-26.61|118.55
+YMEN|Essendon Fields|-37.73|144.9
+YMER|Merimbula|-36.91|149.9
+YMGD|Maningrida|-12.06|134.23
+YMHB|Hobart|-42.84|147.51
+YMIA|Mildura|-34.23|142.09
+YMLT|Launceston|-41.54|147.21
+YMMB|Melbourne|-37.98|145.1
+YMML|Melbourne|-37.67|144.84
+YMOG|Mount Magnet Airport|-28.12|117.84
+YMOR|Moree|-29.5|149.85
+YMRB|Moranbah|-22.06|148.08
+YMRY|Moruya|-35.9|150.14
+YMTG|Mount Gambier|-37.74|140.78
+YNAR|Narrandera|-34.7|146.51
+YNBR|Narrabri|-30.32|149.83
+YNTN|Normanton|-17.68|141.07
+YNWN|Newman|-23.42|119.8
+YPAD|Adelaide|-34.95|138.53
+YPAG|Port Augusta Airport|-32.51|137.72
+YPBO|Paraburdoo|-23.17|117.75
+YPCC|West Island|-12.19|96.83
+YPDN|Darwin|-12.41|130.88
+YPGV|Nhulunbuy|-12.27|136.82
+YPKA|Karratha|-20.71|116.77
+YPKG|Broadwood|-30.79|121.46
+YPKS|Parkes|-33.13|148.24
+YPKU|Kununurra|-15.78|128.71
+YPLC|Port Lincoln|-34.61|135.88
+YPLM|Exmouth|-22.24|114.09
+YPMQ|Port Macquarie|-31.44|152.86
+YPOD|Portland Airport|-38.32|141.47
+YPPD|Port Hedland|-20.38|118.63
+YPPH|Perth|-31.94|115.97
+YPXM|Flying Fish Cove|-10.45|105.69
+YQLP|Quilpie Airport|-26.61|144.25
+YROM|Roma|-26.55|148.77
+YSCB|Canberra|-35.31|149.2
+YSDU|Dubbo|-32.22|148.57
+YSHK|Denham|-25.9|113.58
+YSNF|Burnt Pine|-29.04|167.94
+YSNK|Milikapiti|-11.42|130.65
+YSSY|Sydney|-33.95|151.18
+YSTW|Tamworth|-31.08|150.85
+YSWG|Forest Hill|-35.16|147.47
+YSWS|Sydney|-33.88|150.71
+YTGM|Thargomindah|-27.99|143.81
+YTNG|Biloela|-24.49|150.58
+YTNK|Tennant Creek|-19.63|134.18
+YWDH|Windorah|-25.41|142.67
+YWHA|Whyalla|-33.06|137.51
+YWLG|Walgett Airport|-30.03|148.13
+YWLM|Williamtown|-32.8|151.84
+YWLU|Wiluna Airport|-26.63|120.22
+YWTN|Winton Airport|-22.36|143.09
+YWYY|Burnie|-41.0|145.73
+ZBAA|Beijing|40.08|116.6
+ZBAD|Beijing|39.5|116.41
+ZBAL|Bayanhot|38.75|105.58
+ZBCD|Chengde|41.12|118.07
+ZBCF|Chifeng|42.16|118.84
+ZBDH|Qinhuangdao|39.67|119.06
+ZBDS|Ordos|39.49|109.86
+ZBDT|Datong|40.06|113.48
+ZBER|Erenhot|43.42|112.09
+ZBES|Arxan|47.31|119.91
+ZBHD|Handan|36.52|114.42
+ZBHH|Hohhot|40.48|111.57
+ZBHZ|Holingol|45.49|119.41
+ZBLA|Hailar|49.21|119.82
+ZBLF|Linfen|36.13|111.64
+ZBLL|Lüliang|37.68|111.14
+ZBMZ|Manzhouli|49.57|117.33
+ZBOW|Baotou|40.56|110.0
+ZBSG|Shuozhou|39.27|112.69
+ZBSJ|Shijiazhuang|38.28|114.7
+ZBTJ|Tianjin|39.12|117.35
+ZBTL|Tongliao|43.56|122.2
+ZBUC|Ulanqab|41.13|113.11
+ZBUH|Wuhai|39.79|106.8
+ZBXH|Xilinhot|43.92|115.96
+ZBYC|Yuncheng|35.12|111.03
+ZBYN|Taiyuan|37.75|112.63
+ZBYZ|Bayannur|40.93|107.74
+ZBZJ|Zhangjiakou|40.74|114.93
+ZBZL|Zhalantun|47.87|122.77
+ZGBH|Beihai|21.54|109.29
+ZGBS|Baise|23.72|106.96
+ZGCD|Changde|28.92|111.64
+ZGCJ|Huaihua|27.44|109.7
+ZGCZ|Chenzhou|25.75|112.85
+ZGDY|Zhangjiajie|29.1|110.44
+ZGFS|Foshan|23.08|113.07
+ZGGG|Guangzhou|23.39|113.3
+ZGHA|Changsha|28.19|113.22
+ZGHC|Hechi|24.8|107.71
+ZGHY|Hengyang|26.72|112.62
+ZGHZ|Huizhou|23.05|114.6
+ZGKL|Guilin|25.22|110.04
+ZGLG|Yongzhou|26.34|111.61
+ZGNN|Nanning|22.6|108.18
+ZGOW|Jieyang|23.55|116.5
+ZGSD|Zhuhai|22.01|113.38
+ZGSG|Shaoguan|24.98|113.42
+ZGSY|Shaoyang|26.81|110.64
+ZGSZ|Shenzhen|22.64|113.8
+ZGWZ|Tangbu|23.4|111.09
+ZGYL|Yulin|22.43|110.12
+ZGYY|Yueyang|29.31|113.28
+ZGZH|Liuzhou|24.21|109.39
+ZGZJ|Zhanjiang|21.48|110.59
+ZHCC|Zhengzhou|34.53|113.85
+ZHEC|Ezhou|30.34|115.04
+ZHES|Enshi|30.32|109.49
+ZHHH|Wuhan|30.77|114.21
+ZHJZ|Jingzhou|30.29|112.45
+ZHLY|Luoyang|34.74|112.39
+ZHSN|Shennongjia|31.63|110.34
+ZHSY|Shiyan|32.59|110.91
+ZHXF|Xiangyang|32.15|112.29
+ZHXY|Xinyang|32.54|114.08
+ZHYC|Yichang|30.55|111.48
+ZJHK|Haikou|19.93|110.46
+ZJQH|Qionghai|19.14|110.45
+ZJSY|Sanya|18.3|109.41
+ZKHM|Hoemun-ri|41.43|129.65
+ZKPY|Pyongyang|39.22|125.67
+ZKSD|Sŏndŏng-ni|39.75|127.47
+ZKWS|Wonsan|39.17|127.49
+ZLDH|Dunhuang|40.16|94.81
+ZLDL|Delingha|37.13|97.27
+ZLGL|Golog|34.42|100.3
+ZLGM|Golmud|36.4|94.79
+ZLGY|Guyuan|36.08|106.22
+ZLHX|Mengnai|38.2|90.84
+ZLHZ|Hanzhong|33.13|107.2
+ZLIC|Yinchuan|38.32|106.39
+ZLJC|Jinchang|38.54|102.35
+ZLJQ|Jiayuguan|39.86|98.34
+ZLLL|Lanzhou|36.52|103.62
+ZLLN|Longnan|33.79|105.79
+ZLQY|Qingyang|35.8|107.6
+ZLTS|Tianshui|34.56|105.86
+ZLXH|Gannan|34.82|102.62
+ZLXN|Haidong|36.53|102.04
+ZLXY|Xi'an|34.44|108.76
+ZLYA|Yan'an|36.48|109.46
+ZLYL|Yulin|38.36|109.59
+ZLYS|Yushu|32.84|97.04
+ZLZW|Zhongwei|37.57|105.15
+ZLZY|Zhangye|38.8|100.68
+ZMAH|Arvaikheer|46.25|102.8
+ZMAT|Altai|46.38|96.22
+ZMBH|Bayankhongor|46.16|100.7
+ZMBN|Bulgan|48.85|103.48
+ZMCD|Choibalsan Airport|48.14|114.65
+ZMCK|Ulaanbaatar|47.65|106.82
+ZMDZ|Dalanzadgad|43.61|104.37
+ZMKD|Khovd|47.95|91.63
+ZMMN|Mörön|49.66|100.1
+ZMUG|Ulaangom|50.07|91.94
+ZMUL|Ölgii|48.99|89.92
+ZPBS|Baoshan|25.05|99.17
+ZPCW|Lincang|23.28|99.37
+ZPDL|Dali|25.65|100.32
+ZPDQ|Diqing|27.79|99.68
+ZPJH|Jinghong|21.97|100.76
+ZPJM|Pu'er|22.42|99.78
+ZPLC|Lincang|23.74|100.03
+ZPLJ|Lijiang|26.68|100.24
+ZPMS|Dehong|24.4|98.53
+ZPNL|Ninglang|27.54|100.76
+ZPPP|Kunming|25.11|102.94
+ZPTC|Baoshan|24.94|98.49
+ZPZT|Zhaotong|27.21|103.69
+ZSAM|Xiamen|24.54|118.13
+ZSAQ|Anqing|30.58|117.05
+ZSBA|Bengbu|33.17|117.06
+ZSCG|Changzhou|31.92|119.78
+ZSCN|Nanchang|28.86|115.9
+ZSDY|Dongying|37.5|118.79
+ZSFY|Yingzhou|32.88|115.73
+ZSFZ|Fuzhou|25.93|119.67
+ZSGS|Ji'an|26.86|114.74
+ZSHC|Hangzhou|30.24|120.43
+ZSHZ|Heze|35.21|115.74
+ZSJD|Jingdezhen|29.34|117.18
+ZSJG|Jining|35.65|116.74
+ZSJN|Jinan|36.86|117.22
+ZSJU|Quzhou|28.97|118.9
+ZSJX|Xiuzhou|30.7|120.66
+ZSLG|Lianyungang|34.41|119.18
+ZSLO|Longyan|25.68|116.75
+ZSLQ|Taizhou|28.56|121.43
+ZSLY|Linyi|35.05|118.41
+ZSNB|Ningbo|29.83|121.46
+ZSNJ|Nanjing|31.74|118.87
+ZSNT|Nantong|32.07|120.98
+ZSOF|Hefei|31.99|116.98
+ZSPD|Shanghai|31.14|121.81
+ZSQD|Qingdao|36.36|120.09
+ZSQZ|Quanzhou|24.8|118.59
+ZSRZ|Rizhao|35.41|119.32
+ZSSH|Huai'an|33.79|119.13
+ZSSM|Sanming|26.43|117.83
+ZSSR|Shangrao|28.38|117.96
+ZSSS|Shanghai|31.2|121.33
+ZSTX|Huangshan|29.73|118.26
+ZSWA|Wuhu|31.1|118.67
+ZSWF|Weifang|36.65|119.12
+ZSWH|Weihai|37.19|122.23
+ZSWX|Wuxi|31.5|120.43
+ZSWY|Wuyishan|27.7|118.0
+ZSWZ|Wenzhou|27.91|120.85
+ZSXZ|Xuzhou|34.06|117.56
+ZSYA|Yangzhou|32.56|119.72
+ZSYC|Yichun|27.8|114.31
+ZSYN|Yancheng|33.43|120.21
+ZSYT|Yantai|37.66|120.98
+ZSYW|Yiwu|29.34|120.03
+ZSZS|Zhoushan|29.93|122.36
+ZUAL|Shiquanhe|32.1|80.05
+ZUAS|Anshun|26.26|105.87
+ZUBD|Bangda|30.55|97.11
+ZUBJ|Bijie|27.27|105.47
+ZUBZ|Bazhong|31.74|106.64
+ZUCK|Chongqing|29.71|106.65
+ZUDA|Dazhou|31.05|107.44
+ZUDC|Garzê|29.32|100.06
+ZUDR|Xigazê|28.6|86.8
+ZUGU|Guangyuan|32.39|105.69
+ZUGY|Guiyang|26.54|106.8
+ZUJZ|Ngawa|32.85|103.68
+ZUKD|Garzê|30.14|101.74
+ZUKJ|Kaili|26.97|107.99
+ZULA|Nanchong|31.5|106.03
+ZULS|Shannan|29.3|90.91
+ZULZ|Luzhou|29.03|105.47
+ZUMT|Zunyi|27.96|106.44
+ZUMY|Mianyang|31.43|104.74
+ZUNP|Liping|26.32|109.15
+ZUNZ|Nyingchi|29.3|94.34
+ZUPS|Liupanshui|26.61|104.98
+ZUQJ|Qianjiang|29.51|108.83
+ZURK|Xigazê|29.35|89.3
+ZUTF|Chengdu|30.31|104.44
+ZUTR|Tongren|27.88|109.31
+ZUUU|Chengdu|30.56|103.95
+ZUWL|Wulong|29.47|107.69
+ZUXC|Liangshan|27.99|102.18
+ZUYB|Yibin|28.86|104.53
+ZUYI|Xingyi|25.08|104.96
+ZUZH|Panzhihua|26.54|101.8
+ZUZY|Zunyi|27.81|107.25
+ZWAK|Aksu|41.26|80.29
+ZWAT|Altay|47.75|88.09
+ZWBL|Bole|44.9|82.3
+ZWCM|Qiemo|38.23|85.47
+ZWFY|Fuyun|46.8|89.51
+ZWHM|Hami|42.84|93.67
+ZWKL|Korla|41.61|86.14
+ZWKN|Burqin|48.22|87.0
+ZWLT|Luntai|41.59|84.28
+ZWNL|Xinyuan|43.43|83.38
+ZWRQ|Ruoqiang Town|38.97|88.01
+ZWSC|Shache|38.25|77.06
+ZWSH|Kashgar|39.54|76.02
+ZWTK|Tashikuergan|37.66|75.29
+ZWTL|Turpan|43.03|89.1
+ZWTN|Hotan|37.04|79.86
+ZWWW|Ürümqi|43.91|87.48
+ZWYN|Ili|43.96|81.33
+ZYAS|Anshan|41.11|122.85
+ZYBA|Baicheng|45.51|123.02
+ZYBS|Baishan|42.07|127.6
+ZYCC|Changchun|44.0|125.68
+ZYCY|Shuangta|41.54|120.43
+ZYDD|Dandong|40.03|124.29
+ZYDU|Heihe|48.44|126.13
+ZYFY|Fuyuan|48.2|134.36
+ZYHB|Harbin|45.62|126.25
+ZYHE|Heihe|50.17|127.31
+ZYJD|Jiagedaqi|50.37|124.12
+ZYJM|Jiamusi|46.84|130.46
+ZYJS|Jiansanjiang|47.11|132.66
+ZYJX|Jixi|45.29|131.19
+ZYJZ|Jinzhou|40.94|121.28
+ZYLD|Yichun|47.75|129.02
+ZYMD|Mudanjiang|44.53|129.57
+ZYMH|Mohe|52.92|122.42
+ZYQQ|Qiqihar|47.23|123.91
+ZYSQ|Qian Gorlos Mongol Autonomous County|44.93|124.55
+ZYTL|Dalian|38.97|121.54
+ZYTN|Tonghua|42.05|125.73
+ZYTX|Shenyang|41.64|123.48
+ZYYJ|Yanji|42.88|129.45
+ZYYK|Yingkou|40.54|122.36
+`;var Ln={UAE:"Emirates",QTR:"Qatari",ETD:"Etihad",SIA:"Singapore",SVA:"Saudia",OMA:"Oman Air",GFA:"Gulf Air",KAC:"Kuwaiti",THY:"Turkish",BAW:"Speedbird",VIR:"Virgin",DLH:"Lufthansa",CFG:"Condor",SWR:"Swiss",EDW:"Edelweiss",AUA:"Austrian",AFR:"Airfrans",KLM:"KLM",AFL:"Aeroflot",ITY:"Itarrow",NOS:"Moonflower",LOT:"Lot",FIN:"Finnair",SAS:"Scandinavian",IBE:"Iberia",EWG:"Eurowings",TUI:"Tuijet",BCS:"Eurotrans",ALK:"Srilankan",DQA:"Maldivian",AIC:"Airindia",IGO:"Ifly",VTI:"Vistara",SEJ:"Spicejet",AXB:"Express India",AKJ:"Akasa Air",GIA:"Indonesia",MAS:"Malaysian",AXM:"Red Cap",MXD:"Malindo Express",THA:"Thai",BKP:"Bangkok Air",AIQ:"Thai Asia",TGW:"Scooter",CPA:"Cathay",CES:"China Eastern",CSN:"China Southern",CCA:"Air China",CSC:"Si Chuan",CHH:"Hainan",HKE:"Hongkong Shuttle",KAL:"Koreanair",AAR:"Asiana",JAL:"Japanair",ANA:"All Nippon",HVN:"Vietnam Airlines",UBG:"Bangla Star",BBC:"Bangladesh",FDB:"Skydubai",ABY:"Arabia",ETH:"Ethiopian",KQA:"Kenya",RYR:"Ryanair",EZY:"Easy",WZZ:"Wizzair",DAL:"Delta",UAL:"United",AAL:"American",QFA:"Qantas",JST:"Jetstar",FDX:"Fedex",UPS:"UPS",GTI:"Giant",CLX:"Cargolux",NJE:"Fraction",VJT:"Vista",PIA:"Pakistan",MSR:"Egyptair",ELY:"Elal",AHY:"Azal",UZB:"Uzbek",KZR:"Astanaline",JZR:"Jazeera"};var Kn=new Map(mn.trim().split(`
+`).map(a=>{let[n,e,t,i]=a.split("|");return[n,{city:e,at:[Number(t),Number(i)]}]})),Cn=a=>Kn.get(a),ha=a=>Kn.get(a)?.city??a;function Va(a){let n=/^([A-Z]{3})(\d\w*)$/.exec(a),e=n&&Ln[n[1]];return e?`${e} ${n[2]}`:a}var ga=["DEL","GND","TWR","APP","CTR"];function Pn(a,n,e,t,i){let r=i?ga.slice(ga.indexOf(t)+1):ga.slice(0,ga.indexOf(t)).reverse().filter(d=>d!=="DEL");for(let d of r){let c=d==="CTR"?e:`${n}_`,l=a.find(M=>M.callsign.startsWith(c)&&M.callsign.endsWith(`_${d}`));if(l)return l}}var T=a=>document.getElementById(a);function S(a,n={},...e){let t=document.createElement(a);for(let[i,r]of Object.entries(n))r===void 0||r===!1&&!i.startsWith("aria-")||(i==="onclick"?t.addEventListener("click",r):i==="class"?t.className=String(r):t.setAttribute(i,r===!0&&!i.startsWith("aria-")?"":String(r)));return t.append(...e.filter(i=>i!==void 0&&i!==!1)),t}var V=(a,n,e={})=>S("button",{type:"button",onclick:n,...e},a);function j(a){let n=Math.max(0,Math.round(a/1e3));return`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`}var Te="https://data.vatsim.net/v3/vatsim-data.json",Be="https://metar.vatsim.net/";function Tn(a,n){return{callsign:a,rules:n.flight_rules??"",aircraft:n.aircraft_short??"",equipment:n.aircraft??"",departure:n.departure??"",arrival:n.arrival??"",level:n.altitude??"",route:n.route??"",remarks:n.remarks??""}}async function Bn(a){let n=await fetch(a,{signal:AbortSignal.timeout(12e3)});if(!n.ok)throw new Error(`HTTP ${n.status}`);return n}async function fn(a,n){let e=await(await Bn(Te)).json(),t=[],i=new Set,r=l=>!!l&&(l.departure===a||l.arrival===a);for(let l of e.pilots){i.add(l.transponder);let M=l.flight_plan?.assigned_transponder;M&&i.add(M),r(l.flight_plan)&&t.push({plan:Tn(l.callsign,l.flight_plan),position:{lat:l.latitude,lon:l.longitude,altitude:l.altitude,groundspeed:l.groundspeed,heading:l.heading},squawk:l.transponder,assignedSquawk:M&&M!=="0000"?M:void 0})}let d=new Set(t.map(l=>l.plan.callsign));for(let l of e.prefiles)r(l.flight_plan)&&!d.has(l.callsign)&&t.push({plan:Tn(l.callsign,l.flight_plan)});let c=[...e.controllers,...e.atis].filter(l=>n.some(M=>l.callsign.startsWith(M))).map(l=>({callsign:l.callsign,frequency:l.frequency,atisCode:l.atis_code??void 0}));return{updated:new Date(e.general.update_timestamp),flights:t,stations:c,usedSquawks:i}}async function Rn(a){return(await(await Bn(Be+a)).text()).trim()}var fe="http://www.w3.org/2000/svg",La=()=>({zoom:1,dx:0,dy:0});function Nn(a,n,e){let t=(r,d,c)=>{let l=n(),M=Math.min(12,Math.max(.5,l.zoom*r)),s=M/l.zoom;l.dx=d-(d-l.dx)*s,l.dy=c-(c-l.dy)*s,l.zoom=M,e()},i=r=>{let d=a.getBoundingClientRect();return[r.clientX-d.left-d.width/2,r.clientY-d.top-d.height/2]};return a.addEventListener("wheel",r=>{r.preventDefault(),t(r.deltaY<0?1.2:1/1.2,...i(r))},{passive:!1}),a.addEventListener("pointerdown",r=>{a.setPointerCapture(r.pointerId);let[d,c]=[r.clientX,r.clientY],l=s=>{let m=n();m.dx+=s.clientX-d,m.dy+=s.clientY-c,[d,c]=[s.clientX,s.clientY],e()},M=()=>{a.removeEventListener("pointermove",l),a.removeEventListener("pointerup",M),a.removeEventListener("pointercancel",M)};a.addEventListener("pointermove",l),a.addEventListener("pointerup",M),a.addEventListener("pointercancel",M)}),t}var ma=class{constructor(n,e,t,i){this.svg=n;this.centre=e;this.pxPerNm=t;this.view=i;let r=n.getBoundingClientRect();this.w=r.width||500,this.h=r.height||500}svg;centre;pxPerNm;view;w;h;parts=document.createDocumentFragment();get scale(){return this.pxPerNm*this.view.zoom}at=n=>{let[e,t]=F(this.centre,n);return[this.w/2+this.view.dx+e*this.scale,this.h/2+this.view.dy-t*this.scale]};add(n,e,t){let i=document.createElementNS(fe,n);for(let[r,d]of Object.entries(e))i.setAttribute(r,String(d));t!==void 0&&(i.textContent=t),this.parts.append(i)}points=n=>n.map(e=>this.at(e).map(t=>t.toFixed(1)).join()).join(" ");text(n,e,t="",i=0,r=4,d="middle"){let[c,l]=this.at(n);c>-80&&l>-20&&c<this.w+80&&l<this.h+20&&this.add("text",{x:c+i,y:l+r,class:t,"text-anchor":d},e)}aircraft(n,e,t=""){let[i,r]=this.at([n.position.lat,n.position.lon]);if(i<-20||r<-20||i>this.w+20||r>this.h+20)return;let d=e?"ac sel":"ac";this.add("path",{d:"M0,-9 L6,8 L0,4 L-6,8Z",class:d,transform:`translate(${i} ${r}) rotate(${n.position.heading})`}),this.add("text",{x:i+11,y:r+1,class:d},n.plan.callsign),t&&this.add("text",{x:i+11,y:r+14,class:"acsub"},t)}finish(){this.svg.setAttribute("viewBox",`0 0 ${this.w} ${this.h}`),this.svg.replaceChildren(this.parts)}};function En(a,{airport:n,procedures:e,traffic:t,chosen:i,selected:r,view:d}){let c=x(n),l=a.getBoundingClientRect(),M=new ma(a,c,Math.min(l.width||500,(l.height||500)-60)/2/165,d),[s,m]=M.at(c);for(let p of[25,50,100,150])M.add("circle",{cx:s,cy:m,r:p*M.scale,class:"ring"}),M.add("text",{x:s-p*M.scale*.94,y:m+p*M.scale*.34+12,class:"faint"},`${p} NM`);let u=new Set;for(let p of[...e].sort((A,o)=>+(A===i)-+(o===i))){let A=p===i?" on":"",o;if(p.path.length){let K=p.path.map(H=>n.waypoints[H]),P=p.path.at(-1)===p.fix;M.add("polyline",{points:M.points(P?[c,...K]:K),class:`path${A}`}),o=P?K.at(-1):K[0];let N=M.at(o);if(A)for(let[H,qa]of p.path.entries()){let Na=M.at(K[H]);qa===p.fix||Math.hypot(Na[0]-N[0],(Na[1]-N[1])*3)<50||(M.text(K[H],qa,"faint",7,-5,"start"),N=Na)}}else{if(!A)continue;let K=(p.radial+n.magVar)*Math.PI/180;o=[c[0]+Math.cos(K),c[1]+Math.sin(K)],M.add("polyline",{points:M.points([c,o]),class:"path on"})}let[g,L]=M.at(o);if(M.add("circle",{cx:g,cy:L,r:A?5:3,class:`fix${A}`}),!u.has(p.fix)||A){let K=g>M.w-70||g<s-2;M.text(o,A?p.name:p.fix,A.trim(),K?-8:8,L>m?14:-6,K?"end":"start"),u.add(p.fix)}}M.add("circle",{cx:s,cy:m,r:4,class:"fix on"});for(let p of t)M.aircraft(p,p.plan.callsign===r,`${Math.round(p.position.altitude/100).toString().padStart(3,"0")} ${p.position.groundspeed}`);M.finish()}function yn(a,{airport:n,layout:e,sector:t,traffic:i,runway:r,busy:d,free:c,route:l,selected:M,view:s}){let m=a.getBoundingClientRect(),u=new ma(a,[4.1857,73.5305],Math.min((m.height||500)/.92,(m.width||500)/.52),s),p=u.scale/1852,A=o=>o.map(g=>e.nodes[g]);if(t?.polygons.length){for(let o of t.polygons)u.add("polygon",{points:u.points(o.points),fill:o.colour});for(let o of t.lines){let[g,L]=u.at(o.a),[K,P]=u.at(o.b);u.add("line",{x1:g,y1:L,x2:K,y2:P,stroke:o.colour,"stroke-width":1})}}else{for(let o of e.aprons)u.add("polygon",{points:u.points(o.ring),class:"apron"});for(let o of e.buildings)u.add("polygon",{points:u.points(o.ring),class:"building"});for(let o of e.taxiways)u.add("polyline",{points:u.points(A(o.path)),class:"twy","stroke-width":Math.max(3,26*p)});u.add("polyline",{points:u.points([e.runway.south,e.runway.north]),class:"rwy","stroke-width":Math.max(5,60*p)});for(let o of e.taxiways)u.add("polyline",{points:u.points(A(o.path)),class:"twyline"});for(let o of e.buildings){let g=Math.min(...o.ring.map(L=>L[1]));u.text([o.ring.reduce((L,K)=>L+K[0],0)/o.ring.length,g],o.name,"faint",-6,4,"end")}for(let o of e.aprons){let g=[0,1].map(L=>o.ring.reduce((K,P)=>K+P[L],0)/o.ring.length);o.name!=="Main Apron"&&u.text(g,o.name,"faint")}}l&&u.add("polyline",{points:u.points(l.points),class:"taxiroute"});for(let o of n.runways)u.text(o.id==="36"?e.runway.south:e.runway.north,o.id,o.id===r?"on":"",0,o.id==="36"?18:-8);for(let o of e.taxiways){if(!/^([A-G]|[BD]\d)$/.test(o.name))continue;let g=A(o.path),L=o.name==="C"?[[g[3],g[4]],[g[10],g[11]],[g[13],g[14]]]:o.name==="A"?[[g[2],g[3]]]:[[g[0],g[1]]];for(let[K,P]of L)u.text([(K[0]+P[0])/2,(K[1]+P[1])/2],o.name,"twylabel")}for(let o of n.stands){let g=/\d[LR]$/.test(o.id)&&!o.id.startsWith("F1"),L=d.some(H=>ea(H,o.id));if(g&&!d.includes(o.id)&&s.zoom<2.2)continue;let[K,P]=u.at([o.lat,o.lon]),N=o.apron==="East";u.add("rect",{x:K-5,y:P-4,width:10,height:8,rx:1.5,class:`stand ${L?"busy":c.includes(o.id)?"free":""}`}),u.add("text",{x:K+(N?9:-9),y:P+4,"text-anchor":N?"start":"end"},o.id)}for(let o of i)u.aircraft(o,o.plan.callsign===M,o.position.groundspeed>2?`${o.position.groundspeed} kt`:"");u.finish()}function Ia(){let a=(n,e,t,i,r,d,c={})=>({plan:{callsign:n,rules:c.rules??"I",aircraft:e,departure:c.departure??"VRMM",arrival:t,level:i,route:r,equipment:c.equipment??`${e}/${/^(B77|A33|A35)/.test(e)?"H":"M"}-SDE2E3FGHIRWXY/LB1`,remarks:c.remarks??"PBN/A1B1C1D1L1O1S2"},position:d?{lat:d[0],lon:d[1],altitude:c.altitude??7,groundspeed:c.groundspeed??0,heading:c.heading??270}:void 0,squawk:d?"2000":void 0});return[a("TST101","B77W","OMDB","36000","ELBET1A L894 KITAL N629 TARDI",[4.18448,73.5277]),a("TST202","A333","WSSS","36000","TENIV P756 RUXER",[4.18375,73.5277]),a("TST303","A20N","VOBL","35000","NASIM1A R457 VEDAS",[4.18948,73.528]),a("TST404","B738","VCBI","33000","HOKEY1B M512 KAT",[4.18985,73.528]),a("TST505","AT76","VRMG","16000","ATISA R329 GAN",null,{remarks:""}),a("TST606","A359","VRMM","38000","KITAL L894 ELBET ELBET1A",[5.2,72.8],{departure:"OTHH",altitude:14200,groundspeed:330,heading:140}),a("TST808","A388","VRMM","38000","KITAL L894 ELBET ELBET1A",[4.055,73.531],{departure:"OMDB",equipment:"A388/J-SDE2FGIRWY/LB1",altitude:2600,groundspeed:145,heading:0}),a("TST909","DHC6","VRMV","2000","VFR",[4.1904,73.5282],{rules:"V",equipment:"DHC6/L-SDY/S"}),a("TST707","A321","VRMM","34000","GUNIP N571 ATSON",[4.6,74.4],{departure:"VTBS",altitude:9100,groundspeed:260,heading:245})]}var wn=/([NSEW])(\d{3})\.(\d{2})\.(\d{2}\.\d{3})/g;function ta(a){let n=[...a.matchAll(wn)].map(t=>(Number(t[2])+Number(t[3])/60+Number(t[4])/3600)*(/[SW]/.test(t[1])?-1:1)),e=[];for(let t=0;t+1<n.length;t+=2)e.push([n[t],n[t+1]]);return e}function Re(a){return`#${[a&255,a>>8&255,a>>16&255].map(n=>n.toString(16).padStart(2,"0")).join("")}`}var Dn=([a,n])=>`${a.toFixed(3)},${n.toFixed(3)}`;function Gn(a,n,e,t){let i=new Map,r=new Map,d=new Set,c={},l={name:"",polygons:[],lines:[],labels:[],airways:{},fixes:[]},M=o=>!!o&&y(t,o)<4,s="",m="",u,p=[];for(let o of a.split(/\r?\n/)){let g=o.replace(/;.*$/,"");if(!g.trim())continue;let L=/^#define\s+(\S+)\s+(\d+)/.exec(g);if(L){i.set(L[1],Re(Number(L[2])));continue}let K=/^\[(.+)\]/.exec(g);if(K){s=K[1],m="";continue}if(s==="INFO"){l.name||=g.trim();continue}if(s==="FIXES"||s==="VOR"||s==="NDB"){let P=g.trim().split(/\s+/)[0],[N]=ta(g);N&&(r.set(Dn(N),P),d.add(P))}else if(s.endsWith("AIRWAY"))p.push(g);else if(s==="GEO"){let[P,N]=ta(g),H=g.slice(0,g.search(wn)).trim();H&&(m=H),P&&N&&m.startsWith(e)&&/ground/i.test(m)&&M(P)&&l.lines.push({colour:i.get(g.trim().split(/\s+/).pop())??"#888888",a:P,b:N})}else if(s==="REGIONS"){if(g.startsWith("REGIONNAME")){m=g.slice(10).trim(),u=void 0;continue}let[P]=ta(g);if(!P)continue;/^\s/.test(g)||(u={colour:i.get(g.trim().split(/\s+/)[0])??"#444444",points:[]},m.startsWith(e)&&M(P)&&l.polygons.push(u)),u?.points.push(P)}}for(let o of p){let g=o.trim().split(/\s+/)[0],L=c[g]??=new Set;for(let K of ta(o)){let P=r.get(Dn(K));P&&L.add(P)}}let A=!1;for(let o of n.split(/\r?\n/)){if(o.startsWith("[")){A=o.startsWith("[FREETEXT]");continue}if(!A)continue;let[g,L,K,P]=o.split(":"),[N]=ta(`${g} ${L}`);N&&P&&K?.startsWith(e)&&l.labels.push({text:P.trim(),at:N})}return l.airways=Object.fromEntries(Object.entries(c).map(([o,g])=>[o,[...g]])),l.fixes=[...d],l}function On(a,n){let e=a.toUpperCase().split(/\s+/).map(d=>d.split("/")[0]).filter(Boolean),t=new Set(n.fixes),i=[],r=0;for(let d=1;d<e.length;d++){let c=e[d],l=Q.test(c)?n.airways[c]:void 0;if(!l?.length)continue;let M=[e[d-1],e[d+1]].map(s=>s?.replace(/^([A-Z]{3,5})\d[A-Z]$/,"$1"));for(let s of M)!s||!t.has(s)||Q.test(s)||(r++,l.includes(s)||i.push({severity:"warning",title:`${s} is not on ${c}`,detail:"According to your sector file. Check the route with the pilot."}))}return!i.length&&r&&i.push({severity:"ok",title:"Airways are valid",detail:"Checked as far as your sector file covers."}),i}function J(a){let{equipment:n,aircraft:e}=a.plan;return/^A38\w$/.test(e)?"J":/^\w+\/([JHML])\b/.exec(n.toUpperCase())?.[1]??"M"}var Ne={JH:2,JM:3,JL:3,HM:2,HL:2,ML:2},Ee={JH:6,JM:7,JL:8,HH:4,HM:5,HL:6,ML:5};function Vn(a,n,e,t){let i=Ne[a.wake+n]??0,d=(e===void 0||a.track===void 0?0:Math.abs((e-a.track+540)%360-180))>=45?{minutes:1,reason:"diverging routes"}:{minutes:t,reason:"similar route"};return i>=d.minutes?{minutes:i,reason:`wake, ${a.wake} then ${n}`}:d}function In(a,n,e){return Math.max(e,Ee[a+n]??0)}function ka(a,n,e,t){let i=a.runways.find(s=>s.id===e),r=[i.lat,i.lon],d=[...(t?.path??[]).map(s=>a.waypoints[s]),r];if(d.length===1)return y(n,r);let c=0,l=1/0;for(let s=0;s<d.length-1;s++){let[m,u]=F(d[s],d[s+1]),[p,A]=F(d[s],n),o=(p*m+A*u)/(m*m+u*u),g=Math.min(1,Math.max(0,o)),L=Math.hypot(p-g*m,A-g*u);L<l&&(l=L,c=s===0&&o<=0?0:s+1)}let M=y(n,d[c]);for(let s=c;s<d.length-1;s++)M+=y(d[s],d[s+1]);return M}function Fa(a,n){let e=Math.max(0,a-40),t=Math.max(0,Math.min(a,40)-10),i=Math.min(a,10);return(e/Math.max(n,200)+t/Math.min(Math.max(n,180),230)+i/Math.min(Math.max(n,110),150))*60}function kn(a,n){return Math.round((a-n*318)/100)*100}var bn=["DEL","GND","TWR","APP"],Hn="atc-desk",ba="atc-desk-sector",ye={position:"GND",runway:"36",initialClimb:"",routeMinutes:2,arrivalNm:5,sound:!1,memos:{},departures:[]};function Yn(a){try{return JSON.parse(localStorage.getItem(a)??"null")??void 0}catch{return}}function Un(a,n){try{return localStorage.setItem(a,JSON.stringify(n)),!0}catch{return!1}}var h={...ye,...Yn(Hn)},w=()=>Un(Hn,h),E=a=>h.memos[a]??={},I=a=>h.memos[a]??{},vn=()=>Yn(ba),Wn=a=>Un(ba,a),Zn=()=>{try{localStorage.removeItem(ba)}catch{}},Fn=3*36e5;function xn(a,n){for(let e of a)E(e).lastSeen=n;for(let[e,t]of Object.entries(h.memos))n-(t.lastSeen??n)>Fn&&delete h.memos[e];h.departures=h.departures.filter(e=>n-e.at<Fn)}var Ka=["Waiting","Cleared","Pushback","Taxi","Holding","Lined up","Departed"];var C=Xa,X=_a,Ja=x(C),k,Pa=!1,ra="",v,_=[],W=vn(),D,Z=[],oa=new Set,Ha=new Set,q=h.position==="APP"?"Procedures":"Airfield",Ta={Airfield:La(),Procedures:La()},ua=()=>[..._,...v??k?.flights??[]],b=()=>ua().map(a=>({...a,plan:ln(a.plan,I(a.plan.callsign).amendment)})),$n=a=>_.some(n=>n.plan.callsign===a.plan.callsign),za=a=>[a.position.lat,a.position.lon],ia=a=>a.position?y(Ja,za(a)):1/0,R=a=>!!a.position&&ia(a)<3&&a.position.groundspeed<50&&a.position.altitude<300,f=a=>a.plan.departure===C.icao,aa=a=>{let n=I(a.plan.callsign).stand;return n&&C.stands.find(e=>e.id===n)||(R(a)?cn(C,a):void 0)},Qn=a=>f(a)&&!["Waiting","Cleared","Pushback"].includes(O(a))?void 0:U(a),U=a=>I(a.plan.callsign).stand||aa(a)?.id,O=a=>f(a)&&a.position&&!R(a)?"Departed":I(a.plan.callsign).stage??"Waiting",sa=a=>I(a.plan.callsign).since?.[O(a)];function la(a){let n=sn(C,a.plan,h.runway);if(!W||a.plan.rules.startsWith("V"))return n;let e=[...n.checks,...On(a.plan.route,W)],t={error:0,warning:1,ok:2};return e.sort((i,r)=>t[i.severity]-t[r.severity]),{...n,checks:e,worst:e[0]?.severity??"ok"}}function $a(a){let n=a.plan.route.toUpperCase().split(/\s+/).map(i=>i.split("/")[0]),e=C.stars.filter(i=>i.runway===h.runway),t=e.find(i=>n.includes(i.name.replace(" ","")));if(t)return t;for(let i of n.map(r=>r.replace(/\d[A-Z]$/,"")).reverse()){let r=e.find(d=>d.fix===i);if(r)return r}}function jn(){return b().filter(a=>!f(a)&&a.position&&!R(a)&&a.position.groundspeed>=50).map(a=>{let n=ka(C,za(a),h.runway,$a(a));return{flight:a,miles:n,minutes:Fa(n,a.position.groundspeed)}}).sort((a,n)=>a.minutes-n.minutes)}function qn(a){if(a.assignedSquawk)return{code:a.assignedSquawk,source:"Assigned on VATSIM"};let n=I(a.plan.callsign).squawk;if(n)return{code:n,source:"Set here"};let e=new Set(k?.usedSquawks);for(let t of Object.values(h.memos))t.squawk&&e.add(t.squawk);return{code:un(C.squawks[on(a.plan)?"domestic":"intlDeparture"],e),source:"Suggested"}}var $=a=>ca(a.plan.aircraft)?"turboprop":"jet",Xn=a=>{let n=I(a.plan.callsign).hold;return n&&C.tora[h.runway][n]?n:C.defaultHold[h.runway][$(a)]};function _n(a){let n=la(a).sid?.fix;return n?da(C,n):void 0}function ae(a,n){let{callsign:e}=a.plan;h.departures.some(t=>t.callsign===e&&n-t.at<30*6e4)||h.departures.push({callsign:e,at:n,wake:J(a),track:_n(a)})}function Jn(a,n){let{callsign:e}=a.plan,t=E(e),i=Date.now();n==="Cleared"&&(t.clearedRunway=h.runway,t.readback=[]),n==="Waiting"&&(delete t.clearedRunway,delete t.readback),n!=="Waiting"&&!t.squawk&&(t.squawk=qn(a).code),n!=="Waiting"&&(t.stand??=aa(a)?.id),n==="Departed"?ae(a,i):h.departures=h.departures.filter(r=>r.callsign!==e),t.stage=n,t.since={...t.since,[n]:i},w(),B()}function ne(a){let n=h.departures.filter(t=>t.callsign!==a.plan.callsign).sort((t,i)=>i.at-t.at)[0];if(!n)return;let e=Vn(n,J(a),_n(a),h.routeMinutes);return{ms:n.at+e.minutes*6e4-Date.now(),text:`${e.minutes} min behind ${n.callsign}: ${e.reason}`}}var De=()=>({airport:C,layout:X,runway:h.runway,flights:b(),memos:h.memos,stage:O,onGround:R,standOf:aa});function Qa(a){let n=Date.now(),e=b();xn(e.map(i=>i.plan.callsign),n);for(let i of e){let r=E(i.plan.callsign);f(i)&&R(i)&&((r.since??={}).Waiting??=n);let d=a.find(c=>c.plan.callsign===i.plan.callsign);d&&f(i)&&R(d)&&i.position&&!R(i)&&(ae(i,n),r.stage="Departed")}a.length&&Z.push(...hn(a,ua(),C,O).map(i=>({...i,at:n})));let t=new Set(e.filter(i=>O(i)==="Waiting").map(i=>i.plan.callsign));Z=Z.filter(i=>n-i.at<15*6e4&&(!i.key.startsWith("new:")||t.has(i.callsign))),w()}function we(){let a=gn(De()),n=new Set(a.map(t=>t.key));for(let t of oa)!n.has(t)&&!Z.some(i=>i.key===t)&&oa.delete(t);return[...a,...Z].filter(t=>!oa.has(t.key)).sort((t,i)=>+(i.severity==="error")-+(t.severity==="error"))}function Ge(a){let n=a.filter(e=>!Ha.has(e.key));Ha.clear();for(let e of a)Ha.add(e.key);if(!(!n.length||!h.sound))try{let e=new AudioContext,t=e.createOscillator(),i=e.createGain();t.frequency.value=n.some(r=>r.severity==="error")?880:587,i.gain.setValueAtTime(.12,e.currentTime),i.gain.exponentialRampToValueAtTime(.001,e.currentTime+.35),t.connect(i).connect(e.destination),t.start(),t.stop(e.currentTime+.35),t.onended=()=>{e.close()}}catch{}}function Oe(){let a=we();Ge(a),T("alerts").replaceChildren(...a.map(n=>S("div",{class:`alert ${n.severity}`},S("button",{type:"button",class:"go",onclick:()=>{n.callsign&&ja(n.callsign)}},n.callsign&&S("b",{},`${n.callsign} `),n.text),V("Dismiss",()=>{oa.add(n.key),B()},{"aria-label":`Dismiss alert: ${n.callsign??""} ${n.text}`}))))}var ee={ok:"OK",warning:"Check",error:"Fix plan"},te={ok:"✓",warning:"!",error:"✕"};function ja(a){D=a,B()}function Ca(a,n={}){let{plan:e}=a,t=f(a),i=I(e.callsign),r=O(a),d=t&&r!=="Departed"?la(a).worst:void 0,c=Da(e.level),l=sa(a),M=t?`to ${e.arrival||"?"}`:`from ${e.departure||"?"}`,s=[`${e.aircraft||"Type?"}/${J(a)} ${M}`,t&&c?c*100<=C.transitionAltitude?`${c*100} ft`:`FL${c}`:"",t&&!e.rules.startsWith("V")?la(a).sid?.name:e.rules.startsWith("V")?"VFR":""].filter(Boolean).join(", "),m=n.mark??(d?S("span",{class:`end mark ${d}`},`${te[d]} ${ee[d]}`):S("span",{})),u=n.right??[U(a)?`Stand ${U(a)}`:"",l&&r!=="Departed"?j(Date.now()-l):""].filter(Boolean).join("  ");return S("button",{type:"button",class:"strip","aria-current":e.callsign===D,"data-callsign":e.callsign,onclick:()=>ja(e.callsign)},S("b",{},n.order?S("i",{},`${n.order} `):void 0,e.callsign),m,S("span",{class:"sub"},s),S("span",{class:"sub end","data-since":n.right===void 0&&l&&r!=="Departed"?l:void 0,"data-prefix":U(a)?`Stand ${U(a)}  `:""},u),i.note?S("span",{class:"sub note2"},i.note):void 0)}function Ve(a){let n=[];return a.forEach((e,t)=>{let i=a[t-1];if(i){let c=In(J(i.flight),J(e.flight),h.arrivalNm),l=e.miles-i.miles,M=l<c&&e.miles<80;n.push(S("div",{class:`gap ${M?"warning":""}`},`${l.toFixed(0)} NM behind${M?`, needs ${c}`:""}`))}let r=`${Math.round(e.miles)} NM, ${Math.round(e.minutes)} min`,d=e.flight.position;n.push(Ca(e.flight,{order:t+1,right:r,mark:S("span",{class:"end sub mono"},`${Math.round(d.altitude/100).toString().padStart(3,"0")} ${d.groundspeed}`)}))}),n}function Ie(){let a=b(),n=a.filter(s=>f(s)&&O(s)!=="Departed"),e=n.filter(s=>s.position||$n(s)),t=(...s)=>e.filter(m=>s.includes(O(m))).sort((m,u)=>(sa(m)??1/0)-(sa(u)??1/0)),i=(s,...m)=>({name:s,rows:t(...m).map((u,p)=>Ca(u,{order:p+1}))}),r=(s,m)=>({name:s,rows:m.map(u=>Ca(u))}),d=a.filter(s=>!f(s)&&R(s)),c=jn(),l=s=>Ve(c.filter(m=>m.miles<=s)),M=a.filter(s=>f(s)&&O(s)==="Departed"&&ia(s)<=150).sort((s,m)=>ia(s)-ia(m));switch(h.position){case"DEL":return[i("Waiting for clearance","Waiting"),i("Cleared","Cleared"),r("Moving",t("Pushback","Taxi","Holding","Lined up")),r("Filed, not connected",n.filter(s=>!e.includes(s)))];case"GND":return[i("Waiting for clearance","Waiting"),i("Cleared, waiting to push","Cleared"),i("Pushback","Pushback"),i("Taxi","Taxi"),r("At the runway",t("Holding","Lined up")),r("Landed",d),{name:"Inbound within 100 NM",rows:l(100)}];case"TWR":return[i("Lined up","Lined up"),i("Holding","Holding"),i("Taxi","Taxi"),r("Pushback",t("Pushback")),{name:"Inbound within 40 NM",rows:l(40)},r("Landed",d),r("Departed",M.filter(s=>ia(s)<40))];case"APP":return[{name:"Arrival sequence",rows:l(400)},r("Departed",M),r("At the runway",t("Holding","Lined up")),{name:"Inbound, further away",rows:c.filter(s=>s.miles>400).map(s=>Ca(s.flight,{right:`${Math.round(s.miles)} NM`}))},r("Not departed yet",a.filter(s=>!f(s)&&s.position&&!R(s)&&s.position.groundspeed<50))]}}function ke(){let a=b().filter(i=>Aa(X,i)),n=jn()[0],e=b().filter(i=>f(i)&&["Lined up","Holding"].includes(O(i))&&R(i)).sort((i,r)=>+(O(r)==="Lined up")-+(O(i)==="Lined up")||(sa(i)??0)-(sa(r)??0))[0],t=e&&ne(e);return S("div",{class:"runway"},S("div",{},S("strong",{},`Runway ${h.runway}`),S("span",{class:`mark ${a.length?"warning":"ok"}`},a.length?` In use: ${a.map(i=>i.plan.callsign).join(", ")}`:" Clear")),S("div",{class:"sub"},n&&n.miles<100?`Next arrival ${n.flight.plan.callsign} in ${Math.round(n.minutes)} min`:"No arrival within 100 NM"),e&&S("div",{},`${e.plan.callsign}: `,t&&t.ms>0?S("strong",{class:"mark warning","data-until":Date.now()+t.ms},j(t.ms)):S("strong",{class:"mark ok"},"Spacing met"),t&&S("span",{class:"sub"},` ${t.text}`)))}function Fe(){let a=Ie().filter(e=>e.rows.length),n=[];h.position==="TWR"&&n.push(ke());for(let e of a)n.push(S("h3",{class:"group"},e.name),...e.rows);a.length||n.push(S("p",{class:"empty"},k||v?`No ${C.icao} traffic for ${h.position} right now.`:Pa?"Could not load VATSIM traffic. Retrying.":"Loading VATSIM traffic…")),T("strips").replaceChildren(...n),T("listTitle").textContent=v?"Practice flights":"Live flights"}function G(a,n,e){return S("div",{},S("dt",{},a),S("dd",{},n,e&&S("small",{},e)))}function Ba(a,n,e,t,i=8){let r=S("input",{"aria-label":a,value:n,placeholder:e,maxlength:i});return r.addEventListener("change",()=>{t(r.value.trim()),w(),r.blur(),B()}),r.addEventListener("keydown",d=>{d.key==="Enter"&&r.blur()}),r}function zn(a,n,e,t){let i=S("select",{"aria-label":a},...n.map(([r,d])=>S("option",{value:r,selected:r===e},d)));return i.addEventListener("change",()=>{t(i.value),w(),i.blur(),B()}),i}var be=a=>S("div",{class:`check ${a.severity}`},S("span",{class:"icon","aria-label":ee[a.severity]},te[a.severity]),S("div",{},S("strong",{},a.title),S("p",{},a.detail)));function He(a,n,e){let t=Va(a.plan.callsign),i=ha(a.plan.arrival)||"[destination]",r=`squawk ${e??"[none free]"}`;return a.plan.rules.startsWith("V")?`${t}, cleared VFR to ${i}, runway ${h.runway}, ${r}.`:`${t}, cleared to ${i} via ${n.sid?`${n.sid.name} departure`:"[SID]"}, flight planned route, runway ${h.runway}, climb initially ${h.initialClimb||"[set initial climb]"}, ${r}.`}function Ye(a){let n=Cn(a.plan.arrival);if(!a.plan.rules.startsWith("V")||!n||a.plan.arrival===C.icao)return;let e=Math.round(Ea(Ja,n.at)-C.magVar+360)%360,t=C.vfrSectors.find(([i,r])=>i<r?e>=Number(i)&&e<Number(r):e>=Number(i)||e<Number(r));return`Track ${String(e).padStart(3,"0")}°. Public transport below 3000 ft: ${e<180?"whole thousands":"thousands plus 500 ft"}. Sector frequency ${t?.[2]??"not listed"}.`}function ie(a){let n=Pn(v?[]:k?.stations??[],C.icao,"VRMF_",h.position,f(a));return n?`${n.callsign} ${n.frequency}`:f(a)?"UNICOM 122.800":h.position==="GND"?"Ends with you":"No one below you online"}function Ue(a){let{callsign:n,aircraft:e}=a.plan,t=I(n),i=la(a),r=qn(a),d=aa(a),c=O(a),l=Xn(a),M=d&&pa(X,d,l),s=He(a,i,r.code),m=V("Copy clearance",()=>{navigator.clipboard.writeText(s).then(()=>{m.textContent="Copied"},()=>{m.textContent="Copy failed"})}),u=Ka[Ka.indexOf(c)+1],p=!!a.position&&!R(a),A=["Holding","Lined up"].includes(c)?ne(a):void 0,o=["SID","Runway","Squawk","Initial climb","QNH and ATIS"],g=Ye(a);return[p?void 0:S("div",{class:"steps"},u&&V(u==="Departed"?"Mark airborne":`Mark ${u.toLowerCase()}`,()=>Jn(a,u),{class:"primary",id:"nextStep"}),zn("Stage",Ka.map(L=>[L,L]),c,L=>Jn(a,L)),t.clearedRunway&&t.clearedRunway!==h.runway&&V(`Recleared for ${h.runway}`,()=>{E(n).clearedRunway=h.runway,w(),B()})),A&&S("p",{},A.ms>0?S("strong",{class:"mark warning","data-until":Date.now()+A.ms},j(A.ms)):S("strong",{class:"mark ok"},"Spacing met"),` ${A.text}`),...i.checks.map(be),g?S("p",{class:"note"},g):void 0,S("dl",{class:"facts"},G("SID",i.sid?.name??(a.plan.rules.startsWith("V")?"VFR":"None"),i.sid?.type==="VOR"?"Conventional":void 0),G("Squawk",r.code??"None free",a.squawk&&a.squawk!==r.code?`${r.source}. Now ${a.squawk}`:r.source),G("Initial climb",Ba("Initial climb",h.initialClimb,"Not set",L=>{h.initialClimb=L}),"Used for every clearance"),G("Stand",Ba("Stand",U(a)??"","?",L=>{E(n).stand=L.toUpperCase()||void 0}),t.stand?"Set":d?"Estimated":"Not detected"),G("Holding point",zn("Holding point",Object.entries(C.tora[h.runway]).map(([L,K])=>[L,`${L}  ${K} m`]),l,L=>{E(n).hold=L}),`AIP for ${$(a)}: ${C.holdingPoints[h.runway][$(a)]}`),G("Hand off to",ie(a))),d&&["Waiting","Cleared","Pushback","Taxi"].includes(c)&&!p?S("p",{},"Taxi: ",S("strong",{class:"mono"},M?M.names.join(", "):d.apron==="East"?`E, across or onto runway ${h.runway}`:"No route found"),S("span",{class:"note"},` to ${l}, shortest route`)):void 0,p?void 0:S("h3",{},"Clearance"),...p?[]:i.worst==="error"?[S("p",{class:"note"},"Fix the plan first. The clearance text appears once the red items are resolved.")]:[S("div",{class:"clearance"},s),S("div",{class:"actions"},m)],c==="Cleared"?S("fieldset",{class:"readback"},S("legend",{},"Read back correctly"),...o.map(L=>{let K=S("input",{type:"checkbox",checked:(t.readback??[]).includes(L)});return K.addEventListener("change",()=>{let P=new Set(E(n).readback);K.checked?P.add(L):P.delete(L),E(n).readback=[...P],w()}),S("label",{},K,` ${L}`)})):void 0,...p?[]:(C.notes[h.runway]??[]).map(L=>S("p",{class:"note"},L)),e?void 0:S("p",{class:"note"},"Aircraft type is missing, so stand and wake are assumed.")]}function ve(a){let n=a.plan.aircraft,{callsign:e}=a.plan,t=$a(a),i=R(a),r=!!a.position&&a.position.groundspeed>=50,d=a.position?ka(C,za(a),h.runway,t):void 0,c=b().filter(p=>p.plan.callsign!==e&&(R(p)||!f(p)&&I(p.plan.callsign).stand)).map(Qn).filter(p=>!!p),l=wa(C,n,c),M=aa(a),s=C.defaultExit[h.runway][$(a)],m=M&&pa(X,M,s),u=r&&d!==void 0&&d<60?kn(a.position.altitude,d):void 0;return[S("dl",{class:"facts"},G("STAR",t?.name??"Not matched",t?void 0:"No STAR for this runway in the route"),G("Track miles",i?"Landed":d===void 0?"Unknown":`${Math.round(d)} NM`,r&&d!==void 0?`Lands in about ${Math.round(Fa(d,a.position.groundspeed))} min`:void 0),G("Altitude",`${(a.position?.altitude??0).toLocaleString("en")} ft`,u===void 0?void 0:Math.abs(u)<1500?"On a 3° path":`${Math.abs(u).toLocaleString("en")} ft ${u>0?"above":"below"} a 3° path`),G("Speed",`${a.position?.groundspeed??0} kt`,"Ground speed"),G("Vacate via",C.exits[h.runway][$(a)],`AIP for ${$(a)}`),G("Stand",Ba("Stand",U(a)??"","Assign",p=>{E(e).stand=p.toUpperCase()||void 0})),G("Hand off to",ie(a))),M?S("p",{},"Taxi in: ",S("strong",{class:"mono"},m?[...m.names].reverse().join(", "):`E, across or from runway ${h.runway}`),m&&S("span",{class:"note"},` from ${s}, shortest route`)):void 0,S("h3",{},`Free stands that fit ${n||"this aircraft"}`),S("div",{class:"stands"},...l.map(p=>V(p.id,()=>{E(e).stand=p.id,w(),B()},{"aria-pressed":U(a)===p.id}))),S("p",{class:"note"},"From AIP stand sizes and aircraft seen on VATSIM. Terminal and airline use is not included.")]}function We(){let a=b().find(c=>c.plan.callsign===D),n=T("detail");if(!a){n.replaceChildren(S("p",{class:"empty"},D?`${D} is no longer connected.`:"Select a flight to see its checks."));return}let{plan:e}=a,t=ua().find(c=>c.plan.callsign===D).plan,i=Y(t)!==Y(e),r=Va(e.callsign),d=f(a)?Ue(a):ve(a);n.replaceChildren(S("div",{class:"title"},S("b",{},e.callsign),S("span",{},`${r!==e.callsign?`“${r}”  `:""}${e.aircraft}/${J(a)}, ${ha(e.departure)} to ${ha(e.arrival)}`)),...d.filter(c=>!!c),S("h3",{},"Note"),Ba("Note",I(e.callsign).note??"","Shown on the strip",c=>{E(e.callsign).note=c||void 0},80),S("h3",{},i?"Amended route":"Filed route"),S("p",{class:"route"},`${e.level} ${e.route||"(none)"}`),S("div",{class:"actions"},V("Amend plan",()=>xe(e)),i&&V("Use filed plan",()=>{delete E(e.callsign).amendment,w(),B()}),$n(a)&&V("Remove",()=>{_=_.filter(c=>c.plan.callsign!==e.callsign),D=void 0,B()})),...i?[S("h3",{},"Published on VATSIM"),S("p",{class:"route note"},`${t.level} ${t.route||"(none)"}`)]:[])}function Ya(a,n,e,t){T(a).replaceChildren(...n.map(i=>V(i,()=>{t(i),w(),B()},{"aria-pressed":i===e})))}function Ze(){Ya("positions",bn,h.position,s=>{h.position=s,q=s==="APP"?"Procedures":"Airfield"}),Ya("runways",C.runways.map(s=>s.id),h.runway,s=>{h.runway=s}),Ya("views",["Airfield","Procedures"],q,s=>{q=s});let a=nn(ra),n=xa(ra),e=C.runways.find(s=>s.id===h.runway),t=T("weather");if(t.replaceChildren(S("strong",{},n?`QNH ${n}`:"No QNH"),` ${ra.replace(/^VRMM\s+/,"")||"No METAR"}`),a){let{head:s,cross:m}=en(a,e.trueHeading);s<0?t.append(S("span",{class:"hint"},`Tailwind ${-s} kt on ${e.id}`)):m>=15&&t.append(S("span",{class:"hint"},`Crosswind ${m} kt`))}let i=k?.stations??[],r=k&&Za(k),d=i.filter(s=>!s.callsign.endsWith("_ATIS")).map(s=>s.callsign.replace(`${C.icao}_`,"")),c=k?Math.round((Date.now()-k.updated.getTime())/1e3):void 0,l=Pa||c!==void 0&&c>120,M=T("feed");M.className=l?"bad":"",M.textContent=[d.length?`Online: ${d.join(", ")}`:"",r?`ATIS ${r}`:"",l?c!==void 0?`Traffic is ${Math.max(1,Math.round(c/60))} min old`:"Traffic offline":""].filter(Boolean).join("   ")}function fa(){let a=b().find(t=>t.plan.callsign===D),n=T("svg"),e=b().filter(t=>t.position);if(q==="Airfield"){let t=e.filter(R),i=t.map(Qn).filter(c=>!!c),r=a&&!f(a),d=a&&aa(a);yn(n,{airport:C,layout:X,sector:W,traffic:t,runway:h.runway,busy:i,selected:D,view:Ta.Airfield,free:r?wa(C,a.plan.aircraft,i.filter(c=>c!==U(a))).map(c=>c.id):[],route:a&&d&&(R(a)||r)?pa(X,d,r?C.defaultExit[h.runway][$(a)]:Xn(a)):void 0})}else{let t=a?!f(a):h.position==="APP";En(n,{airport:C,selected:D,view:Ta.Procedures,traffic:e.filter(i=>!R(i)),procedures:(t?C.stars:C.sids).filter(i=>i.runway===h.runway),chosen:a&&(t?$a(a):la(a).sid)})}}var Ra=!1,Ua=!1;addEventListener("pointerdown",()=>{Ra=!0},!0);addEventListener("click",()=>{Ra=!1},!0);for(let a of["pointerup","pointercancel"])addEventListener(a,()=>setTimeout(()=>{Ra=!1,Ua&&B()}),!0);function B(){if(Ra){Ua=!0;return}Ua=!1;let a=document.activeElement,n=!!a&&T("detail").contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.type!=="checkbox",e=a?.dataset?.callsign;Ze(),Oe(),Fe(),n||We(),fa(),e&&document.querySelector(`[data-callsign="${CSS.escape(e)}"]`)?.focus({preventScroll:!0})}var va="";function xe(a){va=a.callsign;let n=T("amend");n.querySelector("input").value=a.level,n.querySelector("textarea").value=a.route,n.showModal()}var Wa=(a,n)=>String(new FormData(a).get(n)??"").trim().replace(/\s+/g," ").toUpperCase();T("amend").addEventListener("submit",a=>{let n=ua().find(e=>e.plan.callsign===va)?.plan;n&&(E(va).amendment={from:Y(n),route:Wa(a.target,"route"),level:Wa(a.target,"level")}),w(),B()});T("manual").addEventListener("submit",a=>{let n=t=>Wa(a.target,t),e={plan:{callsign:n("callsign"),rules:n("rules"),aircraft:n("aircraft"),equipment:"",departure:C.icao,arrival:n("arrival"),level:n("level"),route:n("route"),remarks:n("rnav")?"PBN/D1":""}};_=[e,..._.filter(t=>t.plan.callsign!==e.plan.callsign)],(E(e.plan.callsign).since??={}).Waiting??=Date.now(),D=e.plan.callsign,(h.position==="TWR"||h.position==="APP")&&(h.position="DEL"),a.target.reset(),B()});function z(a=""){let n=T("settingsBody"),e=(r,d,c,l)=>{let M=S("input",{type:"number",min:1,max:c,step:1,value:d});return M.addEventListener("change",()=>{let s=Number(M.value);s>=1&&s<=c&&(l(s),w(),B())}),S("label",{},r,M)},t=S("input",{type:"checkbox",checked:h.sound});t.addEventListener("change",()=>{h.sound=t.checked,w()});let i=S("input",{type:"file",multiple:!0,accept:".sct,.ese","aria-label":"Sector files"});i.addEventListener("change",async()=>{try{let r=async l=>{let M=[...i.files??[]].find(s=>s.name.toLowerCase().endsWith(l));return M?new TextDecoder("windows-1252").decode(await M.arrayBuffer()):""},d=await r(".sct");if(!d)return z("Choose the .sct file, and the .ese file with it for labels.");let c=Gn(d,await r(".ese"),C.icao,Ja);if(!c.polygons.length&&!c.fixes.length)return z(`That file has no ${C.icao} data.`);W=c,z(Wn(c)?"Loaded and remembered on this computer.":"Loaded for this session. The browser would not store it."),B()}catch{z("Could not read that file.")}}),n.replaceChildren(S("div",{class:"grid"},e("Similar-route departures, minutes",h.routeMinutes,10,r=>{h.routeMinutes=r}),e("Arrival spacing, NM",h.arrivalNm,20,r=>{h.arrivalNm=r})),S("p",{class:"note"},"Set these to SRM's values. ICAO wake spacing is used instead when it is larger."),S("label",{class:"tick"},t," Play a sound for new alerts"),S("h3",{},"EuroScope sector files"),S("p",{class:"note"},W?`Loaded: ${W.name}`:"Load your own .sct and .ese for the detailed airfield map and airway checks. They stay on this computer."),i,a?S("p",{role:"status"},a):"",W?S("div",{class:"actions"},V("Remove sector files",()=>{W=void 0,Zn(),z("Removed."),B()})):"",S("h3",{},"Session"),S("div",{class:"actions"},V("Clear all stages and notes",()=>{h.memos={},h.departures=[],Z=[],oa.clear(),Qa([]),z("Cleared."),B()})))}T("openSettings").addEventListener("click",()=>{z(),T("settings").showModal()});T("openManual").addEventListener("click",()=>T("manual").showModal());for(let a of document.querySelectorAll("[data-close]"))a.addEventListener("click",()=>a.closest("dialog").close());T("practice").addEventListener("click",()=>{v=v?void 0:Ia();for(let a of Ia())delete h.memos[a.plan.callsign];h.departures=[],D=void 0,Z=[],Qa([]),T("practice").textContent=v?"Back to live":"Practice",B()});var re=Nn(T("svg"),()=>Ta[q],fa);T("zoomIn").addEventListener("click",()=>re(1.4,0,0));T("zoomOut").addEventListener("click",()=>re(1/1.4,0,0));T("zoomReset").addEventListener("click",()=>{Ta[q]=La(),fa()});addEventListener("keydown",a=>{if(!(a.ctrlKey||a.metaKey||a.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(a.target.tagName)||document.querySelector("dialog[open]"))&&(a.key==="n"&&T("nextStep")?.click(),a.key==="ArrowDown"||a.key==="ArrowUp")){let n=[...document.querySelectorAll("[data-callsign]")].map(t=>t.dataset.callsign);if(!n.length)return;a.preventDefault();let e=D?n.indexOf(D):-1;ja(n[(e+(a.key==="ArrowDown"?1:-1)+n.length)%n.length]),document.querySelector("[aria-current=true]")?.scrollIntoView({block:"nearest"})}});var Za=a=>a.stations.find(n=>n.atisCode)?.atisCode,xa=a=>/\bQ(\d{4})\b/.exec(a)?.[1],oe=a=>Z.push({key:`notice:${a}`,severity:"warning",text:a,at:Date.now()});async function se(){try{let a=await fn(C.icao,[`${C.icao}_`,"VRMF_"]),n=v?[]:ua(),e=Za(a),t=k&&Za(k);e&&t&&e!==t&&oe(`ATIS is now ${e}, was ${t}`),k=a,Pa=!1,v||Qa(n)}catch{Pa=!0}B()}async function le(){try{let a=await Rn(C.icao),n=xa(ra),e=xa(a);n&&e&&n!==e&&oe(`QNH is now ${e}, was ${n}`),ra=a,B()}catch{}}function ue(){let a=Date.now();T("clock").textContent=`${new Date(a).toISOString().slice(11,19)}Z`;for(let e of document.querySelectorAll("[data-since]"))e.textContent=`${e.dataset.prefix??""}${j(a-Number(e.dataset.since))}`;let n=!1;for(let e of document.querySelectorAll("[data-until]")){let t=Number(e.dataset.until)-a;e.textContent=j(t),t<=0&&(n=!0)}n&&B()}ue();B();se();le();setInterval(ue,1e3);setInterval(se,15e3);setInterval(le,3e5);new ResizeObserver(()=>fa()).observe(T("map"));})();
 </script>
 </body>
 </html>

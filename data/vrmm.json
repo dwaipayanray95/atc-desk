@@ -15,10 +15,14 @@
   "intlArrival": ["7450", "7477"],
   "domestic": ["0200", "0277"]
  },
+ "defaultHold": {"36": {"jet": "D6", "turboprop": "D5"}, "18": {"jet": "D3", "turboprop": "D4"}},
+ "defaultExit": {"36": {"jet": "D3", "turboprop": "D4"}, "18": {"jet": "D6", "turboprop": "D5"}},
  "holdingPoints": {
   "36": {"jet": "D6 or D7", "turboprop": "D5", "northApron": "D4 or D5"},
   "18": {"jet": "D3, or C holding position via D1/D2", "turboprop": "D4", "northApron": "D4, D3, or C holding position via D1/D2"}
  },
+ "tora": {"36": {"D7": 3400, "D6": 3000, "D5": 2486, "D4": 1740}, "18": {"D1": 3400, "D2": 3035, "D3": 2413, "D4": 1660, "D5": 910}},
+ "vfrSectors": [[223, 310, "128.900"], [310, 347, "128.400"], [347, 160, "128.600"], [160, 223, "128.700"]],
  "exits": {
   "36": {"jet": "D3", "turboprop": "D4"},
   "18": {"jet": "D6 or D7", "turboprop": "D5"}

@@ -26,6 +26,12 @@ export interface Airport {
   frequencies: Record<string, string>;
   squawks: Record<"intlDeparture" | "intlArrival" | "domestic", string[]>;
   holdingPoints: Record<RunwayId, { jet: string; turboprop: string; northApron: string }>;
+  /** Take-off run available in metres from each intersection. */
+  tora: Record<RunwayId, Record<string, number>>;
+  defaultHold: Record<RunwayId, { jet: string; turboprop: string }>;
+  defaultExit: Record<RunwayId, { jet: string; turboprop: string }>;
+  /** [from radial, to radial, frequency] */
+  vfrSectors: (number | string)[][];
   exits: Record<RunwayId, { jet: string; turboprop: string }>;
   notes: Record<RunwayId, string[]>;
   waypoints: Record<string, number[]>;
@@ -67,3 +73,34 @@ export interface PlanReview {
   sid?: Procedure;
   parity?: "odd" | "even";
 }
+
+export interface Shape { name: string; ring: number[][] }
+export interface Layout {
+  source: string;
+  runway: { south: number[]; north: number[]; widthM: number; lengthM: number };
+  nodes: Record<string, number[]>;
+  taxiways: { name: string; path: string[] }[];
+  aprons: Shape[];
+  buildings: Shape[];
+}
+
+export const STAGES = ["Waiting", "Cleared", "Pushback", "Taxi", "Holding", "Lined up", "Departed"] as const;
+export type Stage = (typeof STAGES)[number];
+
+/** What the controller has done with a flight. Kept in the browser, keyed by callsign. */
+export interface Memo {
+  stage?: Stage;
+  /** When each stage began (ms). */
+  since?: Partial<Record<Stage, number>>;
+  lastSeen?: number;
+  squawk?: string;
+  stand?: string;
+  hold?: string;
+  note?: string;
+  amendment?: Amendment;
+  /** Runway in the clearance the pilot actually holds. */
+  clearedRunway?: string;
+  readback?: string[];
+}
+
+export interface Departure { callsign: string; at: number; wake: string; track?: number }

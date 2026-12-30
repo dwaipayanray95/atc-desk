@@ -1,28 +1,60 @@
 # ATC-Desk
 
-Controller tool for the VATSIM Sri Lanka & Maldives vACC, starting with VRMM. **Flight simulation use only.**
+A controller's desk for VATSIM. It covers DEL, GND, TWR and APP at Velana (VRMM), for the Sri Lanka & Maldives vACC.
 
-Open `dist/atc-desk.html` in a browser. It reads live flights from VATSIM's public feed.
+**For flight simulation only. Never use it for real aviation.**
+
+## Use it
+
+Open `dist/atc-desk.html` in a browser. There is nothing to install. It needs internet for live traffic and weather.
+
+**Practice** loads invented flights, so you can try every feature without being online.
+
+| Position | What it helps with |
+| --- | --- |
+| DEL | Clearance queue with waiting times, flight plan checks, ready-to-read clearance, squawk, readback checklist |
+| GND | Everything in DEL, plus pushback conflicts, taxi routes, stands and inbound traffic |
+| TWR | Runway occupied or clear, departure spacing countdown, next arrival |
+| APP | Arrival order with track miles, landing time, spacing and descent profile, free stands |
+
+- **Flight plan checks:** SID, runway, level for direction, RVSM and RNAV 1. With your sector files, airways too.
+- **Alerts:** new departures, changed plans, wrong or duplicate squawks, emergency codes, blocked stands, pushback conflicts, an occupied runway on short final, old-runway clearances after a runway change, and new QNH or ATIS.
+- **Shortcuts:** up and down arrows pick a flight, `N` moves it to the next stage.
+- **Settings:** spacing values, alert sound, sector files, clear session.
+
+Stages, stands, notes and amendments are stored in your browser. They are not sent to EuroScope or other controllers.
+
+## Sector files
+
+In Settings, load your own EuroScope `.sct` and `.ese` for the detailed airfield map and airway checks. They are read and kept only on your computer.
+
+**Never commit sector files, or data taken from them.** Their licence forbids copying and redistribution. The built-in map comes only from the AIP.
+
+## Limits
+
+- Traffic updates about every 15 seconds. Runway, pushback and spacing warnings can be late or miss something. **Always look at the scope.**
+- Route changes made in EuroScope may not appear in VATSIM's public feed. Use **Amend plan** to match them.
+- Taxi routes are the shortest path. They do not know about other traffic, closures or wingspan limits.
+- Initial climb is not in the AIP pages used, so you type it. Departure and arrival spacing defaults (2 minutes, 5 NM) are placeholders for SRM's values.
+- Landing times assume normal speed reductions.
+
+## Data
+
+- `data/vrmm.json`: Maldives AIP, VRMM AD 2. In the AQAXA 1B table one track (183°) disagrees with its own coordinates and chart (118°). The coordinates are used.
+- `data/vrmm-layout.json`: traced from the AIP aerodrome chart by `tools/layout-from-aip.mjs`. Tests check it against the declared distances.
+- `data/airports.txt`: [OurAirports](https://ourairports.com/data/), public domain.
+- `data/callsigns.json`: airline callsigns, typed by hand. Please correct any that are wrong.
+- Wake spacing: ICAO Doc 4444 categories (J, H, M, L).
+- Traffic and METAR: VATSIM's public data feeds.
 
 ## Develop
 
-    npm install
-    npm run check && npm test
-    npm run build
+```bash
+npm install
+```
 
-- `data/vrmm.json`: all airport data. Procedure updates go here, not in code.
-- `src/rules.ts`: flight plan checks, squawks and stands. Tests in `test/`.
-- `src/feed.ts`: VATSIM traffic and METAR. A EuroScope source would sit beside it.
-- `src/app.ts`, `src/map.ts`: the screen.
+```bash
+npm run check && npm test && npm run build
+```
 
-## Data source
-
-Maldives AIP, VRMM AD 2, AIRAC AMDT 3/25 (10 JUL 25). Squawk ranges come from the vACC SRM crib sheet 22.10.10.
-
-The AIP table for AQAXA 1B gives course 183 for MM421 to AQAXA. Its chart and coordinates both give 118, which is used here.
-
-## Not known yet
-
-- Initial climb: neither document gives one, so the controller types it in.
-- Level parity uses the track from MLE to the exit fix. Local airway level rules are not included.
-- Stand detection is an estimate, since simulator scenery varies.
+`src/rules.ts` holds the plan checks, `ground.ts` taxi and pushback, `sequence.ts` spacing and arrivals, `alerts.ts` the alerts, `sector.ts` the sector file reader and `app.ts` the interface.

@@ -12,13 +12,18 @@
   <nav id="positions" role="group" aria-label="Position"></nav>
   <div class="field"><span>Runway</span><div id="runways" class="segmented" role="group" aria-label="Active runway"></div></div>
   <div id="weather"></div>
-  <div class="right"><span id="feed" role="status"></span><time id="clock"></time></div>
+  <div class="right"><span id="feed" role="status"></span><time id="clock"></time><button type="button" id="openSettings">Settings</button></div>
 </header>
 <main>
-  <section id="list" aria-label="Flights"></section>
+  <section id="list" aria-label="Flights">
+    <div class="listhead"><h2 id="listTitle">Live flights</h2><span><button type="button" id="openManual">Check a plan</button> <button type="button" id="practice">Practice</button></span></div>
+    <div id="alerts" role="alert"></div>
+    <div id="strips"></div>
+  </section>
   <section id="detail" aria-label="Selected flight"></section>
   <section id="map" aria-label="Map">
     <div class="maptabs segmented" id="views" role="group" aria-label="Map view"></div>
+    <div class="zoom"><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset">Reset</button></div>
     <svg id="svg" role="img" aria-label="Map"></svg>
   </section>
 </main>
@@ -31,9 +36,10 @@
       <label>Destination<input name="arrival" placeholder="VOBL" required maxlength="4" autocomplete="off"></label>
       <label>Cruise level<input name="level" placeholder="FL340" required maxlength="6" autocomplete="off"></label>
     </div>
+    <label>Flight rules<select name="rules"><option value="I">IFR</option><option value="V">VFR</option></select></label>
     <label>Route<textarea name="route" rows="3" required placeholder="ELBET L894 KITAL"></textarea></label>
     <label class="tick"><input type="checkbox" name="rnav" checked> RNAV 1 capable</label>
-    <div class="actions"><button type="button" id="manualCancel">Cancel</button><button class="primary" value="ok">Check plan</button></div>
+    <div class="actions"><button type="button" data-close>Cancel</button><button class="primary" value="ok">Check plan</button></div>
   </form>
 </dialog>
 <dialog id="amend">
@@ -42,8 +48,13 @@
     <p class="note">Changes the checks in ATC-Desk only. Nothing is sent to EuroScope or VATSIM.</p>
     <label>Cruise level<input name="level" required maxlength="6" autocomplete="off"></label>
     <label>Route<textarea name="route" rows="5" required></textarea></label>
-    <div class="actions"><button type="button" id="amendCancel">Cancel</button><button class="primary" value="ok">Save amendment</button></div>
+    <div class="actions"><button type="button" data-close>Cancel</button><button class="primary" value="ok">Save amendment</button></div>
   </form>
+</dialog>
+<dialog id="settings">
+  <h2>Settings</h2>
+  <div id="settingsBody"></div>
+  <div class="actions"><button type="button" class="primary" data-close>Done</button></div>
 </dialog>
 <script>/*JS*/</script>
 </body>
